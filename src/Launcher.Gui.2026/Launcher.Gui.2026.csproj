@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Launcher.Gui</RootNamespace>
+    <AssemblyName>BF-Portable-2026-Launcher</AssemblyName>
+    <AssemblyTitle>BF-Portable 2026 Launcher</AssemblyTitle>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationIcon>..\Launcher.Gui\Assets\app.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultAvaloniaResourceItems>false</EnableDefaultAvaloniaResourceItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Launcher.Core\Launcher.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Launcher.Gui\**\*.cs" Exclude="..\Launcher.Gui\obj\**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <AvaloniaResource Include="..\Launcher.Gui\Assets\**" Link="Assets\%(RecursiveDir)%(Filename)%(Extension)" />
+    <AvaloniaXaml Include="..\Launcher.Gui\**\*.axaml" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

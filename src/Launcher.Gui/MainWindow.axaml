@@ -1,0 +1,441 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Launcher.Gui.MainWindow"
+        Title="BF-Portable Launcher"
+        Width="1280" Height="840" MinWidth="1020" MinHeight="680"
+        WindowStartupLocation="CenterScreen">
+  <Grid ColumnDefinitions="64,*">
+    <Border Grid.Column="0" Background="#0a0c11" BorderBrush="#171b23" BorderThickness="0,0,1,0">
+      <StackPanel Margin="0,14,0,0" HorizontalAlignment="Center" Spacing="6">
+        <Border Width="34" Height="34" CornerRadius="10" Margin="0,0,0,8">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+              <GradientStop Color="#6aa5ff" Offset="0" />
+              <GradientStop Color="#3b6fe0" Offset="1" />
+            </LinearGradientBrush>
+          </Border.Background>
+          <TextBlock Text="BF" FontSize="12" FontWeight="Bold" Foreground="#081021" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <Button x:Name="NavPortal" Classes="rail" Click="OnNavClick" Tag="portal" ToolTip.Tip="Серверы и портал">
+          <Path Data="M2.5 9 A6.5 6.5 0 1 0 15.5 9 A6.5 6.5 0 1 0 2.5 9 Z M2.5 9 H15.5 M9 2.5 C12 5.5 12 12.5 9 15.5 M9 2.5 C6 5.5 6 12.5 9 15.5" />
+        </Button>
+        <Button x:Name="NavServices" Classes="rail" Click="OnNavClick" Tag="services" ToolTip.Tip="Службы">
+          <Path Data="M3 4 H15 V8 H3 Z M3 10 H15 V14 H3 Z" />
+        </Button>
+        <Button x:Name="NavBots" Classes="rail" Click="OnNavClick" Tag="bots" ToolTip.Tip="Серверы с ботами">
+          <Path Data="M4 7 A2.4 2.4 0 1 0 4 11.8 A2.4 2.4 0 1 0 4 7 Z M12 7 A2.4 2.4 0 1 0 12 11.8 A2.4 2.4 0 1 0 12 7 Z M5.3 10.6 C7 13.2 11 13.2 12.7 10.6 M8 10.7 V12.4" />
+        </Button>
+        <Button x:Name="NavRcon" Classes="rail" Click="OnNavClick" Tag="rcon" ToolTip.Tip="RCON и карты">
+          <Path Data="M6.5 6 L2.5 9 L6.5 12 M11.5 6 L15.5 9 L11.5 12" />
+        </Button>
+        <Grid>
+          <Button x:Name="NavDiagnostics" Classes="rail" Click="OnNavClick" Tag="diagnostics" ToolTip.Tip="Диагностика">
+            <Path Data="M3 7.5 A4.5 4.5 0 1 0 12 7.5 A4.5 4.5 0 1 0 3 7.5 Z M11.2 11.2 L15.5 15.5" />
+          </Button>
+          <Border x:Name="DiagBadge" IsVisible="False" Background="#ef5b5b" CornerRadius="999" MinWidth="16" Height="16" Padding="4,0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-2,-2,0" IsHitTestVisible="False">
+            <TextBlock x:Name="DiagBadgeText" Text="0" FontSize="9.5" FontWeight="Bold" Foreground="#ffffff" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </Grid>
+        <Button x:Name="NavLog" Classes="rail" Click="OnNavClick" Tag="log" ToolTip.Tip="Журнал">
+          <Path Data="M4 4 H14 V14 H4 Z M6.5 7.5 L8.5 9.5 L6.5 11.5 M10 12 H12.5" />
+        </Button>
+        <Button x:Name="NavSettings" Classes="rail" Click="OnNavClick" Tag="settings" ToolTip.Tip="Настройки">
+          <Path Data="M9 6.2 A2.8 2.8 0 1 0 9 11.8 A2.8 2.8 0 1 0 9 6.2 Z M9 2 V4 M9 14 V16 M2 9 H4 M14 9 H16 M4 4 L5.5 5.5 M12.5 12.5 L14 14 M14 4 L12.5 5.5 M5.5 12.5 L4 14" />
+        </Button>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="22,18,22,16">
+      <StackPanel Grid.Row="0" Spacing="10">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+            <TextBlock x:Name="PageTitle" Text="Серверы" FontSize="23" FontWeight="Bold" />
+            <TextBlock x:Name="PageSubtitle" Text="BC2 · BF3 · BF4 · Hardline — Battlelog и запуск сборки в одном окне" Foreground="#7f8ca0" FontSize="12.5" TextWrapping="Wrap" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Border Background="#121620" BorderBrush="#1e2533" BorderThickness="1" CornerRadius="999" Padding="6,4">
+              <StackPanel x:Name="LanguagePanel" Orientation="Horizontal" Spacing="4" />
+            </Border>
+            <Border x:Name="VersionPill" Background="#131c2b" BorderBrush="#2c4367" BorderThickness="1" CornerRadius="999" Padding="11,6">
+              <TextBlock x:Name="VersionPillText" Text="Бета 0.1.0" FontSize="12" FontWeight="SemiBold" Foreground="#8fb7f5" VerticalAlignment="Center" />
+            </Border>
+            <Border Background="#121620" BorderBrush="#1e2533" BorderThickness="1" CornerRadius="999" Padding="11,6">
+              <TextBlock x:Name="ProfilePill" Text="Профиль: —" FontSize="12" Foreground="#aab7ca" VerticalAlignment="Center" />
+            </Border>
+            <Border Background="#121620" BorderBrush="#1e2533" BorderThickness="1" CornerRadius="999" Padding="11,6">
+              <TextBlock x:Name="SvcCountPill" Text="Службы 0 из 0" FontSize="12" Foreground="#aab7ca" VerticalAlignment="Center" />
+            </Border>
+          </StackPanel>
+        </Grid>
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+          <Button x:Name="StartStandButton" Classes="primary" Content="Запустить стенд" Click="OnStartStandClick" ToolTip.Tip="MySQL, Apache, BlazeServer и эмулятор BC2 — без игровых серверов" />
+          <Button x:Name="StopStandButton" Classes="ghost" Content="Остановить стенд" Click="OnStopStandClick" ToolTip.Tip="Остановить MySQL, Apache, BlazeServer и эмулятор BC2" />
+          <Border Width="1" Background="#1e2533" Margin="4,2" />
+          <Button x:Name="StartServersButton" Classes="primary" Content="Запустить серверы (0)" Click="OnStartServersClick" ToolTip.Tip="Запустить только отмеченные серверы; при необходимости сначала поднимется стенд" />
+          <Button x:Name="StopServersButton" Classes="ghost" Content="Остановить серверы" Click="OnStopServersClick" ToolTip.Tip="Остановить все игровые серверы, не трогая стенд" />
+          <Border Width="1" Background="#1e2533" Margin="4,2" />
+          <Button x:Name="StartAllPortalButton" Classes="primary" Content="Всё + портал" Click="OnStartAllPortalClick" ToolTip.Tip="Запустить стенд и отмеченные серверы, затем открыть Battlelog" />
+          <Button x:Name="StopAllButton" Classes="ghost" Content="Стоп всё" Click="OnStopAllClick" ToolTip.Tip="Остановить и серверы, и стенд" />
+        </StackPanel>
+      </StackPanel>
+
+      <Grid Grid.Row="1" Margin="0,14,0,0">
+        <ScrollViewer x:Name="PortalPage" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="12">
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="18">
+              <StackPanel Spacing="10">
+                <TextBlock Text="BATTLELOG" FontSize="11.5" FontWeight="Bold" Foreground="#6aa5ff" />
+                <TextBlock x:Name="PortalHeading" Text="Портал уже встроен в сборку" FontSize="19" FontWeight="Bold" />
+                <TextBlock x:Name="PortalDescription" TextWrapping="Wrap" Foreground="#93a2b8" FontSize="13" />
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                  <Button x:Name="OpenWindowButton" Classes="primary" Content="Открыть Battlelog в окне" Click="OnOpenPortalWindowClick" />
+                  <Button x:Name="OpenBrowserButton" Classes="ghost" Content="Открыть в браузере" Click="OnOpenPortalBrowserClick" />
+                </StackPanel>
+                <TextBlock x:Name="PortalStatusText" Text="Портал: http://localhost/" Foreground="#7f8da3" FontSize="12" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+              <Border Grid.Column="0" Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel Spacing="6">
+                  <TextBlock x:Name="UnderHoodTitle" Text="Что под капотом" FontSize="14" FontWeight="SemiBold" />
+                  <TextBlock x:Name="UnderHoodText" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" />
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="1" Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="16">
+                <StackPanel Spacing="6">
+                  <TextBlock x:Name="NextStepsTitle" Text="Следующие шаги" FontSize="14" FontWeight="SemiBold" />
+                  <TextBlock x:Name="NextStepsText" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" />
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="ServicesPage" IsVisible="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="10">
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,10">
+              <StackPanel Spacing="4">
+                <TextBlock x:Name="ServicesHeaderTitle" Text="Выборочный запуск серверов" FontSize="14" FontWeight="SemiBold" Foreground="#e7ebf2" />
+                <TextBlock x:Name="ServicesHeaderText" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" />
+              </StackPanel>
+            </Border>
+            <StackPanel x:Name="ServicesPanel" Spacing="8" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="BotsPage" IsVisible="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="10">
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,10">
+              <StackPanel Spacing="4">
+                <TextBlock x:Name="BotsHeaderTitle" Text="Серверы с ботами" FontSize="14" FontWeight="SemiBold" Foreground="#e7ebf2" />
+                <TextBlock x:Name="BotsHeaderText" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" />
+              </StackPanel>
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button x:Name="BotsStartAllButton" Classes="primary" Content="Запустить всё с ботами" Click="OnBotsStartAllClick" />
+              <Button x:Name="BotsStopAllButton" Classes="ghost" Content="Остановить серверы с ботами" Click="OnBotsStopAllClick" />
+              <Button x:Name="BotsRefreshButton" Classes="ghost" Content="Обновить статусы" Click="OnBotsRefreshClick" />
+              <Button x:Name="BotsInstallModButton" Classes="ghost" Content="Установить мод…" Click="OnInstallBotModClick" />
+              <Button x:Name="BotsCheckUpdatesButton" Classes="ghost" Content="Проверить обновления" Click="OnCheckBotModUpdatesClick" />
+            </StackPanel>
+            <StackPanel x:Name="BotsPanel" Spacing="8" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="RconPage" IsVisible="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="10">
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <StackPanel Spacing="8">
+                <TextBlock x:Name="RconHeaderTitle" Text="RCON-консоль" FontSize="15" FontWeight="SemiBold" Foreground="#e7ebf2" />
+                <TextBlock x:Name="RconHeaderText" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock x:Name="RconServerLabel" Text="Сервер:" Foreground="#aab7ca" FontSize="12.5" VerticalAlignment="Center" />
+                  <ComboBox x:Name="RconServerCombo" Width="360" SelectionChanged="OnRconServerChanged" />
+                  <Button x:Name="RconPingButton" Classes="ghost" Content="Проверить RCON" Click="OnRconTestClick" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBlock x:Name="RconStatusTitle" Grid.Column="0" Text="Состояние сервера" FontSize="14" FontWeight="SemiBold" Foreground="#e7ebf2" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <CheckBox x:Name="RconAutoRefreshCheck" Content="Автообновление (7 с)" IsChecked="True" VerticalAlignment="Center" />
+                    <Button x:Name="RconRefreshButton" Classes="ghost" Content="Обновить" Click="OnRconRefreshClick" />
+                  </StackPanel>
+                </Grid>
+                <TextBlock x:Name="RconStatusText" Text="—" TextWrapping="Wrap" Foreground="#c3cede" FontSize="12.5" />
+                <TextBlock x:Name="RconUpdatedText" Text="" Foreground="#6e7c92" FontSize="11.5" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="RconNextMapButton" Classes="ghost" Content="Следующая карта" Click="OnRconNextMapClick" />
+                  <Button x:Name="RconRestartRoundButton" Classes="ghost" Content="Перезапустить раунд" Click="OnRconRestartRoundClick" />
+                  <Button x:Name="RconEndRoundButton" Classes="ghost" Content="Завершить раунд" Click="OnRconEndRoundClick" />
+                </StackPanel>
+                <TextBlock x:Name="RconPlayersTitle" Text="Игроки" FontSize="13" FontWeight="SemiBold" Foreground="#c3cede" Margin="0,4,0,0" />
+                <Border Background="#0b0e15" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="8" Padding="10">
+                  <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <SelectableTextBlock x:Name="RconPlayersText" Text="" Foreground="#a9b7cc" FontFamily="Consolas" FontSize="12" TextWrapping="NoWrap" />
+                  </ScrollViewer>
+                </Border>
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <StackPanel Spacing="8">
+                <TextBlock x:Name="RconConsoleTitle" Text="Команда" FontSize="14" FontWeight="SemiBold" Foreground="#e7ebf2" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBox x:Name="RconCommandBox" Grid.Column="0" PlaceholderText="serverInfo" />
+                  <Button x:Name="RconSendButton" Grid.Column="1" Classes="primary" Content="Отправить" Click="OnRconSendClick" />
+                </Grid>
+                <Border Background="#0b0e15" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="8" Padding="10">
+                  <ScrollViewer MaxHeight="200" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <SelectableTextBlock x:Name="RconOutputText" Text="" Foreground="#a9b7cc" FontFamily="Consolas" FontSize="12" TextWrapping="NoWrap" />
+                  </ScrollViewer>
+                </Border>
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <StackPanel Spacing="8">
+                <TextBlock x:Name="RconQuickTitle" Text="Быстрые команды" FontSize="14" FontWeight="SemiBold" Foreground="#e7ebf2" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBox x:Name="RconSayBox" Grid.Column="0" PlaceholderText="Текст объявления всем игрокам" />
+                  <Button x:Name="RconSayButton" Grid.Column="1" Classes="primary" Content="Объявить всем" Click="OnRconSayClick" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock x:Name="RconPlayerLabel" Text="Игрок:" Foreground="#aab7ca" FontSize="12.5" VerticalAlignment="Center" />
+                  <ComboBox x:Name="RconPlayerPickCombo" Width="220" SelectionChanged="OnRconPlayerPickChanged" />
+                  <TextBox x:Name="RconPlayerBox" Width="210" PlaceholderText="Ник игрока" />
+                  <Button x:Name="RconKickButton" Classes="ghost" Content="Кикнуть" Click="OnRconKickClick" />
+                  <Button x:Name="RconBanButton" Classes="ghost" Content="Забанить" Click="OnRconBanClick" />
+                  <Button x:Name="RconKillButton" Classes="ghost" Content="Убить" Click="OnRconKillClick" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="RconQuickNextButton" Classes="ghost" Content="Следующая карта" Click="OnRconNextMapClick" />
+                  <Button x:Name="RconQuickMapLoadButton" Classes="ghost" Content="Перечитать MapList (mapList.load)" Click="OnRconMapLoadClick" />
+                  <Button x:Name="RconQuickMapSaveButton" Classes="ghost" Content="Сохранить MapList (mapList.save)" Click="OnRconMapSaveClick" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock x:Name="RconPasswordLabel" Text="Новый пароль RCON:" Foreground="#aab7ca" FontSize="12.5" VerticalAlignment="Center" />
+                  <TextBox x:Name="RconNewPasswordBox" Width="240" PasswordChar="●" PlaceholderText="4–32 символа: латиница, цифры, _ и -" />
+                  <Button x:Name="RconChangePasswordButton" Classes="ghost" Content="Сменить пароль RCON" Click="OnRconChangePasswordClick" />
+                </StackPanel>
+                <TextBlock x:Name="RconQuickHint" TextWrapping="Wrap" Foreground="#6e7c92" FontSize="11.5" />
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <StackPanel Spacing="8">
+                <TextBlock x:Name="MapListTitle" Text="MapList" FontSize="14" FontWeight="SemiBold" Foreground="#e7ebf2" />
+                <TextBlock x:Name="MapListPathText" Text="" Foreground="#8897ad" FontSize="12" TextWrapping="Wrap" />
+                <ListBox x:Name="MapListEntriesBox" Height="200" SelectionChanged="OnMapListSelectionChanged" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock x:Name="MapListMapLabel" Text="Карта:" Foreground="#aab7ca" FontSize="12.5" VerticalAlignment="Center" />
+                  <ComboBox x:Name="MapListMapCombo" Width="230" />
+                  <TextBlock x:Name="MapListModeLabel" Text="Режим:" Foreground="#aab7ca" FontSize="12.5" VerticalAlignment="Center" />
+                  <ComboBox x:Name="MapListModeCombo" Width="180" />
+                  <TextBlock x:Name="MapListRoundsLabel" Text="Раунды:" Foreground="#aab7ca" FontSize="12.5" VerticalAlignment="Center" />
+                  <NumericUpDown x:Name="MapListRoundsBox" Width="100" Minimum="1" Maximum="99" Increment="1" Value="1" FormatString="0" />
+                  <Button x:Name="MapListAddButton" Classes="ghost" Content="Добавить" Click="OnMapListAddClick" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="MapListUpButton" Classes="ghost" Content="Выше" Click="OnMapListUpClick" />
+                  <Button x:Name="MapListDownButton" Classes="ghost" Content="Ниже" Click="OnMapListDownClick" />
+                  <Button x:Name="MapListDuplicateButton" Classes="ghost" Content="Дублировать" Click="OnMapListDuplicateClick" />
+                  <TextBlock x:Name="MapListSelectedRoundsText" Text="Раунды: —" Foreground="#aab7ca" FontSize="12.5" VerticalAlignment="Center" />
+                  <Button x:Name="MapListRoundsMinusButton" Classes="ghost" Content="−" Click="OnMapListRoundsMinusClick" />
+                  <Button x:Name="MapListRoundsPlusButton" Classes="ghost" Content="+" Click="OnMapListRoundsPlusClick" />
+                  <Button x:Name="MapListRemoveButton" Classes="ghost" Content="Убрать" Click="OnMapListRemoveClick" />
+                  <Button x:Name="MapListApplyNextButton" Classes="ghost" Content="Сделать следующей" Click="OnMapListApplyNextClick" />
+                  <Button x:Name="MapListApplyNowButton" Classes="ghost" Content="Запустить сейчас" Click="OnMapListApplyNowClick" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="MapListReloadButton" Classes="ghost" Content="Загрузить" Click="OnMapListReloadClick" />
+                  <Button x:Name="MapListSaveButton" Classes="primary" Content="Сохранить MapList" Click="OnMapListSaveClick" />
+                </StackPanel>
+                <TextBlock x:Name="MapListHint" TextWrapping="Wrap" Foreground="#6e7c92" FontSize="11.5" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+
+        <ScrollViewer x:Name="DiagnosticsPage" IsVisible="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="10">
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Grid.Column="0" Spacing="3">
+                  <TextBlock x:Name="DiagPortsTitle" Text="Порты профиля" FontSize="15" FontWeight="SemiBold" Foreground="#e7ebf2" />
+                  <TextBlock x:Name="DiagPortsSummary" Text="…" Foreground="#8897ad" FontSize="12.5" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                  <Button x:Name="CopyReportButton" Classes="ghost" Content="Скопировать отчёт" Click="OnCopyReportClick" />
+                  <Button x:Name="SaveReportButton" Classes="ghost" Content="В файл…" Click="OnSaveReportClick" />
+                  <Button x:Name="RefreshDiagnosticsButton" Classes="primary" Content="Проверить снова" Click="OnRefreshDiagnosticsClick" />
+                </StackPanel>
+              </Grid>
+            </Border>
+            <StackPanel x:Name="DiagnosticsPortsPanel" Spacing="6" />
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <StackPanel Spacing="6">
+                <TextBlock x:Name="DiagNetworkTitle" Text="Сеть и брандмауэр" FontSize="15" FontWeight="SemiBold" Foreground="#e7ebf2" />
+                <TextBlock x:Name="DiagNetworkIp" Text="…" Foreground="#aab7ca" FontSize="12.5" TextWrapping="Wrap" />
+                <TextBlock x:Name="DiagNetworkConfig" Text="…" Foreground="#aab7ca" FontSize="12.5" TextWrapping="Wrap" />
+                <TextBlock x:Name="DiagNetworkPath" Text="…" Foreground="#aab7ca" FontSize="12.5" TextWrapping="Wrap" />
+                <TextBlock x:Name="DiagFirewallStatus" Text="…" Foreground="#aab7ca" FontSize="12.5" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                  <Button x:Name="FixNetworkButton" Classes="primary" Content="Подставить текущий IP" Click="OnFixNetworkClick" />
+                  <Button x:Name="CreateFirewallButton" Classes="ghost" Content="Создать правила брандмауэра" Click="OnCreateFirewallClick" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <StackPanel Spacing="6">
+                <TextBlock x:Name="DiagMysqlTitle" Text="MySQL" FontSize="15" FontWeight="SemiBold" Foreground="#e7ebf2" />
+                <TextBlock x:Name="DiagMysqlPortStatus" Text="…" Foreground="#aab7ca" FontSize="12.5" />
+                <TextBlock x:Name="DiagMysqlLoginStatus" Text="…" Foreground="#aab7ca" FontSize="12.5" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                  <Button x:Name="RepairMysqlButton" Classes="primary" Content="Починить MySQL" Click="OnRepairMysqlClick" />
+                </StackPanel>
+                <TextBlock x:Name="DiagMysqlLogTitle" Text="Последние строки mysql_error.log" FontSize="13" FontWeight="SemiBold" Foreground="#c3cede" Margin="0,6,0,0" />
+                <TextBlock x:Name="DiagMysqlLogPath" Text="" Foreground="#6e7c92" FontSize="11.5" TextWrapping="Wrap" />
+                <Border Background="#0b0e15" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="8" Padding="10">
+                  <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <SelectableTextBlock x:Name="DiagMysqlLogText" Text="" Foreground="#a9b7cc" FontFamily="Consolas" FontSize="11.5" TextWrapping="NoWrap" />
+                  </ScrollViewer>
+                </Border>
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <StackPanel Spacing="8">
+                <TextBlock x:Name="SelfTestTitle" Text="Самопроверка" FontSize="15" FontWeight="SemiBold" Foreground="#e7ebf2" />
+                <TextBlock x:Name="SelfTestHint" Text="Быстрая проверка настроек: временная копия конфигов, сохранение/чтение, бэкапы и откат. Оригиналы не трогаются." Foreground="#aab7ca" FontSize="12.5" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0">
+                  <Button x:Name="SelfTestButton" Classes="primary" Content="Запустить проверку" Click="OnSelfTestClick" />
+                  <TextBlock x:Name="SelfTestStatus" Foreground="#8897ad" FontSize="12.5" VerticalAlignment="Center" />
+                </StackPanel>
+                <Border x:Name="SelfTestResultBorder" Background="#0b0e15" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="8" Padding="10" IsVisible="False">
+                  <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <SelectableTextBlock x:Name="SelfTestResult" Text="" Foreground="#a9b7cc" FontFamily="Consolas" FontSize="11.5" TextWrapping="NoWrap" />
+                  </ScrollViewer>
+                </Border>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+        <Grid x:Name="LogPage" IsVisible="False" RowDefinitions="Auto,*" RowSpacing="10">
+          <Border Grid.Row="0" Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="12,8">
+            <WrapPanel Orientation="Horizontal">
+              <TextBlock x:Name="LogSourceLabel" Text="Источник:" Foreground="#aab7ca" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,8,6" />
+                <ComboBox x:Name="LogSourceCombo" Width="180" Margin="0,0,8,6" SelectionChanged="OnLogSourceChanged" />
+                <Button x:Name="LogRefreshButton" Classes="ghost" Content="Обновить" Margin="0,0,8,6" Click="OnLogRefreshClick" />
+                <TextBlock x:Name="LogLevelLabel" Text="Уровень:" Foreground="#aab7ca" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,8,6" />
+                <ComboBox x:Name="LogLevelCombo" Width="105" Margin="0,0,8,6" SelectionChanged="OnLogLevelChanged" />
+                <TextBox x:Name="LogSearchBox" Width="160" Margin="0,0,8,6" TextChanged="OnLogSearchChanged" VerticalAlignment="Center" />
+                <Button x:Name="LogCopyButton" Classes="ghost" Content="Копировать" Margin="0,0,8,6" Click="OnLogCopyClick" />
+                <Button x:Name="LogExportButton" Classes="ghost" Content="Экспорт…" Margin="0,0,8,6" Click="OnLogExportClick" />
+                <Button x:Name="LogOpenFileButton" Classes="ghost" Content="Открыть файл" Margin="0,0,8,6" Click="OnLogOpenFileClick" />
+                <TextBlock x:Name="LogFileHint" Text="" Foreground="#6e7c92" FontSize="11.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="160" Margin="0,0,0,6" />
+            </WrapPanel>
+          </Border>
+          <Border Grid.Row="1" Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="14">
+            <ScrollViewer x:Name="LogScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <SelectableTextBlock x:Name="LogText" Text="Журнал пуст." Foreground="#a9b7cc" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" />
+            </ScrollViewer>
+          </Border>
+        </Grid>
+
+        <ScrollViewer x:Name="SettingsPage" IsVisible="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="12" MaxWidth="860" HorizontalAlignment="Left">
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="16">
+              <StackPanel Spacing="10">
+                <TextBlock x:Name="BuildFolderTitle" Text="Папка сборки" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock x:Name="BuildFolderDesc" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBox x:Name="RootBox" Width="560" PlaceholderText="Например, C:\BF-Portable2026" />
+                  <Button x:Name="RootBrowseButton" Classes="ghost" Content="Обзор…" Click="OnRootBrowseClick" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock x:Name="ProfileSelectLabel" Text="Профиль:" Foreground="#8897ad" FontSize="12.5" VerticalAlignment="Center" />
+                  <ComboBox x:Name="ProfileSelectCombo" Width="260" />
+                </StackPanel>
+                <TextBox x:Name="HostIpBox" PlaceholderText="LAN IP для портала и subnets (необязательно)" />
+                <TextBox x:Name="DnsDomainBox" PlaceholderText="LAN DNS: домен (необязательно, для других ПК)" IsVisible="False" />
+                <TextBox x:Name="DnsIpBox" PlaceholderText="LAN DNS: IP этого ПК (если пусто — из ServerIP.txt)" IsVisible="False" />
+                <CheckBox x:Name="AutoFixCheck" Content="Автоматически исправлять пути в конфигах XAMPP и портала при старте" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="SaveSettingsButton" Classes="primary" Content="Сохранить и определить" Click="OnSaveSettingsClick" />
+                  <Button x:Name="CheckConfigsButton" Classes="ghost" Content="Проверить конфиги" Click="OnCheckConfigsClick" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="16">
+              <StackPanel Spacing="8">
+                <TextBlock x:Name="BehaviorTitle" Text="Поведение лаунчера" FontSize="15" FontWeight="SemiBold" />
+                <CheckBox x:Name="AutoRestartCheck" Content="Автоперезапускать упавшие игровые серверы" />
+                <CheckBox x:Name="AutoStartLaunchCheck" Content="При открытии лаунчера запускать стенд и отмеченные серверы" />
+                <CheckBox x:Name="MinimizeTrayCheck" Content="Сворачивать в трей при закрытии окна" />
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="16">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock x:Name="BackupsTitle" Grid.Column="0" Text="История настроек" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                  <Button x:Name="BackupsRefreshButton" Grid.Column="1" Classes="ghost" Content="Обновить" Click="OnRefreshBackupsClick" />
+                </Grid>
+                <TextBlock x:Name="BackupsDesc" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" />
+                <TextBlock x:Name="BackupsEmptyText" Text="Снимков пока нет." Foreground="#6e7c92" FontSize="12.5" IsVisible="False" />
+                <StackPanel x:Name="BackupsPanel" Spacing="6" />
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="16">
+              <StackPanel Spacing="8">
+                <TextBlock x:Name="ResetStandTitle" Text="Сброс стенда" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock x:Name="ResetStandDesc" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" Text="Вернуть конфиги всех игровых серверов к самым ранним снимкам из истории. Текущие файлы перед сбросом сохраняются в отдельный снимок, поэтому откат обратим. Если серверы запущены, перезапустите их после сброса." />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="ResetStandButton" Classes="ghost" Content="Сбросить конфиги" Click="OnResetStandClick" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="16">
+              <StackPanel Spacing="8">
+                <TextBlock x:Name="ClientsTitle" Text="Клиентские файлы" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock x:Name="ClientsDesc" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <ComboBox x:Name="ClientGameCombo" Width="130" SelectionChanged="OnClientGameChanged" />
+                  <TextBox x:Name="ClientDirBox" Width="420" PlaceholderText="Папка установленной игры" />
+                  <Button x:Name="ClientBrowseButton" Classes="ghost" Content="Обзор…" Click="OnClientBrowseClick" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="ClientCheckButton" Classes="ghost" Content="Проверить файлы" Click="OnClientCheckClick" />
+                  <Button x:Name="ClientCopyButton" Classes="primary" Content="Скопировать клиентские файлы" Click="OnClientCopyClick" />
+                  <Button x:Name="ClientRemoteButton" Classes="ghost" Content="Проверка на другом ПК…" Click="OnRemoteClientCheckClick" />
+                </StackPanel>
+                <SelectableTextBlock x:Name="ClientResultText" Text="" Foreground="#a9b7cc" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="16">
+              <StackPanel Spacing="8">
+                <TextBlock x:Name="SettingsTransferTitle" Text="Экспорт и импорт настроек" FontSize="15" FontWeight="SemiBold" />
+                <TextBlock x:Name="SettingsTransferDesc" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="SettingsExportButton" Classes="ghost" Content="Экспорт настроек…" Click="OnSettingsExportClick" />
+                  <Button x:Name="SettingsImportButton" Classes="ghost" Content="Импорт настроек…" Click="OnSettingsImportClick" />
+                </StackPanel>
+                <SelectableTextBlock x:Name="SettingsTransferResult" Text="" Foreground="#a9b7cc" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="16">
+              <StackPanel Spacing="6">
+                <TextBlock x:Name="ResultTitle" Text="Результат" FontSize="15" FontWeight="SemiBold" />
+                <SelectableTextBlock x:Name="SettingsResultText" Text="—" Foreground="#a9b7cc" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="16">
+              <StackPanel Spacing="4">
+                <TextBlock x:Name="AboutTitle" Text="О программе" FontSize="15" FontWeight="SemiBold" />
+                <SelectableTextBlock x:Name="AboutText" Text="BF-Portable Launcher 0.1.0-beta" Foreground="#8897ad" FontSize="12.5" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

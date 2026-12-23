@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BF-Portable Launcher — инструкция по запуску</title>
+<meta name="description" content="Инструкция по запуску BF-Portable Launcher (BF-Portable 2026): стенд, игровые серверы, Blaze, Battlelog, RCON, MapList, клиентские файлы. На русском и английском языках.">
+<style>
+:root{
+  --bg:#0b1018;
+  --bg-2:#0e1520;
+  --panel:#111a27;
+  --panel-2:#152233;
+  --ink:#e8eef7;
+  --muted:#93a3ba;
+  --line:#223147;
+  --line-2:#2d3f59;
+  --accent:#6aa5ff;
+  --accent-soft:rgba(106,165,255,.13);
+  --amber:#f2b45c;
+  --amber-soft:rgba(242,180,92,.1);
+  --ok:#62d39a;
+  --ok-soft:rgba(98,211,154,.1);
+  --ui-bg:#17263a;
+  --ui-border:#34527d;
+  --code-bg:#0f1724;
+  --code-ink:#cfe0f7;
+  --radius:12px;
+  --font-body:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display:"Bahnschrift", "DIN Alternate", "Segoe UI Semibold", "Segoe UI", sans-serif;
+  --font-mono:Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 420px at 82% -8%, rgba(106,165,255,.16), transparent 62%), radial-gradient(700px 360px at 0% 0%, rgba(98,211,154,.05), transparent 60%);
+  background-repeat:no-repeat;
+}
+[hidden]{display:none !important}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+code{
+  font-family:var(--font-mono);
+  font-size:.88em;
+  background:var(--code-bg);
+  border:1px solid var(--line);
+  border-radius:5px;
+  padding:1px 5px;
+  overflow-wrap:anywhere;
+  color:var(--code-ink);
+}
+.i18n-en{display:none}
+html[lang="en"] .i18n-ru{display:none}
+html[lang="en"] .i18n-en{display:inline}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(11,16,24,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;font-family:var(--font-display);font-size:16px;font-weight:700;letter-spacing:.02em}
+.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--accent);color:#08111f;font-size:13px;font-weight:800;letter-spacing:.02em;flex:none}
+.brand-name{white-space:nowrap}
+.brand-doc{color:var(--muted);font-weight:400;white-space:nowrap;font-size:14.5px}
+.brand-doc::before{content:"/";margin-right:10px;color:var(--line-2)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.langswitch{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:2px;background:var(--panel)}
+.langswitch button{appearance:none;border:0;background:transparent;color:var(--muted);font:600 12.5px/1 var(--font-body);letter-spacing:.04em;padding:8px 12px;border-radius:999px;cursor:pointer}
+.langswitch button[aria-pressed="true"]{background:var(--accent);color:#08111f}
+.langswitch button:hover{color:var(--ink)}
+.langswitch button[aria-pressed="true"]:hover{color:#08111f}
+.print-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);font:600 13px/1 var(--font-body);padding:9px 13px;border-radius:999px;cursor:pointer}
+.print-btn:hover{border-color:var(--accent);background:var(--panel-2)}
+
+/* hero */
+.hero{max-width:1180px;margin:0 auto;padding:54px 28px 10px}
+.kicker{margin:0 0 14px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero h1{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(40px,6.4vw,72px);line-height:1.02;letter-spacing:.005em}
+.lede{margin:18px 0 0;max-width:62ch;font-size:18px;line-height:1.55;color:var(--muted)}
+.legend{margin:14px 0 0;font-size:13.5px;color:var(--muted);max-width:74ch}
+.pipeline{
+  list-style:none;margin:30px 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;
+}
+.pipeline li{min-width:0}
+.pipeline a{
+  position:relative;display:flex;flex-direction:column;gap:4px;height:100%;
+  padding:14px 14px 13px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  text-decoration:none;color:var(--ink);
+  transition:border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.pipeline a:hover,.pipeline a:focus-visible{border-color:var(--accent);background:var(--panel-2);transform:translateY(-2px)}
+.pipeline a::after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:6px;border-top:1.5px solid var(--line-2);border-right:1.5px solid var(--line-2);transform:translateY(-50%) rotate(45deg)}
+.pipeline li:last-child a::after{display:none}
+.pipeline .num{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.pipeline .name{font-family:var(--font-display);font-size:21px;font-weight:700;letter-spacing:.01em;line-height:1.2}
+.pipeline .sub{font-size:12px;color:var(--muted);line-height:1.35}
+
+/* layout */
+.layout{max-width:1180px;margin:0 auto;padding:34px 28px 84px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+.side{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;padding-right:4px}
+.toc-title{font-family:var(--font-display);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.toc{list-style:none;margin:0 0 22px;padding:0;border-left:1px solid var(--line)}
+.toc a{display:flex;gap:10px;padding:7px 0 7px 14px;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.35;border-left:2px solid transparent;margin-left:-1px}
+.toc a:hover{color:var(--ink);border-left-color:var(--accent)}
+.toc .n{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);padding-top:2px;flex:none}
+.shortcut{border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;background:var(--panel)}
+.shortcut .st{font-family:var(--font-display);font-size:15px;font-weight:700;margin:0 0 8px}
+.shortcut ol{margin:0;padding-left:20px;font-size:13px;color:var(--muted);line-height:1.55}
+.shortcut li{margin:0 0 5px}
+.shortcut li::marker{color:var(--accent);font-weight:600}
+.shortcut .ui{font-size:12px;padding:1px 5px}
+
+/* content */
+.content{min-width:0;max-width:900px}
+.content section{padding-top:6px;margin-bottom:52px}
+.content [id]{scroll-margin-top:92px}
+h2{display:flex;align-items:baseline;gap:14px;margin:0 0 18px;font-family:var(--font-display);font-size:clamp(24px,3vw,31px);line-height:1.15;font-weight:700;letter-spacing:.005em}
+h2 .hnum{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em;flex:none;padding-top:4px}
+h3{margin:26px 0 10px;font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:.01em}
+.content p{margin:0 0 12px;max-width:74ch}
+.content ul,.content ol{margin:0 0 14px;padding-left:22px}
+.content li{margin:0 0 8px;max-width:74ch}
+.content li::marker{color:var(--accent)}
+.content li>ul{margin-top:6px}
+.ui{
+  padding:1px 6px;border:1px solid var(--ui-border);border-radius:6px;background:var(--ui-bg);
+  color:var(--ink);font-size:.92em;font-weight:600;line-height:1.5;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+ol.steps{list-style:none;counter-reset:step;padding:0;margin:0 0 16px}
+ol.steps>li{counter-increment:step;position:relative;padding-left:46px;margin:0 0 16px;max-width:74ch}
+ol.steps>li::before{
+  content:counter(step,decimal-leading-zero);position:absolute;left:0;top:3px;
+  font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.03em;
+}
+.callout{position:relative;margin:18px 0 20px;padding:14px 16px 14px 18px;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 var(--radius) var(--radius) 0;background:var(--amber-soft);max-width:78ch}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.callout p{margin:0;max-width:none}
+.callout p+p{margin-top:8px}
+.callout .ct{font-weight:700;color:var(--ink)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:14px 0 20px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+thead th{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;background:var(--bg-2)}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+tbody tr:last-child td{border-bottom:0}
+td code,th code{font-size:.88em}
+pre.code{
+  font-family:var(--font-mono);font-size:13.5px;line-height:1.6;background:var(--code-bg);
+  border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:12px 0 20px;
+  color:var(--code-ink);white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.foot{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#08111f;padding:8px 12px;border-radius:0 0 8px 0;font-weight:600;z-index:50}
+.skip:focus{left:0}
+
+@media (max-width: 980px){
+  .layout{grid-template-columns:1fr;gap:26px;padding-top:26px}
+  .side{position:static;max-height:none;overflow:visible}
+  .toc{border-left:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;margin-bottom:18px}
+  .toc a{border-left:0;padding:6px 0;margin-left:0}
+  .toc a:hover{border-left-color:transparent}
+  .hero{padding-top:38px}
+}
+@media (max-width: 760px){
+  .brand-doc{display:none}
+  .pipeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pipeline li:last-child{grid-column:1 / -1}
+  .pipeline li:last-child a{flex-direction:row;align-items:baseline;flex-wrap:wrap}
+  .pipeline a::after{display:none}
+}
+@media (max-width: 560px){
+  .topbar-in{padding:9px 16px;gap:8px}
+  .brand-name{display:none}
+  .hero{padding:30px 16px 4px}
+  .lede{font-size:16.5px}
+  .layout{padding:22px 16px 60px}
+  .toc{grid-template-columns:1fr 1fr;gap:2px 14px}
+  .toc a{font-size:13px}
+  .content section{margin-bottom:40px}
+  h2{gap:10px}
+  table{font-size:13.5px}
+  th,td{padding:9px 10px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+@media print{
+  :root{
+    --bg:#fff;--bg-2:#fff;--panel:#fff;--panel-2:#fff;--ink:#111;--muted:#444;
+    --line:#c9ced6;--line-2:#9aa3ae;--accent:#0b4c96;--accent-soft:#eef4fb;
+    --amber:#8a4b00;--amber-soft:#fdf6ea;--ok:#0b6b3d;--ok-soft:#eef8f2;
+    --ui-bg:#f1f4f8;--ui-border:#9fb1c8;--code-bg:#f5f7fa;--code-ink:#111;
+  }
+  body{background:#fff !important;background-image:none !important;color:#111;font-size:11pt;line-height:1.45}
+  .topbar,.side,.skip,.no-print{display:none !important}
+  .hero{max-width:none;padding:0 0 14px}
+  .kicker{color:#0b4c96}
+  .hero h1{font-size:26pt}
+  .lede{max-width:none;font-size:12pt;color:#333}
+  .pipeline{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px}
+  .pipeline a{padding:8px;border-radius:6px;transform:none !important}
+  .pipeline .name{font-size:12pt}
+  .pipeline .sub{font-size:8.5pt}
+  .layout{display:block;max-width:none;margin:0;padding:10px 0 0}
+  .content{max-width:none}
+  .content section{margin-bottom:22px;padding-top:0}
+  h2{font-size:16pt;margin-bottom:8px}
+  h3{font-size:12.5pt;margin:12px 0 6px}
+  .content p,.content li{max-width:none}
+  .table-wrap{overflow:visible;border-radius:6px}
+  table{font-size:9.5pt}
+  thead th{background:#fff}
+  tr,pre,.callout,.pipeline,.shortcut{break-inside:avoid}
+  thead{display:table-header-group}
+  h2,h3{break-after:avoid}
+  pre.code{white-space:pre-wrap;word-break:break-word}
+  a{color:inherit;text-decoration:none}
+  .foot{break-inside:avoid}
+  @page{margin:14mm 13mm}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">BF</span>
+      <span class="brand-name">BF-Portable Launcher</span>
+      <span class="brand-doc i18n-ru">Инструкция по запуску</span>
+      <span class="brand-doc i18n-en">Launch Guide</span>
+    </div>
+    <div class="top-actions">
+      <div class="langswitch" role="group" aria-label="Язык / Language">
+        <button id="lang-ru" type="button" lang="ru" aria-pressed="true">RU</button>
+        <button id="lang-en" type="button" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="print-btn" class="print-btn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span class="i18n-ru">Печать</span><span class="i18n-en">Print</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RUSSIAN ================= -->
+<article class="lang" id="guide-ru" lang="ru">
+  <a class="skip" href="#ru-main">К содержанию</a>
+
+  <header class="hero">
+    <p class="kicker">BF-Portable Launcher · BF-Portable 2026</p>
+    <h1>Инструкция по запуску</h1>
+    <p class="lede">Как поднять стенд и игровые серверы BF-Portable 2026, подтвердить вход в Blaze, открыть Battlelog и подключить игру к локальным серверам.</p>
+    <p class="legend">Плашки вроде <span class="ui">Запустить стенд</span> — кнопки и разделы лаунчера.</p>
+    <ol class="pipeline" aria-label="Путь запуска: стенд, серверы, Blaze OK, Battlelog, игра">
+      <li><a href="#ru-s4"><span class="num">01</span><span class="name">Стенд</span><span class="sub">MySQL · Apache · BlazeServer · BC2</span></a></li>
+      <li><a href="#ru-s3"><span class="num">02</span><span class="name">Серверы</span><span class="sub">выборочно по галочкам</span></a></li>
+      <li><a href="#ru-step-5"><span class="num">03</span><span class="name">Blaze OK</span><span class="sub">сервер зарегистрирован</span></a></li>
+      <li><a href="#ru-step-6"><span class="num">04</span><span class="name">Battlelog</span><span class="sub">выбор сервера и Join</span></a></li>
+      <li><a href="#ru-s7"><span class="num">05</span><span class="name">Игра</span><span class="sub">клиентские файлы на месте</span></a></li>
+    </ol>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <p class="toc-title">Содержание</p>
+      <nav aria-label="Содержание">
+        <ul class="toc">
+          <li><a href="#ru-s1"><span class="n">01</span><span>Что понадобится</span></a></li>
+          <li><a href="#ru-s2"><span class="n">02</span><span>Первый запуск</span></a></li>
+          <li><a href="#ru-s3"><span class="n">03</span><span>Быстрый старт</span></a></li>
+          <li><a href="#ru-s4"><span class="n">04</span><span>Как всё устроено и порты</span></a></li>
+          <li><a href="#ru-s5"><span class="n">05</span><span>Настройка серверов</span></a></li>
+          <li><a href="#ru-s6"><span class="n">06</span><span>RCON-консоль и MapList</span></a></li>
+          <li><a href="#ru-s7"><span class="n">07</span><span>Клиентские файлы</span></a></li>
+          <li><a href="#ru-s8"><span class="n">08</span><span>Остановка, трей, журнал</span></a></li>
+          <li><a href="#ru-s9"><span class="n">09</span><span>Диагностика и проблемы</span></a></li>
+          <li><a href="#ru-s10"><span class="n">10</span><span>Командная строка</span></a></li>
+          <li><a href="#ru-s11"><span class="n">11</span><span>Где что лежит</span></a></li>
+        </ul>
+      </nav>
+      <div class="shortcut">
+        <p class="st">Короткий путь</p>
+        <ol>
+          <li><span class="ui">Службы</span> → отметить серверы «В автозапуск».</li>
+          <li>Нажать <span class="ui">Запустить стенд</span>.</li>
+          <li>Нажать <span class="ui">Запустить серверы (N)</span> и дождаться «Blaze OK».</li>
+          <li>Battlelog → Join.</li>
+        </ol>
+      </div>
+    </aside>
+
+    <main class="content" id="ru-main" tabindex="-1">
+        <p>BF-Portable 2026 Launcher — единое окно для локальной сборки <strong>BF-Portable 2026</strong> (Battlefield 3, Battlefield 4, Battlefield Hardline, Bad Company 2 и Battlelog). Лаунчер запускает стенд и игровые серверы, настраивает их, подтверждает вход в Blaze, даёт RCON-консоль и редактор MapList, поддерживает серверы с ботами, хранит историю настроек и копирует клиентские файлы в папку игры. Профиль закрепляется на «BF-Portable 2026» — выбор профиля отдельно не требуется.</p>
+        <p>Язык интерфейса переключается флажками в правом верхнем углу (7 языков, по умолчанию русский). В инструкции названия кнопок и разделов выделены <code>так</code> — они совпадают с подписями в окне лаунчера.</p>
+      <section id="ru-s1">
+        <h2><span class="hnum">01</span>Что понадобится</h2>
+      <ul>
+        <li>Windows 10/11 x64.</li>
+        <li>.NET не требуется — лаунчер поставляется self-contained (всё необходимое в папке <code>BF-Portable-2026-Launcher</code>).</li>
+        <li>Папка <strong>BF-Portable 2026</strong> (например, <code>C:\BF-Portable2026</code>) со всем содержимым сборки: <code>Xampp</code>, <code>blazeserver</code>, <code>Battlefield_4_Server</code>, <code>Battlefield_3_Server</code>, <code>Battlefield_BFH_Server</code>, <code>Battlefield_bc2_Server</code>, <code>BFBC2-EMU</code>, <code>client files</code>.</li>
+        <li>Папка сборки лаунчера — та, в которой лежит <code>BF-Portable-2026-Launcher.exe</code>. Запускать нужно именно этот exe: рядом с ним находятся DLL и <code>BF-Portable-2026-Launcher.runtimeconfig.json</code>, поэтому один exe без папки не заработает.</li>
+      </ul>
+        <p>Пути на этом компьютере:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Что</th><th scope="col">Где</th></tr></thead>
+            <tbody>
+              <tr><td>Лаунчер</td><td><code>C:\BF-Portable2026\BF-Portable-Launcher\BF-Portable-2026-Launcher.exe</code></td></tr>
+              <tr><td>CLI (необязательно)</td><td><code>C:\BF-Portable2026\BF-Portable-Launcher\bf-launcher-cli.exe</code></td></tr>
+              <tr><td>Сборка BF-Portable 2026</td><td><code>C:\BF-Portable2026</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="ru-s2">
+        <h2><span class="hnum">02</span>Первый запуск</h2>
+      <ol class="steps">
+        <li>Запустите <code>BF-Portable-2026-Launcher.exe</code>.</li>
+        <li>Откройте раздел <code>Настройки</code> (значок в левой панели).</li>
+        <li>Укажите папку сборки: нажмите <code>Обзор…</code> и выберите папку портала либо впишите путь вручную (например, <code>C:\BF-Portable2026</code>).</li>
+        <li>Профиль закрепляется на «BF-Portable 2026» — выбор профиля отдельно не требуется.</li>
+        <li>Нажмите <code>Сохранить и определить</code>. Лаунчер определит состав стенда и число служб.</li>
+        <li>Убедитесь, что включена галочка «Автоматически исправлять пути в конфигах XAMPP и портала при старте»: лаунчер сам подставит актуальные пути и сохранит резервные копии <code>*.launcher-bak</code> изменённых файлов. Кнопка <code>Проверить конфиги</code> показывает, что будет исправлено, ничего не меняя.</li>
+        <li>При необходимости измените «Поведение лаунчера»:
+          <ul>
+            <li>«Автоперезапускать упавшие игровые серверы» — включено по умолчанию;</li>
+            <li>«При открытии лаунчера запускать стенд и отмеченные серверы» — по желанию;</li>
+            <li>«Сворачивать в трей при закрытии окна» — по желанию.</li>
+          </ul>
+        </li>
+      </ol>
+      </section>
+      <section id="ru-s3">
+        <h2><span class="hnum">03</span>Быстрый старт: запуск серверов</h2>
+      <ol class="steps">
+        <li>Откройте раздел <code>Службы</code>.</li>
+        <li>Отметьте галочками «В автозапуск» нужные игровые серверы, например «Battlefield 4 Server 1» или «Battlefield BC 2 Server 1». Выбор сохраняется между запусками.</li>
+        <li>Нажмите вверху <code>Запустить стенд</code>. Лаунчер по очереди запустит MySQL, Apache, BlazeServer и эмулятор BC2 — без игровых серверов. Дождитесь сообщения «Стенд запущен (4 из 4)».</li>
+        <li>Нажмите <code>Запустить серверы (N)</code>. Запустятся только отмеченные серверы; если стенд ещё не работает, лаунчер сначала поднимет его. Кнопка <code>Запустить</code> на карточке запускает один сервер вместе с зависимостями.</li>
+        <li id="ru-step-5">Дождитесь на карточке статуса «работает» и отметки «Blaze OK» — сервер зарегистрировался в локальном Blaze. Для BF3 вход в Blaze занимает до ~40 с, для BF4 и Hardline — до ~30–50 с.</li>
+        <li id="ru-step-6">Откройте раздел <code>Серверы и портал</code> и нажмите <code>Открыть Battlelog в окне</code> (или <code>Открыть в браузере</code>). Войдите в Battlelog, выберите сервер и нажмите Join.</li>
+      </ol>
+        <div class="callout ok">
+          <p><span class="ct">Быстрый вариант.</span> Кнопка <code>Всё + портал</code> вверху запускает стенд, отмеченные серверы и сразу открывает Battlelog.</p>
+        </div>
+        <p>Если ни на одном сервере не стоит галочка «В автозапуск», при нажатии <code>Запустить серверы</code> лаунчер попросит её поставить.</p>
+      </section>
+      <section id="ru-s4">
+        <h2><span class="hnum">04</span>Как всё устроено и какие порты используются</h2>
+      <ul>
+        <li><strong>Стенд</strong> — MySQL (база портала), Apache (веб-сервер Battlelog), BlazeServer (эмулятор EA Blaze: авторизация, статистика, сервер-браузер) и эмулятор BC2 (MASE). Ими управляют кнопки <code>Запустить стенд</code> и <code>Остановить стенд</code>.</li>
+        <li><strong>Игровые серверы</strong> — по 4 инстанса BF4, BF3, Hardline и BC2. У каждого своя карточка: <code>Запустить</code> / <code>Остановить</code>, <code>Настроить</code> и галочка «В автозапуск». Служба «Клиент (BFUlauncher)» запускается только вручную и в «Запустить серверы» / «Стоп всё» не входит.</li>
+        <li><strong>Верхние кнопки</strong>: <code>Запустить стенд</code>, <code>Остановить стенд</code>, <code>Запустить серверы (N)</code>, <code>Остановить серверы</code> (только игровые серверы, стенд не трогает), <code>Всё + портал</code>, <code>Стоп всё</code> (и серверы, и стенд).</li>
+      </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Компонент</th><th scope="col">Назначение</th><th scope="col">Порты</th></tr></thead>
+            <tbody>
+              <tr><td>Battlelog (Apache)</td><td>HTTP / HTTPS портала</td><td>TCP 80, 443</td></tr>
+              <tr><td>MySQL</td><td>База данных портала</td><td>TCP 3306</td></tr>
+              <tr><td>BlazeServer</td><td>Эмулятор EA Blaze</td><td>TCP 10080, 10081, 42127</td></tr>
+              <tr><td>Эмулятор BC2 (MASE)</td><td>Plasma / Theater для BC2</td><td>TCP 19021, 19026, 18390, 18395, 9946</td></tr>
+              <tr><td>BF4, инстансы 1–4</td><td>Игровые серверы</td><td>UDP 25100–25103; RCON TCP 47800–47803</td></tr>
+              <tr><td>BF3, инстансы 1–4</td><td>Игровые серверы</td><td>UDP 25300–25303; RCON TCP 47900–47903</td></tr>
+              <tr><td>Hardline, инстансы 1–4</td><td>Игровые серверы</td><td>UDP 25200–25203; RCON TCP 47600–47603</td></tr>
+              <tr><td>Bad Company 2, инстансы 1–4</td><td>Игровые серверы</td><td>UDP 19567–19570; RCON TCP 47400–47403</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Бот-серверы (<code>bc2-bots</code>, <code>bf3-bots</code>, <code>bf4-bots</code>, <code>bfh-bots</code>) — отдельные сервисы, дублирующие поведение базы сервера той же игры, но с ботами. У них есть своя галочка «В автозапуск» — отмеченные бот-серверы запускаются кнопками «Запустить серверы» и «Всё + портал» (и при автозапуске лаунчера), а с карточки — кнопкой «Запустить» или «Запустить всё с ботами». В карточке бот-сервера можно выбрать бот-мод: список берётся из манифестов <code>Bots\&lt;мод&gt;\mod.json</code> (например, для BF4 доступны <code>Battl4Bots beta (SanDiegoLAN)</code> и <code>Battl4Bots 13.12.26</code>). При смене мода файлы копируются в папку сервера (заменяемые сохраняются рядом как <code>.launcher-bak</code>, папка настроек <code>BotMod</code> не перезаписывается), поэтому серверы этой игры должны быть остановлены. Новый мод добавляется папкой в <code>Bots\</code> с файлом <code>mod.json</code> — пересборка лаунчера не нужна. Мод можно поставить кнопкой <code>Установить мод…</code> (папка или ZIP-архив — лаунчер сам создаст <code>mod.json</code>), а <code>Проверить обновления</code> покажет более новые версии в <code>Bots</code> и моды, файлы которых не установлены или обновлены (старые версии не предлагаются). При смене мода dll прошлого мода, которых нет в новом, убираются (или возвращаются из <code>.launcher-bak</code>), а перед изменением сохраняется снимок в «История настроек» («перед сменой мода»). После запуска бот-сервера в карточке появляется «мод загружен» или «мод не загружен» (проверка также пишется в журнал); блок <code>Bot mods</code> добавлен в диагностический отчёт. В карточке также есть кнопка «Папка мода» (открывает папку настроек мода) и кнопка «Установить файлы» при статусе «мод не установлен».</p>
+        <p>Если обычный сервер и сервер с ботами одной игры используют одни и те же порты (например, «Battlefield 4 Server 1» и «Battlefield 4 (боты)»), одновременно они работать не могут: карточка занятого сервера показывается с жёлтым статусом «конфликт порта» и подсказкой, кто занял порт. Нажмите <code>Запустить</code> на нужном сервере и подтвердите <code>Остановить и запустить</code> — лаунчер штатно остановит другой сервер, переключит бот-лоадер и запустит выбранный.</p>
+      </section>
+      <section id="ru-s5">
+        <h2><span class="hnum">05</span>Настройка игровых серверов</h2>
+        <p>Нажмите <code>Настроить</code> на карточке сервера — откроется окно «Настройки сервера».</p>
+      <ul>
+        <li><strong>Сервер</strong>: название, описание, максимум игроков, Hardcore. Для BF4 также «Разрешить командира» и «Разрешить наблюдателей», для Hardline — «Разрешить хакера (Hacker)», для BC2 — «Режим Vietnam».</li>
+        <li><strong>Пресеты</strong> <code>Обычный</code> и <code>Хардкор</code> заполняют параметры одним нажатием; после выбора пресета проверьте поля и нажмите <code>Сохранить</code>.</li>
+        <li><strong>Тикрейт</strong> (BF4 и Hardline): 60 Гц — стандарт, 120 Гц — повышенная частота. Значение хранится в общем <code>Win32Game.cfg</code> и действует для всех серверов игры — перезапустите их.</li>
+        <li><strong>XP и разблокировка оружия</strong>: множитель XP (BF3, BF4, Hardline — x1 или x2; BC2 — обычный, x2 или x5), «All Unlock», «UL Ammo», «UL Mags». XP и разблокировки лежат в общих файлах игры (<code>server.xml</code>, для BC2 — <code>startup-00.fbrb</code>) и применяются после перезапуска её серверов. При множителе выше x1 лаунчер сам продлевает расписание XP, чтобы оно действовало сейчас.</li>
+        <li><strong>Пароль RCON</strong>: 4–32 символа, только латинские буквы, цифры, <code>_</code> и <code>-</code>. Кнопки <code>Показать</code> и <code>Сгенерировать</code> помогают его задать. Пароль записывается в <code>Startup.txt</code> (<code>admin.password</code>) и в батник (<code>ADMINPASSWORD</code>) и вступает в силу после перезапуска сервера.</li>
+        <li><strong>«Применить эти правила ко всем серверам … (N шт.)»</strong> — копирует на остальные серверы той же игры правила, тикрейт, XP, разблокировки, число игроков и пароль RCON. Названия и описания серверов не изменяются.</li>
+        <li><code>Экспорт…</code> и <code>Импорт…</code> сохраняют и загружают настройки в JSON-файл — удобно для переноса на другой компьютер или резервной копии.</li>
+        <li><code>Сохранить</code> записывает только изменившиеся файлы; перед изменением каждого файла создаётся копия <code>*.launcher-bak</code>. Если менять нечего, лаунчер сообщит «Изменений нет».</li>
+      </ul>
+        <div class="callout">
+          <p><span class="ct">Важно.</span> <code>Startup.txt</code> и батники у каждого сервера свои, а XP, тикрейт, разблокировки и настройки эмулятора BC2 (<code>BFBC2-EMU\config.ini</code>) — общие для всех серверов игры. После сохранения перезапустите серверы этой игры.</p>
+        </div>
+        <p><strong>Настройки ботов</strong> (только у серверов с ботами): в окне <code>Настроить</code> появляется секция выбранного бот-мода. Для BC2 (Project Phoenix) это <code>phoenix.ini</code>: сложность и точность ботов, задержка респауна, техника, вертолёты, оживление, чат, цели Rush. Для BF3 (AltBotMod) — <code>BotMod\enhanced_&lt;порт&gt;.ini</code>, который переопределяет <code>enhanced.ini</code> только для этого сервера: сложность, агрессивность, урон, классы, маршруты, техника и авиация, обучение и Live map; при сохранении в <code>BotMod_&lt;порт&gt;.cmd</code> пишется <code>ehreload</code>, чтобы запущенный сервер перечитал настройки. Для Hardline (Thugbot) — <code>Thugbot.ini</code> в папке сервера: сложность, агрессивность, доля защитников, полный бой, укрытия, техника и вертолёты, урон техники, обучение прицелу, чат; при сохранении в <code>Thugbot_cmd.txt</code> пишется <code>ini</code>. Изменения сохраняются с резервной копией <code>.launcher-bak</code> и снимком в «Истории настроек»; у BC2 новые значения читаются при следующем подключении ботов (перезапустите бот-сервер).</p>
+      </section>
+      <section id="ru-s6">
+        <h2><span class="hnum">06</span>RCON-консоль и MapList</h2>
+        <p>Раздел <code>RCON и карты</code> работает с BF3, BF4 и Hardline (для BC2 RCON в лаунчере недоступен).</p>
+        <p>Карточка «Состояние сервера» показывает текущую карту и режим, число игроков, позицию в ротации, следующую карту и время раунда, а также список игроков. Кнопки <code>Следующая карта</code>, <code>Перезапустить раунд</code> и <code>Завершить раунд</code> отправляют серверу <code>mapList.runNextRound</code>, <code>mapList.restartRound</code> и <code>mapList.endRound</code>; <code>Обновить</code> перечитывает состояние.</p>
+        <p>Галочка <code>Автообновление (7 с)</code> включает опрос сервера раз в 7 секунд, пока открыт раздел <code>RCON и карты</code>; под строкой состояния видно время последнего обновления (<code>обновлено 18:42:10</code>). Когда на сервере меняется карта, лаунчер показывает уведомление «Карта сменилась» и пишет строку в консоль RCON и журнал. Раз в 7 секунд лаунчер также следит за файлом MapList на диске: если его изменили снаружи (вручную или другим инструментом), а в редакторе нет несохранённых правок, список перечитывается; у запущенного сервера он сразу применяется командой <code>mapList.load</code>. Если в редакторе есть несохранённые правки, лаунчер предупреждает об этом в консоли RCON вместо перезагрузки списка.</p>
+        <p>Блок «Быстрые команды» под консолью:</p>
+      <ul>
+        <li>поле «Текст объявления…» и кнопка <code>Объявить всем</code> — отправляет всем игрокам сообщение через <code>admin.say &lt;текст&gt; all</code>;</li>
+        <li>поле «Игрок:» — выберите ник из списка игроков на сервере или впишите вручную; кнопки <code>Кикнуть</code>, <code>Забанить</code> и <code>Убить</code> отправляют <code>admin.kickPlayer</code>, <code>banList.add name &lt;ник&gt; perm</code> с последующим <code>banList.save</code> и <code>admin.killPlayer</code>. Бан спрашивает подтверждение;</li>
+        <li><code>Следующая карта</code> — <code>mapList.runNextRound</code>;</li>
+        <li><code>Перечитать MapList (mapList.load)</code> — перечитывает <code>MapList.txt</code> с диска на сервере: сначала лаунчер перечитывает файл сам, затем отправляет <code>mapList.load</code> и обновляет состояние;</li>
+        <li><code>Сохранить MapList (mapList.save)</code> — сохраняет текущий список карт сервера на диск;</li>
+        <li>«Новый пароль RCON» и <code>Сменить пароль RCON</code> — проверяет пароль (4–32 символа: латиница, цифры, <code>_</code> и <code>-</code>), сохраняет его в <code>Startup.txt</code> (<code>admin.password</code>) и батник (<code>ADMINPASSWORD</code>) через «Настройки сервера» с бэкапом <code>.launcher-bak</code> и снимком истории. Если сервер запущен, лаунчер сразу пытается применить <code>admin.password</code> и проверить вход с новым паролем; если сервер команду не принял, файлы не меняются и выводится ошибка. После смены пароля на работающем сервере перезапустите его, чтобы новый пароль действовал и после перезапуска; у остановленного сервера пароль вступит в силу при следующем запуске.</li>
+      </ul>
+      <ul>
+        <li>Выберите сервер в списке «Сервер:» и нажмите <code>Проверить RCON</code> — лаунчер подключится к <code>127.0.0.1</code> с паролем из батника сервера и отправит <code>serverInfo</code>.</li>
+        <li>В поле «Команда» введите команду Frostbite (без ведущего слэша) и нажмите <code>Отправить</code>. Примеры: <code>serverInfo</code>, <code>vars.maxPlayers 64</code>, <code>mapList.list</code>, <code>mapList.runNextRound</code>.</li>
+        <li>Команда <code>admin.shutDown</code> (как и <code>shutdown</code>) останавливает сервер. Лаунчер сам использует <code>admin.shutDown</code> для штатной остановки.</li>
+        <li>Изменения через RCON действуют на работающий сервер; постоянные значения задавайте в «Настройках сервера» или в <code>Startup.txt</code>.</li>
+      </ul>
+        <p><strong>MapList.</strong> Ниже RCON-консоли находится редактор MapList:</p>
+      <ul>
+        <li>выберите сервер — в список загрузятся его карты с названиями и режимами и номерами слотов (например, «1. Siege of Shanghai — Conquest Large ×2»);</li>
+        <li>чтобы добавить карту, выберите её в списке «Карта:», режим в «Режим:», число раундов (1–99) и нажмите <code>Добавить</code>;</li>
+        <li>строки можно перетаскивать мышью вверх и вниз; <code>Выше</code> и <code>Ниже</code> меняют порядок, <code>Дублировать</code> вставляет копию выбранной строки сразу под ней;</li>
+        <li>«Раунды: ×N» и кнопки <code>−</code> и <code>+</code> меняют число раундов выбранной карты;</li>
+        <li><code>Убрать</code> удаляет выбранную строку;</li>
+        <li>отметки «• сейчас» и «→ следующая» рядом со строками показывают текущую и следующую карту в ротации сервера, пока редактор совпадает с ротацией сервера и нет несохранённых правок;</li>
+        <li><code>Сделать следующей</code> и <code>Запустить сейчас</code> работают с запущенным сервером через RCON: если редактор совпадает с ротацией сервера, карта ставится по своему индексу (<code>mapList.setNextMapIndex</code>, без запуска для «Сделать следующей»), иначе — по паре карта/режим (при отсутствии в ротации добавляется); «Запустить сейчас» затем сразу запускает <code>mapList.runNextRound</code>;</li>
+        <li><code>Загрузить</code> перечитывает файл с диска, <code>Сохранить MapList</code> записывает изменения (прежний файл копируется в <code>MapList.txt.launcher-bak</code>; если ничего не изменилось, появится сообщение «MapList не изменился»);</li>
+        <li>если <code>MapList.txt</code> изменили на диске снаружи, а в редакторе есть несохранённые правки, лаунчер один раз предупредит об этом в консоли RCON; <code>Загрузить</code> загрузит файл с диска;</li>
+        <li>сервер читает <code>MapList.txt</code> при запуске и при смене карты; чтобы применить новый список без перезапуска, используйте <code>Сохранить MapList</code>, затем <code>Перечитать MapList (mapList.load)</code> или кнопки «Сделать следующей»/«Запустить сейчас».</li>
+      </ul>
+      </section>
+      <section id="ru-s7">
+        <h2><span class="hnum">07</span>Клиентские файлы — чтобы игра подключалась к серверам</h2>
+        <p>Чтобы игра использовала локальный Blaze, в её папке должны лежать файлы из <code>client files\&lt;игра&gt;</code> сборки: <code>BFUlauncher.exe</code>, <code>dinput8.dll</code>, <code>Core\winhttp.dll</code>, <code>*.par</code> и библиотеки. Без них при подключении к BF3 появляется <code>Alert ERR DISCONNECT BLAZE 1 1 1</code>.</p>
+      <ol class="steps">
+        <li>Откройте <code>Настройки</code> → блок «Клиентские файлы».</li>
+        <li>Выберите игру в списке (<code>bf3</code>, <code>bf4</code>, <code>bfh</code>, <code>mohw</code>).</li>
+        <li>Нажмите <code>Обзор…</code> и укажите папку установленной игры (туда, где лежит exe игры).</li>
+        <li>Нажмите <code>Проверить файлы</code>: лаунчер покажет сводку «Файлов: N, отсутствуют: M, устарели: K» и список состояний — «нет: …», «обновить: …», «ок: …».</li>
+        <li>Нажмите <code>Скопировать клиентские файлы</code> и подтвердите. Существующие отличающиеся файлы сохраняются рядом с суффиксом <code>.launcher-bak</code>, служебные <code>.pdb</code> и старые бэкапы не копируются.</li>
+      </ol>
+        <p>Для других компьютеров в локальной сети: перенесите туда папку <code>client files\&lt;игра&gt;</code> (или всю сборку BF-Portable) и скопируйте её содержимое в папку игры либо повторите те же шаги в лаунчере на том ПК. Можно также нажать <code>Проверка на другом ПК…</code>, указать сетевой путь к папке игры (например, <code>\\GAME-PC\Battlefield 4</code>): кнопка <code>Проверить</code> сверит файлы по SHA-256, <code>Скопировать сюда</code> положит файлы с этого ПК в ту папку (нужна запись), а если клиентских файлов на том ПК нет — скопируйте ссылку вида <code>http://&lt;IP этого ПК&gt;/download/BF3-Client.zip</code> и скачайте архив через Battlelog. После обновления сборки копирование нужно повторить. Клиентские файлы можно также скачать с портала Battlelog: «Загрузки» → <code>BC2-Client.zip</code>, <code>BF3-Client.zip</code>, <code>BF4-Client.zip</code>, <code>BFH-Client.zip</code>.</p>
+        <p>После копирования лаунчер показывает напоминание: для BF3 / BF4 / BF Hardline один раз запустите <code>BFUlauncher.exe</code> из папки игры — клиент зарегистрируется, и затем игру можно запускать из Battlelog (кнопка Join). Для Battlefield Bad Company 2 откройте <code>bfbc2.ini</code> в папке игры и проверьте параметр <code>host=</code> — укажите IP компьютера, на котором запущен стенд.</p>
+      </section>
+      <section id="ru-s8">
+        <h2><span class="hnum">08</span>Остановка, автоперезапуск, трей, журнал и история</h2>
+      <ul>
+        <li><strong>Остановка</strong>: кнопка <code>Остановить</code> на карточке — один сервер; <code>Остановить серверы</code> — все игровые серверы, стенд остаётся работать; <code>Остановить стенд</code> — только стенд; <code>Стоп всё</code> — и серверы, и стенд. BF3, BF4 и Hardline останавливаются штатно: лаунчер отправляет RCON-команду <code>admin.shutDown</code>, ждёт завершения процесса (~7 с) и только потом при необходимости завершает его принудительно. BC2 завершается обычным закрытием процесса.</li>
+        <li><strong>Автоперезапуск</strong>: если игровой сервер неожиданно завершился, появляется уведомление «Сервер остановился», лаунчер перезапускает его и сообщает «Сервер перезапущен». Не более 3 перезапусков за 10 минут; при превышении лимита автоперезапуск отключается и выводится уведомление «Автоперезапуск остановлен». Отключается галочкой «Автоперезапускать упавшие игровые серверы» в «Настройках».</li>
+        <li><strong>Конфликт входа в Blaze</strong>: если в логе сервера есть <code>ERR_DUPLICATE_LOGIN</code> и другие игровые серверы не запущены, лаунчер сам перезапустит BlazeServer и повторит запуск. Если другие серверы работают, он предложит остановить их и запустить этот сервер заново либо перезапустить стенд.</li>
+        <li><strong>Трей</strong>: при включённой галочке «Сворачивать в трей при закрытии окна» крестик прячет окно в область уведомлений. Меню значка в трее: «Показать окно», «Запустить всё и открыть портал», «Остановить всё», «Выход»; щелчок по значку открывает окно. Полностью закрыть лаунчер — «Выход» в меню трея.</li>
+        <li><strong>Журнал</strong>: в разделе <code>Журнал</code> выберите «Источник:» — «Журнал лаунчера» или «Лог сервера: &lt;id&gt;», кнопка <code>Обновить</code> перечитывает выбранный источник. Поле «Поиск по журналу…» оставляет только строки, содержащие запрос (без учёта регистра), <code>Копировать</code> кладёт показанные строки в буфер обмена, <code>Открыть файл</code> открывает файл журнала в проводнике (у лаунчера — <code>launcher.log</code>, у сервера — его последний лог).</li>
+        <li><strong>Экспорт и импорт настроек</strong>: «Настройки» → <code>Экспорт настроек…</code> сохраняет в JSON-файл IP, DNS, адрес портала, язык, поведение лаунчера, список автозапуска, папки клиентских файлов и выбранные бот-моды (путь к папке сборки и профиль не переносятся). <code>Импорт настроек…</code> на другом ПК загружает этот файл: лаунчер показывает сводку и спрашивает подтверждение, текущие настройки сохраняет в <code>settings.before-import.json</code>. Предыдущая версия <code>settings.json</code> при каждом изменении также остаётся рядом в <code>settings.backup.json</code>.</li>
+        <li><strong>История настроек</strong>: «Настройки» → «История настроек». Перед каждым сохранением и откатом лаунчер делает снимок изменяемых файлов сервера в папку <code>&lt;папка сборки&gt;\.launcher-backups</code> (хранится до 40 снимков). Выберите снимок и нажмите <code>Восстановить</code>, подтвердите — файлы вернутся к выбранному состоянию; текущее состояние тоже сохраняется в историю, поэтому откат можно отменить. <code>Обновить</code> обновляет список.</li>
+        <li><strong>Резервные копии файлов</strong>: рядом с каждым изменённым файлом (конфиги XAMPP и портала, <code>Startup.txt</code>, батники, <code>server.xml</code>, <code>MapList.txt</code>, клиентские файлы) сохраняется копия с суффиксом <code>.launcher-bak</code>.</li>
+      </ul>
+      </section>
+      <section id="ru-s9">
+        <h2><span class="hnum">09</span>Диагностика и типичные проблемы</h2>
+        <p>Раздел <code>Диагностика</code> проверяет:</p>
+      <ul>
+        <li><strong>Порты сборки</strong> — свободен / занят нашим процессом / занят чужим процессом; у зависшего процесса из папки сборки есть кнопка <code>Остановить</code>.</li>
+        <li><strong>MySQL</strong> — открыт ли порт, проходит ли вход, последние строки <code>mysql_error.log</code>; кнопка <code>Починить MySQL</code> (нужны права администратора) создаёт резервную копию баз, убирает устаревший <code>mysql.pid</code>, проверяет <code>my.ini</code>, перезапускает MySQL и проверяет базы.</li>
+        <li><strong>Сеть и брандмауэр</strong> — текущий IP, сравнение с <code>config.cfg</code> (<code>localPlayer</code>, <code>externPlayer</code>), путь <code>serverPath</code>, статус правил брандмауэра. Кнопки <code>Подставить текущий IP</code> и <code>Создать правила брандмауэра</code> (нужен UAC) помогают клиентам из локальной сети.</li>
+        <li>Кнопки <code>Проверить снова</code> и <code>Скопировать отчёт</code> (отчёт копируется в буфер обмена). Если перед запуском стенда найдены конфликты портов, лаунчер предупредит и спросит, продолжать ли.</li>
+      </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Симптом</th><th scope="col">Что сделать</th></tr></thead>
+            <tbody>
+              <tr><td>При подключении к BF3: <code>Alert ERR DISCONNECT BLAZE 1 1 1</code></td><td>В папке игры нет клиентских файлов BF3. «Настройки» → «Клиентские файлы» → <code>bf3</code> → папка игры → <code>Проверить файлы</code> → <code>Скопировать клиентские файлы</code>, затем перезапустить игру.</td></tr>
+              <tr><td>На карточке статус «нет файла»</td><td>Неверная папка сборки или в ней нет нужных файлов. «Настройки» → проверить «Папку сборки» → <code>Сохранить и определить</code>.</td></tr>
+              <tr><td>На карточке «Blaze: нет входа»</td><td>Сервер запущен, но не подтвердил вход в Blaze. Если другие игровые серверы не запущены, лаунчер сам перезапустит BlazeServer и повторит запуск. Иначе нажмите <code>Остановить серверы</code>, затем запустите нужный сервер снова, либо <code>Остановить стенд</code> → <code>Запустить стенд</code>. Подробности — в «Журнале» и логе сервера.</td></tr>
+              <tr><td>В логе <code>ERR_DUPLICATE_LOGIN</code></td><td>Blaze занят старой сессией логина. Нажмите <code>Остановить серверы</code> и запустите нужный сервер заново либо перезапустите стенд.</td></tr>
+              <tr><td>«Порт … занят чужим процессом» или MySQL не запускается</td><td>«Диагностика»: остановить процесс на порту (если это ваш процесс), <code>Остановить чужой MySQL</code>, <code>Починить MySQL</code>, затем <code>Проверить снова</code>.</td></tr>
+              <tr><td>Battlelog не открывается</td><td>Убедитесь, что стенд запущен (MySQL и Apache), нажмите <code>Проверить снова</code> в «Диагностике»; адрес портала — <code>http://localhost/</code>.</td></tr>
+              <tr><td>Клиенты из локальной сети не видят сервер</td><td>«Диагностика» → <code>Подставить текущий IP</code> и <code>Создать правила брандмауэра</code> (подтвердите UAC); на клиентских ПК скопируйте файлы из <code>client files\&lt;игра&gt;</code>.</td></tr>
+              <tr><td>«Не найден файл» или настройки не сохраняются</td><td>Проверьте «Папку сборки» в «Настройках»; вернуть прежнее состояние можно через «История настроек» → <code>Восстановить</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="ru-s10">
+        <h2><span class="hnum">10</span>Командная строка (необязательно)</h2>
+        <p><code>bf-launcher-cli.exe</code> повторяет основные действия лаунчера без интерфейса. Путь к сборке берётся из <code>--root</code>, переменной <code>BF_LAUNCHER_ROOT</code> или настроек лаунчера.</p>
+        <pre class="code">bf-launcher-cli.exe status
+bf-launcher-cli.exe --root C:\BF-Portable2026 start bf4-1
+bf-launcher-cli.exe start-servers
+bf-launcher-cli.exe rcon bf4-1 serverInfo
+bf-launcher-cli.exe stop bf4-1
+bf-launcher-cli.exe clients-check bf3 "C:\Games\BF3"
+bf-launcher-cli.exe restart bc2-bots
+bf-launcher-cli.exe report C:\Temp\bf-report.txt
+bf-launcher-cli.exe selftest</pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Команда</th><th scope="col">Что делает</th></tr></thead>
+            <tbody>
+              <tr><td><code>detect</code></td><td>Определяет состав стенда и показывает список служб</td></tr>
+              <tr><td><code>status</code></td><td>Проверяет состояние служб (процессы и порты)</td></tr>
+              <tr><td><code>check</code> / <code>apply</code></td><td>Показывает, какие конфиги XAMPP и портала нужно поправить; применяет правку с копиями <code>.launcher-bak</code></td></tr>
+              <tr><td><code>start-stand</code> / <code>stop-stand</code></td><td>Запускает / останавливает только стенд</td></tr>
+              <tr><td><code>start-servers</code> / <code>stop-servers</code></td><td>Запускает / останавливает только отмеченные или все игровые серверы</td></tr>
+              <tr><td><code>start &lt;id&gt;</code> / <code>stop &lt;id&gt;</code></td><td>Запускает / останавливает одну службу (например, <code>bf4-1</code>, <code>bc2-2</code>)</td></tr>
+              <tr><td><code>restart &lt;id&gt;</code></td><td>Останавливает и снова запускает одну службу (например, <code>bc2-bots</code>)</td></tr>
+              <tr><td><code>report [файл]</code></td><td>Диагностический отчёт (порты, сеть, MySQL) в файл или на экран</td></tr>
+              <tr><td><code>start-all</code> / <code>stop-all</code></td><td>Запускает стенд и отмеченные серверы / останавливает всё</td></tr>
+              <tr><td><code>settings-get &lt;id&gt;</code></td><td>Показывает настройки сервера в JSON</td></tr>
+              <tr><td><code>settings-export &lt;id&gt; &lt;файл&gt;</code> / <code>settings-import &lt;id&gt; &lt;файл&gt;</code></td><td>Выгружает / загружает настройки сервера в JSON-файл</td></tr>
+              <tr><td><code>rcon &lt;id&gt; &lt;команда&gt;</code></td><td>Выполняет команду Frostbite RCON (BF3, BF4, Hardline)</td></tr>
+              <tr><td><code>backups</code> / <code>restore-backup &lt;id&gt;</code></td><td>Показывает снимки истории настроек / откатывает к снимку</td></tr>
+              <tr><td><code>clients-check &lt;игра&gt; &lt;папка&gt;</code> / <code>clients-copy &lt;игра&gt; &lt;папка&gt;</code></td><td>Проверяет / копирует клиентские файлы (<code>bf3</code>, <code>bf4</code>, <code>bfh</code>, <code>mohw</code>)</td></tr>
+              <tr><td><code>selftest</code></td><td>Smoke-тест настроек и резервных копий на временной копии конфигов; рабочие файлы сборки не изменяются</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="ru-s11">
+        <h2><span class="hnum">11</span>Где что лежит</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Что</th><th scope="col">Путь</th></tr></thead>
+            <tbody>
+              <tr><td>Настройки и журнал лаунчера</td><td><code>%LOCALAPPDATA%\BF-Launcher-2026\settings.json</code>, <code>%LOCALAPPDATA%\BF-Launcher-2026\launcher.log</code></td></tr>
+              <tr><td>Резервные копии настроек лаунчера</td><td><code>%LOCALAPPDATA%\BF-Launcher-2026\settings.backup.json</code> (предыдущая версия), <code>settings.before-import.json</code> (перед импортом)</td></tr>
+              <tr><td>Настройки бот-модов</td><td>BC2: <code>Bots\&lt;мод&gt;\phoenix.ini</code>; BF3: <code>BotMod\enhanced.ini</code> и <code>BotMod\enhanced_&lt;порт&gt;.ini</code>; Hardline: <code>Battlefield_BFH_Server\Thugbot.ini</code></td></tr>
+              <tr><td>История настроек</td><td><code>&lt;папка сборки&gt;\.launcher-backups\</code></td></tr>
+              <tr><td>Резервные копии изменённых файлов</td><td>Рядом с файлом: <code>*.launcher-bak</code> (у MapList — <code>MapList.txt.launcher-bak</code>)</td></tr>
+              <tr><td>Конфиг портала</td><td><code>&lt;папка сборки&gt;\Xampp\htdocs\config.cfg</code></td></tr>
+              <tr><td>Серверы BF4 / Hardline / BF3</td><td><code>&lt;папка сборки&gt;\Battlefield_4_Server\Instance\Admin\Startup.txt</code> (аналогично <code>Battlefield_BFH_Server</code>, <code>Battlefield_3_Server</code>; у следующих инстансов — <code>Instance2</code>, <code>Instance3</code>, <code>Instance4</code>)</td></tr>
+              <tr><td>Серверы BC2</td><td><code>&lt;папка сборки&gt;\Battlefield_bc2_Server\Instance\AdminScripts\Startup.txt</code>, <code>Instance\ServerOptions.ini</code>, <code>Instance\maplist.txt</code></td></tr>
+              <tr><td>MapList BF4 / Hardline / BF3</td><td><code>&lt;папка сборки&gt;\Battlefield_4_Server\Instance\Admin\MapList.txt</code> (аналогично для других игр и инстансов)</td></tr>
+              <tr><td>Клиентские файлы</td><td><code>&lt;папка сборки&gt;\client files\bf3</code> (также <code>bf4</code>, <code>bfh</code>, <code>mohw</code>)</td></tr>
+              <tr><td>Логи игровых серверов</td><td><code>&lt;папка сборки&gt;\Battlefield_4_Server\Instance\Logs\RuntimeLog_*.log</code> (аналогично для BF3, Hardline и инстансов)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="foot">
+        <span>BF-Portable Launcher · BF-Portable 2026</span>
+        <span>Печать этой страницы: кнопка <span class="ui">Печать</span> или Ctrl+P</span>
+      </footer>
+    </main>
+  </div>
+</article>
+
+<!-- ================= ENGLISH ================= -->
+<article class="lang" id="guide-en" lang="en" hidden>
+  <a class="skip" href="#en-main">Skip to content</a>
+
+  <header class="hero">
+    <p class="kicker">BF-Portable Launcher · BF-Portable 2026</p>
+    <h1>Launch Guide</h1>
+    <p class="lede">How to bring up the BF-Portable 2026 stand and game servers, confirm the Blaze login, open Battlelog and connect the game to the local servers.</p>
+    <p class="legend">Chips like <span class="ui">Start stand</span> are launcher buttons and sections.</p>
+    <ol class="pipeline" aria-label="Launch path: stand, servers, Blaze OK, Battlelog, game">
+      <li><a href="#en-s4"><span class="num">01</span><span class="name">Stand</span><span class="sub">MySQL · Apache · BlazeServer · BC2</span></a></li>
+      <li><a href="#en-s3"><span class="num">02</span><span class="name">Servers</span><span class="sub">selected by checkboxes</span></a></li>
+      <li><a href="#en-step-5"><span class="num">03</span><span class="name">Blaze OK</span><span class="sub">server registered</span></a></li>
+      <li><a href="#en-step-6"><span class="num">04</span><span class="name">Battlelog</span><span class="sub">pick a server and Join</span></a></li>
+      <li><a href="#en-s7"><span class="num">05</span><span class="name">Game</span><span class="sub">client files in place</span></a></li>
+    </ol>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <p class="toc-title">Contents</p>
+      <nav aria-label="Contents">
+        <ul class="toc">
+          <li><a href="#en-s1"><span class="n">01</span><span>What you need</span></a></li>
+          <li><a href="#en-s2"><span class="n">02</span><span>First launch</span></a></li>
+          <li><a href="#en-s3"><span class="n">03</span><span>Quick start</span></a></li>
+          <li><a href="#en-s4"><span class="n">04</span><span>How it works and ports</span></a></li>
+          <li><a href="#en-s5"><span class="n">05</span><span>Server settings</span></a></li>
+          <li><a href="#en-s6"><span class="n">06</span><span>RCON and MapList</span></a></li>
+          <li><a href="#en-s7"><span class="n">07</span><span>Client files</span></a></li>
+          <li><a href="#en-s8"><span class="n">08</span><span>Stopping, tray, log</span></a></li>
+          <li><a href="#en-s9"><span class="n">09</span><span>Diagnostics and problems</span></a></li>
+          <li><a href="#en-s10"><span class="n">10</span><span>Command line</span></a></li>
+          <li><a href="#en-s11"><span class="n">11</span><span>Where things are</span></a></li>
+        </ul>
+      </nav>
+      <div class="shortcut">
+        <p class="st">Short route</p>
+        <ol>
+          <li><span class="ui">Services</span> → tick servers under “Auto-start”.</li>
+          <li>Click <span class="ui">Start stand</span>.</li>
+          <li>Click <span class="ui">Start servers (N)</span> and wait for “Blaze OK”.</li>
+          <li>Battlelog → Join.</li>
+        </ol>
+      </div>
+    </aside>
+
+    <main class="content" id="en-main" tabindex="-1">
+        <p>BF-Portable 2026 Launcher is a single window for the local <strong>BF-Portable 2026</strong> collection (Battlefield 3, Battlefield 4, Battlefield Hardline, Bad Company 2 and Battlelog). It starts the stand and the game servers, configures them, confirms the Blaze login, provides an RCON console and a MapList editor, supports bot servers, keeps a settings history and copies client files into the game folder. The profile is pinned to “BF-Portable 2026” — no separate profile selection is needed.</p>
+        <p>The interface language is switched with the flags in the top-right corner (7 languages; Russian by default). In this guide, button and section names are shown <code>like this</code> — they match the labels in the launcher window.</p>
+      <section id="en-s1">
+        <h2><span class="hnum">01</span>What you need</h2>
+      <ul>
+        <li>Windows 10/11 x64.</li>
+        <li>.NET is not required — the launcher is shipped self-contained (everything you need is in the <code>BF-Portable-2026-Launcher</code> folder).</li>
+        <li>The <strong>BF-Portable 2026</strong> folder (for example, <code>C:\BF-Portable2026</code>) with all of its contents: <code>Xampp</code>, <code>blazeserver</code>, <code>Battlefield_4_Server</code>, <code>Battlefield_3_Server</code>, <code>Battlefield_BFH_Server</code>, <code>Battlefield_bc2_Server</code>, <code>BFBC2-EMU</code>, <code>client files</code>.</li>
+        <li>The launcher build folder — the one containing <code>BF-Portable-2026-Launcher.exe</code>. Start exactly that exe: the DLLs and <code>BF-Portable-2026-Launcher.runtimeconfig.json</code> live next to it, so the exe alone will not run.</li>
+      </ul>
+        <p>Paths on this computer:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Item</th><th scope="col">Location</th></tr></thead>
+            <tbody>
+              <tr><td>Launcher</td><td><code>C:\BF-Portable2026\BF-Portable-Launcher\BF-Portable-2026-Launcher.exe</code></td></tr>
+              <tr><td>CLI (optional)</td><td><code>C:\BF-Portable2026\BF-Portable-Launcher\bf-launcher-cli.exe</code></td></tr>
+              <tr><td>BF-Portable 2026 collection</td><td><code>C:\BF-Portable2026</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="en-s2">
+        <h2><span class="hnum">02</span>First launch</h2>
+      <ol class="steps">
+        <li>Start <code>BF-Portable-2026-Launcher.exe</code>.</li>
+        <li>Open the <code>Settings</code> section (the icon in the left rail).</li>
+        <li>Choose the collection folder: click <code>Browse…</code> and pick the portal folder, or type the path manually (for example, <code>C:\BF-Portable2026</code>).</li>
+        <li>The profile is pinned to “BF-Portable 2026” — no separate profile selection is needed.</li>
+        <li>Click <code>Save and detect</code>. The launcher will detect the stand contents and the number of services.</li>
+        <li>Make sure “Automatically fix paths in XAMPP and portal configs on startup” is ticked: the launcher will insert the current paths itself and keep <code>*.launcher-bak</code> backups of the changed files. The <code>Check configs</code> button shows what would be fixed without changing anything.</li>
+        <li>Adjust “Launcher behavior” if needed:
+          <ul>
+            <li>“Auto-restart crashed game servers” — on by default;</li>
+            <li>“Start the stand and selected servers when the launcher opens” — optional;</li>
+            <li>“Minimize to tray when closing the window” — optional.</li>
+          </ul>
+        </li>
+      </ol>
+      </section>
+      <section id="en-s3">
+        <h2><span class="hnum">03</span>Quick start: launching servers</h2>
+      <ol class="steps">
+        <li>Open the <code>Services</code> section.</li>
+        <li>Tick “Auto-start” next to the game servers you need, for example “Battlefield 4 Server 1” or “Battlefield BC 2 Server 1”. The selection is saved between runs.</li>
+        <li>Click <code>Start stand</code> at the top. The launcher brings up MySQL, Apache, BlazeServer and the BC2 emulator one by one — no game servers. Wait for “Stand started (4 of 4)”.</li>
+        <li>Click <code>Start servers (N)</code>. Only the ticked servers will start; if the stand is not running yet, the launcher starts it first. The <code>Start</code> button on a card starts a single server with its dependencies.</li>
+        <li id="en-step-5">Wait for the “running” status and the “Blaze OK” badge on the card — the server has registered with the local Blaze. For BF3 the Blaze login takes up to ~40 s, for BF4 and Hardline — up to ~30–50 s.</li>
+        <li id="en-step-6">Open <code>Servers and portal</code> and click <code>Open Battlelog in a window</code> (or <code>Open in browser</code>). Log in to Battlelog, pick a server and click Join.</li>
+      </ol>
+        <div class="callout ok">
+          <p><span class="ct">Shortcut.</span> The <code>All + portal</code> button at the top starts the stand and the ticked servers, then opens Battlelog right away.</p>
+        </div>
+        <p>If no server has “Auto-start” ticked, the launcher asks you to tick one when you click <code>Start servers</code>.</p>
+      </section>
+      <section id="en-s4">
+        <h2><span class="hnum">04</span>How it works and which ports are used</h2>
+      <ul>
+        <li><strong>Stand</strong> — MySQL (portal database), Apache (Battlelog web server), BlazeServer (EA Blaze emulator: authentication, stats, server browser) and the BC2 emulator (MASE). The <code>Start stand</code> and <code>Stop stand</code> buttons control only these.</li>
+        <li><strong>Game servers</strong> — 4 instances each of BF4, BF3, Hardline and BC2. Each has its own card: <code>Start</code> / <code>Stop</code>, <code>Configure</code> and the “Auto-start” checkbox. The “Client (BFUlauncher)” service is started manually only and is not included in “Start servers” or “Stop all”.</li>
+        <li><strong>Top buttons</strong>: <code>Start stand</code>, <code>Stop stand</code>, <code>Start servers (N)</code>, <code>Stop servers</code> (game servers only, the stand stays up), <code>All + portal</code>, <code>Stop all</code> (servers and stand).</li>
+      </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Component</th><th scope="col">Purpose</th><th scope="col">Ports</th></tr></thead>
+            <tbody>
+              <tr><td>Battlelog (Apache)</td><td>Portal HTTP / HTTPS</td><td>TCP 80, 443</td></tr>
+              <tr><td>MySQL</td><td>Portal database</td><td>TCP 3306</td></tr>
+              <tr><td>BlazeServer</td><td>EA Blaze emulator</td><td>TCP 10080, 10081, 42127</td></tr>
+              <tr><td>BC2 emulator (MASE)</td><td>Plasma / Theater for BC2</td><td>TCP 19021, 19026, 18390, 18395, 9946</td></tr>
+              <tr><td>BF4, instances 1–4</td><td>Game servers</td><td>UDP 25100–25103; RCON TCP 47800–47803</td></tr>
+              <tr><td>BF3, instances 1–4</td><td>Game servers</td><td>UDP 25300–25303; RCON TCP 47900–47903</td></tr>
+              <tr><td>Hardline, instances 1–4</td><td>Game servers</td><td>UDP 25200–25203; RCON TCP 47600–47603</td></tr>
+              <tr><td>Bad Company 2, instances 1–4</td><td>Game servers</td><td>UDP 19567–19570; RCON TCP 47400–47403</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Bot servers (<code>bc2-bots</code>, <code>bf3-bots</code>, <code>bf4-bots</code>, <code>bfh-bots</code>) are separate services that duplicate the base server of the same game but with bots. They have their own Auto-start checkbox: selected bot servers start with the “Start servers” and “All + portal” buttons (and on launcher auto-start); from the card they are started with “Start” or “Start all with bots”. In the bot server card you can choose a bot mod: the list is built from the <code>Bots\&lt;mod&gt;\mod.json</code> manifests (for BF4, for example, <code>Battl4Bots beta (SanDiegoLAN)</code> and <code>Battl4Bots 13.12.26</code> are available). On selection the mod files are copied into the server folder (replaced files are kept next to them as <code>.launcher-bak</code>, the <code>BotMod</code> settings folder is not overwritten), so the servers of that game must be stopped. A new mod is added as a folder under <code>Bots\</code> with a <code>mod.json</code> file — no launcher rebuild required. A mod can be installed with <code>Install mod…</code> (a folder or ZIP archive — the launcher creates <code>mod.json</code> itself), and <code>Check for updates</code> lists newer versions in <code>Bots</code> and mods whose files are not installed or were updated (older versions are not offered). When switching mods, DLLs of the previous mod that are not part of the new one are removed (or restored from <code>.launcher-bak</code>), and a snapshot is saved to Settings → History (“before mod change”). After a bot server starts the card shows “mod loaded” or “mod not loaded” (also logged); the <code>Bot mods</code> block was added to the diagnostics report. The card also has an Auto-start checkbox (selected bot servers start with “Start servers” and “All + portal”), a “Mod folder” button (opens the mod settings folder) and an “Install files” button when the tag shows “mod not installed”.</p>
+        <p>If a regular server and a bot server of the same game use the same ports (for example, “Battlefield 4 Server 1” and “Battlefield 4 (bots)”), they cannot run at the same time: the occupied server's card shows a yellow “port conflict” status explaining which server holds the port. Click <code>Start</code> on the server you need and confirm <code>Stop and start</code>: the launcher stops the other server gracefully, switches the bot loader and starts the selected server.</p>
+      </section>
+      <section id="en-s5">
+        <h2><span class="hnum">05</span>Configuring game servers</h2>
+        <p>Click <code>Configure</code> on a server card — the “Server settings” window opens.</p>
+      <ul>
+        <li><strong>Server</strong>: name, description, max players, Hardcore. BF4 also has “Allow commander” and “Allow spectators”, Hardline has “Allow hacker”, BC2 has “Vietnam mode”.</li>
+        <li><strong>Presets</strong> <code>Normal</code> and <code>Hardcore</code> fill the options in one click; after applying a preset, review the fields and click <code>Save</code>.</li>
+        <li><strong>Tick rate</strong> (BF4 and Hardline): 60 Hz is standard, 120 Hz is the high update rate. It is stored in the shared <code>Win32Game.cfg</code> and applies to all servers of that game — restart them.</li>
+        <li><strong>XP and weapon unlocks</strong>: XP multiplier (BF3, BF4, Hardline — x1 or x2; BC2 — Normal, x2 or x5), “All Unlock”, “UL Ammo”, “UL Mags”. XP and unlocks live in the game's shared files (<code>server.xml</code>; <code>startup-00.fbrb</code> for BC2) and take effect after the game servers are restarted. With a multiplier above x1 the launcher extends the XP schedule automatically so it is active now.</li>
+        <li><strong>RCON (admin) password</strong>: 4–32 characters, Latin letters, digits, <code>_</code> and <code>-</code> only. The <code>Show</code> and <code>Generate</code> buttons help set it. The password is written to <code>Startup.txt</code> (<code>admin.password</code>) and the batch file (<code>ADMINPASSWORD</code>) and takes effect after the server restarts.</li>
+        <li><strong>“Apply these rules to all … servers (N total)”</strong> — copies rules, tick rate, XP, unlocks, player count and RCON password to the other servers of the same game. Server names and descriptions stay unchanged.</li>
+        <li><code>Export…</code> and <code>Import…</code> save and load settings as a JSON file — handy for moving to another computer or keeping a backup.</li>
+        <li><code>Save</code> writes only the files that changed; before each file is modified a <code>*.launcher-bak</code> copy is created. If nothing needs changing, the launcher reports “No changes”.</li>
+      </ul>
+        <div class="callout">
+          <p><span class="ct">Note.</span> <code>Startup.txt</code> and batch files are individual per server, while XP, tick rate, unlocks and the BC2 emulator config (<code>BFBC2-EMU\config.ini</code>) are shared by all servers of the game. Restart the servers of that game after saving.</p>
+        </div>
+        <p><strong>Bot settings</strong> (bot servers only): the <code>Configure</code> window shows a section for the selected bot mod. For BC2 (Project Phoenix) it edits <code>phoenix.ini</code>: bot difficulty and accuracy, respawn delay, vehicles, helicopters, reviving, chat, Rush objectives. For BF3 (AltBotMod) it edits <code>BotMod\enhanced_&lt;port&gt;.ini</code>, which overrides <code>enhanced.ini</code> for this server only: difficulty, aggression, damage, classes, routes, vehicles and aircraft, learning and Live map; saving also writes <code>ehreload</code> to <code>BotMod_&lt;port&gt;.cmd</code> so a running server re-reads its settings. For Hardline (Thugbot) it edits <code>Thugbot.ini</code> in the server folder: difficulty, aggression, defending share, full combat, cover peeking, vehicles and helicopters, vehicle damage, aim learning, chat; saving writes <code>ini</code> to <code>Thugbot_cmd.txt</code>. Changes are saved with a <code>.launcher-bak</code> backup and a Settings history snapshot; on BC2 the new values are read when the bots attach next (restart the bot server).</p>
+      </section>
+      <section id="en-s6">
+        <h2><span class="hnum">06</span>RCON console and MapList</h2>
+        <p>The <code>RCON and maps</code> section works with BF3, BF4 and Hardline (RCON is not available for BC2 in the launcher).</p>
+        <p>The “Server status” card shows the current map and mode, player count, rotation position, next map and round time, plus the player list. <code>Next map</code>, <code>Restart round</code> and <code>End round</code> send <code>mapList.runNextRound</code>, <code>mapList.restartRound</code> and <code>mapList.endRound</code>; <code>Refresh</code> re-reads the state.</p>
+        <p>The <code>Auto-refresh (7 s)</code> checkbox polls the server every 7 seconds while the <code>RCON and maps</code> section is open; the time of the last update is shown under the status line (<code>updated 18:42:10</code>). When the map changes on the server, the launcher shows a “Map changed” notification and writes a line to the RCON console and the log. Every 7 seconds the launcher also watches the MapList file on disk: if it was changed externally (manually or by another tool) and the editor has no unsaved edits, the list is reloaded; on a running server it is applied immediately with <code>mapList.load</code>. If the editor has unsaved edits, the launcher warns about it in the RCON console instead of overwriting the list.</p>
+        <p>The “Quick commands” block under the console:</p>
+      <ul>
+        <li>the “Message to all players” field and <code>Announce to all</code> send a message to everyone via <code>admin.say &lt;text&gt; all</code>;</li>
+        <li>the “Player:” field — pick a name from the players on the server or type it manually; <code>Kick</code>, <code>Ban</code> and <code>Kill</code> send <code>admin.kickPlayer</code>, <code>banList.add name &lt;name&gt; perm</code> followed by <code>banList.save</code>, and <code>admin.killPlayer</code>. Ban asks for confirmation;</li>
+        <li><code>Next map</code> — <code>mapList.runNextRound</code>;</li>
+        <li><code>Reload MapList (mapList.load)</code> reloads <code>MapList.txt</code> from disk on the server: first the launcher reloads the file itself, then sends <code>mapList.load</code> and refreshes the state;</li>
+        <li><code>Save MapList (mapList.save)</code> saves the current server map list to disk;</li>
+        <li>“New RCON password” and <code>Change RCON password</code> validate the password (4–32 chars: letters, digits, <code>_</code> and <code>-</code>) and save it to <code>Startup.txt</code> (<code>admin.password</code>) and the batch file (<code>ADMINPASSWORD</code>) via Server settings with a <code>.launcher-bak</code> backup and a settings history snapshot. If the server is running, the launcher immediately tries to apply <code>admin.password</code> and checks the login with the new password; if the server rejects the command, the files are left unchanged and an error is shown. After changing the password on a running server, restart it so the new password also works after the restart; for a stopped server the password takes effect on the next start.</li>
+      </ul>
+      <ul>
+        <li>Pick a server under “Server:” and click <code>Test RCON</code> — the launcher connects to <code>127.0.0.1</code> with the password from the server batch file and sends <code>serverInfo</code>.</li>
+        <li>Type a Frostbite command in the “Command” field (without a leading slash) and click <code>Send</code>. Examples: <code>serverInfo</code>, <code>vars.maxPlayers 64</code>, <code>mapList.list</code>, <code>mapList.runNextRound</code>.</li>
+        <li><code>admin.shutDown</code> (like <code>shutdown</code>) stops the server. The launcher itself uses <code>admin.shutDown</code> for a graceful stop.</li>
+        <li>RCON changes affect the running server; for permanent values use “Server settings” or <code>Startup.txt</code>.</li>
+      </ul>
+        <p><strong>MapList.</strong> The MapList editor sits below the RCON console:</p>
+      <ul>
+        <li>pick a server — its maps are loaded into the list with names, modes and slot numbers (for example, “1. Siege of Shanghai — Conquest Large ×2”);</li>
+        <li>to add a map, pick it in the “Map:” list, the mode in “Mode:”, the round count (1–99) and click <code>Add</code>;</li>
+        <li>rows can be dragged up and down with the mouse; <code>Up</code> and <code>Down</code> change the order, <code>Duplicate</code> inserts a copy of the selected row right below it;</li>
+        <li>“Rounds: ×N” and the <code>−</code> / <code>+</code> buttons change the round count of the selected map;</li>
+        <li><code>Remove</code> deletes the selected row;</li>
+        <li>the “• current” and “→ next” markers next to rows show the current and next map in the server rotation while the editor matches the server rotation and has no unsaved edits;</li>
+        <li><code>Make next</code> and <code>Play now</code> work with a running server over RCON: when the editor matches the server rotation, the map is set by its index (<code>mapList.setNextMapIndex</code>, without starting for Make next); otherwise by map/mode pair (added to the rotation when missing). <code>Play now</code> then starts <code>mapList.runNextRound</code> immediately;</li>
+        <li><code>Reload</code> re-reads the file from disk, <code>Save MapList</code> writes the changes (the previous file is copied to <code>MapList.txt.launcher-bak</code>; if nothing changed, you will see “MapList unchanged”);</li>
+        <li>if <code>MapList.txt</code> was changed externally and the editor has unsaved edits, the launcher warns once in the RCON console; <code>Reload</code> loads the file from disk;</li>
+        <li>the server reads <code>MapList.txt</code> on start and on map change; to apply a new list without restarting, click <code>Save MapList</code>, then <code>Reload MapList (mapList.load)</code> or use the Make next / Play now buttons.</li>
+      </ul>
+      </section>
+      <section id="en-s7">
+        <h2><span class="hnum">07</span>Client files — making the game connect to the servers</h2>
+        <p>For the game to use the local Blaze, its folder must contain the files from the collection's <code>client files\&lt;game&gt;</code>: <code>BFUlauncher.exe</code>, <code>dinput8.dll</code>, <code>Core\winhttp.dll</code>, <code>*.par</code> and libraries. Without them, connecting to BF3 shows <code>Alert ERR DISCONNECT BLAZE 1 1 1</code>.</p>
+      <ol class="steps">
+        <li>Open <code>Settings</code> → “Client files”.</li>
+        <li>Pick the game from the list (<code>bf3</code>, <code>bf4</code>, <code>bfh</code>, <code>mohw</code>).</li>
+        <li>Click <code>Browse…</code> and choose the installed game folder (where the game exe is).</li>
+        <li>Click <code>Check files</code>: the launcher shows the summary “Files: N, missing: M, outdated: K” and the state list — “missing: …”, “update: …”, “ok: …”.</li>
+        <li>Click <code>Copy client files</code> and confirm. Existing differing files are kept next to it with the <code>.launcher-bak</code> suffix; <code>.pdb</code> files and old backups are not copied.</li>
+      </ol>
+        <p>For other computers on the local network: copy the <code>client files\&lt;game&gt;</code> folder there (or the whole BF-Portable collection) and copy its contents into the game folder, or repeat the same steps in the launcher on that PC. You can also click <code>Check on another PC…</code> and enter the network path to the game folder (for example, <code>\\GAME-PC\Battlefield 4</code>): <code>Check</code> compares the files by SHA-256, <code>Copy here</code> copies the files from this PC into that folder (write access required), and if the other PC has no client files, copy the link like <code>http://&lt;this PC IP&gt;/download/BF3-Client.zip</code> and download the archive via Battlelog. After updating the collection, repeat the copy. The client files can also be downloaded from the Battlelog portal: “Downloads” → <code>BC2-Client.zip</code>, <code>BF3-Client.zip</code>, <code>BF4-Client.zip</code>, <code>BFH-Client.zip</code>.</p>
+        <p>After copying, the launcher shows a reminder: for BF3 / BF4 / BF Hardline run <code>BFUlauncher.exe</code> from the game folder once — the client registers, and then the game can be launched from Battlelog (Join). For Battlefield Bad Company 2, open <code>bfbc2.ini</code> in the game folder and check the <code>host=</code> parameter — set it to the IP of the computer running the stand.</p>
+      </section>
+      <section id="en-s8">
+        <h2><span class="hnum">08</span>Stopping, auto-restart, tray, log and history</h2>
+      <ul>
+        <li><strong>Stopping</strong>: <code>Stop</code> on a card — one server; <code>Stop servers</code> — all game servers, the stand keeps running; <code>Stop stand</code> — the stand only; <code>Stop all</code> — both servers and stand. BF3, BF4 and Hardline stop gracefully: the launcher sends the RCON command <code>admin.shutDown</code>, waits for the process to exit (~7 s) and only then kills it if needed. BC2 is stopped by terminating its process.</li>
+        <li><strong>Auto-restart</strong>: if a game server exits unexpectedly, a “Server stopped” notification appears, the launcher restarts it and reports “Server restarted”. At most 3 restarts per 10 minutes; above that auto-restart is disabled and an “Auto-restart stopped” notification is shown. Turned off by “Auto-restart crashed game servers” in <code>Settings</code>.</li>
+        <li><strong>Blaze login conflict</strong>: if the server log contains <code>ERR_DUPLICATE_LOGIN</code> and no other game servers are running, the launcher restarts BlazeServer itself and retries the launch. If other servers are running, it asks you to stop them and start this server again or restart the stand.</li>
+        <li><strong>Tray</strong>: with “Minimize to tray when closing the window” ticked, the X button hides the window to the notification area. Tray icon menu: “Show window”, “Start all and open portal”, “Stop all”, “Exit”; clicking the icon opens the window. To close the launcher completely, use “Exit” in the tray menu.</li>
+        <li><strong>Log</strong>: in the <code>Log</code> section choose “Source:” — “Launcher log” or “Server log: &lt;id&gt;”; <code>Refresh</code> re-reads the selected source. The “Search log…” field keeps only lines containing the query (case-insensitive), <code>Copy</code> puts the shown lines on the clipboard, <code>Open file</code> reveals the log file in Explorer (for the launcher — <code>launcher.log</code>, for a server — its latest log).</li>
+        <li><strong>Export and import settings</strong>: <code>Settings</code> → <code>Export settings…</code> saves the IP, DNS, portal URL, language, launcher behavior, auto-start list, client file folders and selected bot mods to a JSON file (the collection folder path and profile are not transferred). <code>Import settings…</code> on another PC loads that file: the launcher shows a summary and asks for confirmation, keeping the current settings in <code>settings.before-import.json</code>. The previous version of <code>settings.json</code> is also kept next to it in <code>settings.backup.json</code> on every change.</li>
+        <li><strong>Settings history</strong>: <code>Settings</code> → “Settings history”. Before every save and restore the launcher snapshots the server's editable files into <code>&lt;collection folder&gt;\.launcher-backups</code> (up to 40 snapshots are kept). Pick a snapshot and click <code>Restore</code>, then confirm — the files return to that state; the current state is saved to history too, so the rollback can be undone. <code>Refresh</code> updates the list.</li>
+        <li><strong>File backups</strong>: next to every changed file (XAMPP and portal configs, <code>Startup.txt</code>, batch files, <code>server.xml</code>, <code>MapList.txt</code>, client files) a copy with the <code>.launcher-bak</code> suffix is kept.</li>
+      </ul>
+      </section>
+      <section id="en-s9">
+        <h2><span class="hnum">09</span>Diagnostics and common problems</h2>
+        <p>The <code>Diagnostics</code> section checks:</p>
+      <ul>
+        <li><strong>Collection ports</strong> — free / held by our process / held by another process; a stuck process from the collection folder has a <code>Stop</code> button.</li>
+        <li><strong>MySQL</strong> — whether the port is open, whether login succeeds, the last lines of <code>mysql_error.log</code>; the <code>Fix MySQL</code> button (administrator rights required) backs up the databases, removes a stale <code>mysql.pid</code>, checks <code>my.ini</code>, restarts MySQL and verifies the databases.</li>
+        <li><strong>Network and firewall</strong> — the current IP, comparison with <code>config.cfg</code> (<code>localPlayer</code>, <code>externPlayer</code>), the <code>serverPath</code> path, the firewall rule status. The <code>Use current IP</code> and <code>Create firewall rules</code> buttons (UAC required) help LAN clients.</li>
+        <li>Buttons <code>Check again</code> and <code>Copy report</code> (the report is copied to the clipboard). If port conflicts are found before starting the stand, the launcher warns you and asks whether to continue.</li>
+      </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Symptom</th><th scope="col">What to do</th></tr></thead>
+            <tbody>
+              <tr><td>Connecting to BF3 shows <code>Alert ERR DISCONNECT BLAZE 1 1 1</code></td><td>The game folder lacks the BF3 client files. <code>Settings</code> → “Client files” → <code>bf3</code> → game folder → <code>Check files</code> → <code>Copy client files</code>, then restart the game.</td></tr>
+              <tr><td>A card shows “file missing”</td><td>Wrong collection folder or the required files are absent. <code>Settings</code> → check “Collection folder” → <code>Save and detect</code>.</td></tr>
+              <tr><td>A card shows “Blaze: not logged in”</td><td>The server started but did not confirm the Blaze login. If no other game servers are running, the launcher restarts BlazeServer itself and retries. Otherwise click <code>Stop servers</code> and start the server again, or <code>Stop stand</code> → <code>Start stand</code>. See <code>Log</code> and the server log for details.</td></tr>
+              <tr><td>The log shows <code>ERR_DUPLICATE_LOGIN</code></td><td>Blaze is held by an old login session. Click <code>Stop servers</code> and start the needed server again, or restart the stand.</td></tr>
+              <tr><td>“Port … held by another process” or MySQL does not start</td><td><code>Diagnostics</code>: stop the process on the port (if it is yours), <code>Stop foreign MySQL</code>, <code>Fix MySQL</code>, then <code>Check again</code>.</td></tr>
+              <tr><td>Battlelog does not open</td><td>Make sure the stand is running (MySQL and Apache), click <code>Check again</code> in <code>Diagnostics</code>; the portal address is <code>http://localhost/</code>.</td></tr>
+              <tr><td>LAN clients cannot see the server</td><td><code>Diagnostics</code> → <code>Use current IP</code> and <code>Create firewall rules</code> (confirm UAC); on client PCs copy the files from <code>client files\&lt;game&gt;</code>.</td></tr>
+              <tr><td>“File not found” or settings do not save</td><td>Check the “Collection folder” in <code>Settings</code>; use “Settings history” → <code>Restore</code> to roll back.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="en-s10">
+        <h2><span class="hnum">10</span>Command line (optional)</h2>
+        <p><code>bf-launcher-cli.exe</code> repeats the launcher's main actions without a GUI. The collection path comes from <code>--root</code>, the <code>BF_LAUNCHER_ROOT</code> environment variable or the launcher settings.</p>
+        <pre class="code">bf-launcher-cli.exe status
+bf-launcher-cli.exe --root C:\BF-Portable2026 start bf4-1
+bf-launcher-cli.exe start-servers
+bf-launcher-cli.exe rcon bf4-1 serverInfo
+bf-launcher-cli.exe stop bf4-1
+bf-launcher-cli.exe clients-check bf3 "C:\Games\BF3"
+bf-launcher-cli.exe restart bc2-bots
+bf-launcher-cli.exe report C:\Temp\bf-report.txt
+bf-launcher-cli.exe selftest</pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>detect</code></td><td>Detects the stand contents and lists the services</td></tr>
+              <tr><td><code>status</code></td><td>Checks service status (processes and ports)</td></tr>
+              <tr><td><code>check</code> / <code>apply</code></td><td>Shows which XAMPP and portal configs need fixing; applies the fix with <code>.launcher-bak</code> copies</td></tr>
+              <tr><td><code>start-stand</code> / <code>stop-stand</code></td><td>Starts / stops the stand only</td></tr>
+              <tr><td><code>start-servers</code> / <code>stop-servers</code></td><td>Starts the ticked servers / stops all game servers</td></tr>
+              <tr><td><code>start &lt;id&gt;</code> / <code>stop &lt;id&gt;</code></td><td>Starts / stops one service (for example, <code>bf4-1</code>, <code>bc2-2</code>)</td></tr>
+              <tr><td><code>restart &lt;id&gt;</code></td><td>Stops and starts one service again (for example, <code>bc2-bots</code>)</td></tr>
+              <tr><td><code>report [file]</code></td><td>Diagnostics report (ports, network, MySQL) to a file or the screen</td></tr>
+              <tr><td><code>start-all</code> / <code>stop-all</code></td><td>Starts the stand and ticked servers / stops everything</td></tr>
+              <tr><td><code>settings-get &lt;id&gt;</code></td><td>Prints the server settings as JSON</td></tr>
+              <tr><td><code>settings-export &lt;id&gt; &lt;file&gt;</code> / <code>settings-import &lt;id&gt; &lt;file&gt;</code></td><td>Exports / imports server settings to a JSON file</td></tr>
+              <tr><td><code>rcon &lt;id&gt; &lt;command&gt;</code></td><td>Runs a Frostbite RCON command (BF3, BF4, Hardline)</td></tr>
+              <tr><td><code>backups</code> / <code>restore-backup &lt;id&gt;</code></td><td>Lists settings history snapshots / restores a snapshot</td></tr>
+              <tr><td><code>clients-check &lt;game&gt; &lt;folder&gt;</code> / <code>clients-copy &lt;game&gt; &lt;folder&gt;</code></td><td>Checks / copies client files (<code>bf3</code>, <code>bf4</code>, <code>bfh</code>, <code>mohw</code>)</td></tr>
+              <tr><td><code>selftest</code></td><td>Smoke test of settings and backups on a temporary copy of the configs; live collection files are not changed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="en-s11">
+        <h2><span class="hnum">11</span>Where things are stored</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Item</th><th scope="col">Path</th></tr></thead>
+            <tbody>
+              <tr><td>Launcher settings and log</td><td><code>%LOCALAPPDATA%\BF-Launcher-2026\settings.json</code>, <code>%LOCALAPPDATA%\BF-Launcher-2026\launcher.log</code></td></tr>
+              <tr><td>Launcher settings backups</td><td><code>%LOCALAPPDATA%\BF-Launcher-2026\settings.backup.json</code> (previous version), <code>settings.before-import.json</code> (before import)</td></tr>
+              <tr><td>Bot mod settings</td><td>BC2: <code>Bots\&lt;mod&gt;\phoenix.ini</code>; BF3: <code>BotMod\enhanced.ini</code> and <code>BotMod\enhanced_&lt;port&gt;.ini</code>; Hardline: <code>Battlefield_BFH_Server\Thugbot.ini</code></td></tr>
+              <tr><td>Settings history</td><td><code>&lt;collection folder&gt;\.launcher-backups\</code></td></tr>
+              <tr><td>Backups of changed files</td><td>Next to the file: <code>*.launcher-bak</code> (for MapList — <code>MapList.txt.launcher-bak</code>)</td></tr>
+              <tr><td>Portal config</td><td><code>&lt;collection folder&gt;\Xampp\htdocs\config.cfg</code></td></tr>
+              <tr><td>BF4 / Hardline / BF3 servers</td><td><code>&lt;collection folder&gt;\Battlefield_4_Server\Instance\Admin\Startup.txt</code> (same for <code>Battlefield_BFH_Server</code>, <code>Battlefield_3_Server</code>; further instances use <code>Instance2</code>, <code>Instance3</code>, <code>Instance4</code>)</td></tr>
+              <tr><td>BC2 servers</td><td><code>&lt;collection folder&gt;\Battlefield_bc2_Server\Instance\AdminScripts\Startup.txt</code>, <code>Instance\ServerOptions.ini</code>, <code>Instance\maplist.txt</code></td></tr>
+              <tr><td>MapList BF4 / Hardline / BF3</td><td><code>&lt;collection folder&gt;\Battlefield_4_Server\Instance\Admin\MapList.txt</code> (same for the other games and instances)</td></tr>
+              <tr><td>Client files</td><td><code>&lt;collection folder&gt;\client files\bf3</code> (also <code>bf4</code>, <code>bfh</code>, <code>mohw</code>)</td></tr>
+              <tr><td>Game server logs</td><td><code>&lt;collection folder&gt;\Battlefield_4_Server\Instance\Logs\RuntimeLog_*.log</code> (same for BF3, Hardline and other instances)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="foot">
+        <span>BF-Portable Launcher · BF-Portable 2026</span>
+        <span>Print this page: the <span class="ui">Print</span> button or Ctrl+P</span>
+      </footer>
+    </main>
+  </div>
+</article>
+
+<script>
+(function () {
+  var html = document.documentElement;
+  var titles = {
+    ru: 'BF-Portable Launcher — инструкция по запуску',
+    en: 'BF-Portable Launcher — Launch Guide'
+  };
+  var ru = document.getElementById('guide-ru');
+  var en = document.getElementById('guide-en');
+  var btnRu = document.getElementById('lang-ru');
+  var btnEn = document.getElementById('lang-en');
+  var printBtn = document.getElementById('print-btn');
+
+  function setLang(lang) {
+    var isEn = lang === 'en';
+    ru.hidden = isEn;
+    en.hidden = !isEn;
+    html.lang = isEn ? 'en' : 'ru';
+    document.title = isEn ? titles.en : titles.ru;
+    btnRu.setAttribute('aria-pressed', String(!isEn));
+    btnEn.setAttribute('aria-pressed', String(isEn));
+    printBtn.setAttribute('aria-label', isEn ? 'Print this guide' : 'Распечатать инструкцию');
+    try { localStorage.setItem('bf-guide-lang', isEn ? 'en' : 'ru'); } catch (e) {}
+  }
+
+  btnRu.addEventListener('click', function () { setLang('ru'); });
+  btnEn.addEventListener('click', function () { setLang('en'); });
+  printBtn.addEventListener('click', function () { window.print(); });
+
+  var initial = 'ru';
+  try {
+    var q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'en' || q === 'ru') {
+      initial = q;
+    } else {
+      var saved = localStorage.getItem('bf-guide-lang');
+      if (saved === 'en' || saved === 'ru') initial = saved;
+    }
+  } catch (e) {}
+  setLang(initial);
+})();
+</script>
+</body>
+</html>

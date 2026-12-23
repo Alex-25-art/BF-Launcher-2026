@@ -1,0 +1,99 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Launcher.Gui.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Window">
+      <Setter Property="Background" Value="#0c0e13" />
+      <Setter Property="Foreground" Value="#e7ebf2" />
+      <Setter Property="FontSize" Value="13.5" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Padding" Value="14,8" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#5b93f7" />
+      <Setter Property="Foreground" Value="#07101f" />
+      <Setter Property="BorderBrush" Value="#7fb2ff" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.primary:pointerover">
+      <Setter Property="Background" Value="#74a5ff" />
+    </Style>
+    <Style Selector="Button.ghost">
+      <Setter Property="Background" Value="#121620" />
+      <Setter Property="Foreground" Value="#c3cede" />
+      <Setter Property="BorderBrush" Value="#232c3c" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.ghost:pointerover">
+      <Setter Property="Background" Value="#1a2233" />
+    </Style>
+    <Style Selector="Button.rail">
+      <Setter Property="Width" Value="42" />
+      <Setter Property="Height" Value="42" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="Button.rail:pointerover">
+      <Setter Property="Background" Value="#141a26" />
+    </Style>
+    <Style Selector="Button.rail.active">
+      <Setter Property="Background" Value="#1b2740" />
+      <Setter Property="BorderBrush" Value="#35548a" />
+    </Style>
+    <Style Selector="Button.rail Path">
+      <Setter Property="Stroke" Value="#8a98ad" />
+      <Setter Property="StrokeThickness" Value="1.5" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+      <Setter Property="Fill" Value="Transparent" />
+      <Setter Property="Width" Value="20" />
+      <Setter Property="Height" Value="20" />
+      <Setter Property="Stretch" Value="Uniform" />
+    </Style>
+    <Style Selector="Button.rail.active Path">
+      <Setter Property="Stroke" Value="#a9c8ff" />
+    </Style>
+    <Style Selector="Button.flag">
+      <Setter Property="Width" Value="24" />
+      <Setter Property="Height" Value="18" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Opacity" Value="0.55" />
+    </Style>
+    <Style Selector="Button.flag:pointerover">
+      <Setter Property="Opacity" Value="0.9" />
+      <Setter Property="Background" Value="#1a2233" />
+    </Style>
+    <Style Selector="Button.flag.active">
+      <Setter Property="Opacity" Value="1" />
+      <Setter Property="Background" Value="#1b2740" />
+      <Setter Property="BorderBrush" Value="#5b93f7" />
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Background" Value="#0f131c" />
+      <Setter Property="BorderBrush" Value="#1e2838" />
+      <Setter Property="Foreground" Value="#e7ebf2" />
+      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="MinHeight" Value="36" />
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="Foreground" Value="#a7b5c9" />
+      <Setter Property="FontSize" Value="12.5" />
+    </Style>
+  </Application.Styles>
+</Application>

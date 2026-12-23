@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Launcher.Core</RootNamespace>
+    <AssemblyName>Launcher.Core</AssemblyName>
+  </PropertyGroup>
+</Project>

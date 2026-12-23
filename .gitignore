@@ -1,0 +1,14 @@
+# Build artifacts
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# MultiTool render-verify output (regenerated on every run)
+docs/.office-verify/
+
+# OS / IDE
+Thumbs.db
+.DS_Store
+.idea/

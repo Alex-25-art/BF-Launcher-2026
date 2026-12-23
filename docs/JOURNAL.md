@@ -1,0 +1,136 @@
+# Журнал проекта BF-Portable Launcher
+
+Хронология работ и решений. Новые записи добавляются в конец файла. Формат: дата, версия или тема, что сделано, проверка, решения и что осталось. Правила ведения — в `README.md` (раздел «Документация, журнал и правила»).
+
+## 2026-12-22 · 0.9.0-beta
+- «Настройки» → экспорт/импорт настроек (JSON): подтверждение перед импортом, `settings.before-import.json`, `settings.backup.json`.
+- Журнал: поиск по строкам, «Копировать», «Открыть файл» (у сервера — его последний лог).
+- «Проверить обновления» бот-модов предлагает только более новые версии.
+- Бэкапы: `BF-Launcher-src-20261222-0.9.0-beta`, `BF-Portable-Launcher-2026-20261222-0.9.0-beta`, `BF-Portable-Launcher-2025-20261222-0.9.0-beta`.
+
+## 2026-12-22 · 0.10.0-beta
+- «Настроить» → «Настройки ботов»: BC2 — `phoenix.ini`, BF3 — `enhanced_<порт>.ini`, Hardline — `Thugbot.ini`; бэкапы `.launcher-bak` и снимки истории.
+- Раздел «RCON и карты»: состояние сервера, кнопки «Следующая карта» / «Перезапустить раунд» / «Завершить раунд», список игроков.
+- Редактор MapList: названия карт и режимов, добавление, «Выше/Ниже», «Убрать», «Сделать следующей», «Запустить сейчас».
+- Бэкапы: `BF-Launcher-src-20261222-0.10.0-beta`, `BF-Portable-Launcher-2026-20261222-0.10.0-beta`, `BF-Portable-Launcher-2025-20261222-0.10.0-beta`.
+
+## 2026-12-22 · 0.11.0-beta
+- «RCON и карты»: автообновление раз в 7 с, время обновления, уведомление «Карта сменилась». Внешнее изменение MapList: перечитать и применить `mapList.load` на запущенном сервере.
+- Редактор MapList: номера слотов, drag&drop, «Дублировать», «−»/«+» для раундов, отметки «• сейчас» / «→ следующая», выбор следующей карты по индексу без запуска.
+- Быстрые команды RCON: `admin.say`, `admin.kickPlayer`, `banList.add name … perm` + `banList.save` (с подтверждением), `admin.killPlayer`, `mapList.runNextRound`, `mapList.load`, `mapList.save`, смена пароля RCON (`admin.password` + `Startup.txt` и батник).
+- Бэкапы 0.11.0-beta сделаны 23.12 перед исправлениями: `…-20261223-0.11.0-beta`.
+
+## 2026-12-23 · Живая проверка 0.11.0 и релиз 0.11.1-beta
+- Проверка на тестовом `bf4-bots` (34 бота): внешнее изменение MapList, маркеры ротации, «Сделать следующей», «Запустить сейчас», быстрые команды RCON.
+- Найдено и исправлено:
+  - внешнее изменение MapList при запущенном бот-сервере давало «сервер остановлен» (бот-сервер и обычный делят RCON-порт 47800) → добавлен `IsRconServerRunning(def)`: учитывает любой сервис профиля с тем же RCON-хостом и портом в состоянии Running (`CheckMapListDiskChangeAsync`, `OnRconChangePasswordClick`);
+  - после `mapList.save` через 7 с срабатывало ложное «Файл MapList изменён на диске…» → `OnRconMapSaveClick` при успехе вызывает `RefreshRconMapList()` и обновляет `_mapListDiskStamp`.
+- `VERSION` → `0.11.1-beta`; обновлены `README.txt` в обоих портативниках; опубликованы GUI (2026, 2025) и CLI.
+- Живая проверка 0.11.1: внешнее изменение — «…перечитан и применён на сервере (mapList.load)», маркеры и ротация верны; «Сделать следующей» и «Запустить сейчас»; `mapList.load` / `mapList.save` из quick-кнопок без ложных срабатываний; бан — диалог подтверждения, `BanList.txt` 98 байт, `banList.list` видит запись, затем `banList.clear` + `banList.save` (файл снова 0 байт; `banList.remove 0` → `InvalidArguments`).
+- Ограничение BotMod (подтверждено сырым RCON-клиентом): `admin.killPlayer` и `admin.kickPlayer` для ботов → `InvalidPlayerName`; `BotModCore.dll` содержит только хуки `admin.eventsEnabled`, `admin.password`, `admin.say`. Лаунчер корректно показывает ответ сервера.
+- Тесты: `botstest` 95/95, `transfertest` 45/45.
+- Уборка: `MapList.txt` восстановлен (29 байт), `BanList.txt` 0 байт, `bf4-bots` остановлен через UI (`admin.shutDown`), лаунчер закрыт, новых `.launcher-bak` / `.launcher-backups` нет.
+- Вне репозитория: в портативники добавлены недостающие CRT/Debug CRT DLL (2026 — 15 файлов, 2025 — 8 файлов; набор для друга — `C:\Users\Admin\Desktop\Fix`).
+- Осталось: живая проверка «Следующая карта» / «Перезапустить раунд» / «Завершить раунд», смены пароля RCON, drag&drop MapList; кик и убийство живого игрока; при желании — подсказка в UI о BotMod-ботах.
+
+## 2026-12-23 · Документация, git, бэкапы
+- Добавлены: `README.md`, `CHANGELOG.md`, `docs/JOURNAL.md`, `tools/backup.ps1`, `.gitignore`.
+- Тесты `botstest` и `transfertest` скопированы из `%TEMP%\gigatool` в `tests/` (ссылки на `Launcher.Core` — относительные), прогнаны из репозитория: 95/95 и 45/45.
+- Инициализирован git-репозиторий (`main`): коммит исходников 0.11.1-beta, коммит документации и инструментов, тег `v0.11.1-beta`.
+- Выполнен бэкап 0.11.1-beta: `BF-Launcher-src-20261223-0.11.1-beta`, `BF-Portable-Launcher-2026-20261223-0.11.1-beta`, `BF-Portable-Launcher-2025-20261223-0.11.1-beta`.
+- Договорённость: документация, журнал, коммиты и бэкапы ведутся при каждой значимой работе (порядок — в `README.md`).
+
+## 2026-12-23 · 0.12.0-beta — откат и сброс настроек ботов
+- `BotSettingsService`: добавлены `OverrideStale` (для BF3 — сравнение sha256 глобального `BotMod\enhanced.ini` с отпечатком в `enhanced_<порт>.ini`; для старых файлов без отпечатка — сравнение времени изменения), `BackupFilePath`, `HasBackup`, `LoadBackupValues` (значения из `.launcher-bak`).
+- `ServerSettingsWindow`: блок «Изменённые параметры» — список отличий от значений по умолчанию, кнопка «Вернуть по умолчанию» у каждого и «Сбросить все изменённые (N)»; кнопка «Вернуть предыдущие настройки (.launcher-bak)» (подставляет значения в форму); жёлтое предупреждение об устаревшем BF3-переопределении.
+- Локализация: +12 ключей `botset.*` во всех 7 языках (паритет 800 ключей).
+- Тесты: `botstest` 104/104 (+9 проверок: `.launcher-bak` и устаревание переопределения BF3/BC2), `transfertest` 45/45.
+- Живая проверка UI: окно «Настроить» для BF3 (AltBotMod 35.2) — блок изменённых параметров отображается; переключение «Разное оружие у ботов» добавило строку «выкл (по умолчанию вкл)» и кнопки сброса; «Вернуть по умолчанию» вернуло значение и строку; «Отмена» — файлы не изменились (`enhanced.ini`, `Startup.txt` без изменений).
+- `VERSION` → `0.12.0-beta`; опубликованы GUI 2026/2025 и CLI в оба портативника; README портативников дополнены «Что нового в 0.12.0».
+- Бэкапы 0.12.0-beta: `BF-Launcher-src-20261223-0.12.0-beta`, `BF-Portable-Launcher-2026-20261223-0.12.0-beta`, `BF-Portable-Launcher-2025-20261223-0.12.0-beta` (после публикации); git-коммит и тег `v0.12.0-beta`.
+
+## 2026-12-23 · Живая проверка RCON/раундов на BF4 и релиз 0.12.1-beta
+- Стенд: `bf4-bots` (34 бота), MapList на время проверки: `MP_Siege ConquestLarge0 2` → `MP_Flooded RushLarge0 1`; после проверки `MapList.txt` восстановлен (29 байт), `BanList.txt` 0 байт, сервер остановлен, лаунчер закрыт.
+- Подтверждено вживую:
+  - «Перезапустить раунд» (`mapList.restartRound`) — «Раунд перезапущен.», таймер раунда сбросился 4:09 → 0:16, счёт обнулился.
+  - «Следующая карта» (`mapList.runNextRound`) — «Переход к следующей карте.»; на карте с двумя раундами переключается на следующий раунд той же карты (Siege → Siege), на карте с одним раундом — на следующую карту (Flood Zone → Siege of Shanghai).
+  - Автообновление статуса (7 с) и уведомление о смене карты: в консоли RCON/журнале «Запущена карта: Flood Zone (Rush)».
+  - «Завершить раунд» в 0.12.0 отправляла `mapList.endRound` без аргумента → сервер BF4 отвечал `InvalidArguments` (баг). Синтаксис: `mapList.endRound <teamId>` (номер победившей команды; подтверждено B3 PowerAdmin/AdKats и живым сервером: с `1`/`2` ответ `OK` или `UnableToEndRound` в зависимости от фазы раунда; в фазе PRE_GAME/начала раунда — `UnableToEndRound`).
+- Исправлено: `RconControlService.EndRoundAsync` шлёт `mapList.endRound 1`; в `botstest` добавлена проверка «rcon end round sends winner team»; `botstest` 105/105, `transfertest` 45/45.
+- Живая проверка после публикации 0.12.1: кнопка «Завершить раунд» больше не даёт `InvalidArguments`, показывает ответ сервера `UnableToEndRound` (на тестовом BotMod-сервере в фазе начала раунда сервер его отклоняет; команда отправляется корректно).
+- Выпуск: `VERSION` → `0.12.1-beta`, опубликованы GUI 2026/2025 и CLI, README портативников и `CHANGELOG.md` обновлены, бэкапы `BF-Launcher-src-20261223-0.12.1-beta` и `BF-Portable-Launcher-2026/2025-20261223-0.12.1-beta`, коммит и тег `v0.12.1-beta`.
+
+## 2026-12-23 · 0.13.0-beta — уведомления и журнал
+- `LogLevels` (`Launcher.Core/LogLevels.cs`): уровень строки журнала лаунчера по ключевым словам (ошибка / предупреждение / информация), серверных логов — по маркерам `: Info:/Warning:/Error:`, токену `(Error)` и запасному шаблону `[12:00:00] Error: …`; строки без маркера наследуют уровень предыдущей. Фильтр «Все / INFO / WARN / ERROR».
+- «Журнал»: комбо «Уровень:» (`LogLevelCombo`), кнопка «Экспорт…» (`LogExportButton`) — сохраняет видимый отфильтрованный текст в `.txt` (UTF-8 без BOM), пишет в журнал «Журнал сохранён: путь»; пустой журнал не экспортируется. Панель журнала переведена на `WrapPanel`, при узком окне кнопки переносятся на вторую строку.
+- Тосты `NotifyOperationResult` для «Запустить/Остановить стенд», «Запустить/Остановить серверы», «Всё + портал», «Стоп всё» и трея, карточек серверов и бот-серверов, «Запустить/Остановить всё с ботами»; при ошибке — тост «Операция не выполнена» с текстом ответа.
+- Локализация: +19 ключей (`log.level_label`, `log.level_all`, `log.filter_none`, `log.export_button`, `log.export_title`, `log.export_done`, `log.export_failed`, `log.export_empty`, `notify.op_failed_title`, `notify.op_stand_started/stopped`, `notify.op_servers_started/stopped`, `notify.op_all_started/stopped`, `notify.op_server_started/stopped`, `notify.op_bots_started/stopped`) во всех 7 языках; паритет 819 ключей.
+- Тесты: `botstest` 113/113 (+8 проверок `LogLevels`), `transfertest` 45/45.
+- Живая проверка UI (0.13.0-beta, профиль 2026): заголовок «Бета 0.13.0»; вкладка «Журнал» — «Уровень: ERROR» → «Строк выбранного уровня не найдено.», поиск «Остановка» оставляет одну строку, «Экспорт…» → диалог «Экспорт журнала» → файл UTF-8 без BOM (60 байт) с отфильтрованной строкой, в журнале лаунчера «Журнал сохранён: …»; тост «Серверы остановлены / Игровые серверы остановлены».
+- Уборка: тестовый файл экспорта удалён, поиск очищен, лаунчер закрыт, `MapList.txt` 29 байт, `BanList.txt` 0 байт, серверы не запускались.
+- Выпуск: `VERSION` → `0.13.0-beta`, опубликованы GUI 2026/2025 и CLI, README портативников и `CHANGELOG.md` обновлены, бэкапы `BF-Launcher-src-20261223-0.13.0-beta` и `BF-Portable-Launcher-2026/2025-20261223-0.13.0-beta`, коммит и тег `v0.13.0-beta`.
+
+## 2026-12-23 · Живые проверки RCON и релиз 0.13.1-beta
+- Стенд/сервер: `bf4-bots` (мод Battl4Bots beta SanDiegoLAN, 34 бота), тест на профиле 2026 (сначала 0.13.0-beta, затем 0.13.1-beta).
+- «Завершить раунд»: в фазе игры (`ROUND OVER! Winning team is 1, round time is 147 seconds`; повторно с `2` — `winning team is 2, round time is 91 seconds`) раунд реально завершается, но сервер BF4 отвечает `UnableToEndRound`; раньше UI показывал «Ошибка RCON: UnableToEndRound». Причина «странных» перезапусков раунда — `vars.roundRestartPlayerCount 1` в Startup.txt: при 0 живых игроков сервер сам вызывает `runNextRound` каждые ~60–95 с; для чистой проверки временно (через RCON, без записи в файлы) ставились `vars.roundRestartPlayerCount 0` и `vars.roundStartPlayerCount 0`.
+- Drag&drop MapList: «Добавить» Dawnbreaker/Air Superiority → перетаскивание второй строки выше первой — порядок в списке сменился («1. Dawnbreaker…», «2. Siege of Shanghai…»), выбранная строка наверху; файл MapList.txt на диске не изменился (29 байт), после «Загрузить» редактор вернулся к `1. Siege of Shanghai — Conquest Large ×2 • сейчас`.
+- Смена пароля RCON: на запущенном сервере введён `QaPass130` → «Пароль RCON изменён на сервере и сохранён в Startup.txt и батнике.»; Startup.txt `admin.password "QaPass130"`, `!StartServer.bat` `ADMINPASSWORD=QaPass130` (остальные батники не тронуты, старые `.launcher-bak` не перезаписаны); вход по старому паролю → `InvalidPasswordHash`, по новому → `OK` (без перезапуска сервера). Возврат `CIARPlOg` через UI: хэши Startup.txt и батников совпали с исходными, вход по старому паролю снова OK, по новому — `InvalidPasswordHash`. Тестовые снимки истории `20261223-115153-002__bf4-1` и `20261223-115313-807__bf4-1` удалены.
+- Кик/«Убить» для бота `[BOT] Pilot US` → `! Ошибка RCON: InvalidPlayerName` (ожидаемо; живого игрока проверить не удалось — клиента BF4 на ПК нет, есть только BC2-клиент, а BC2 не поддерживает Frostbite RCON).
+- Пункт «Напоминалка о клиентских файлах»: в UI уже есть — блок «Настройки → Клиентские файлы» (`clients.desc` про BFUlauncher.exe для BF3/BF4/BF Hardline и `host=` в bfbc2.ini) и диалог после успешного копирования (`ShowClientReminderAsync`, `clients.remind_*`); все 7 языков на месте; правок не потребовалось.
+- Исправлено в 0.13.1-beta: `RconControlService.EndRoundAsync` при ответе `UnableToEndRound` сверяет тикеты команд до/после (`TeamTickets`) — при 0 после завершения раунда возвращает «Раунд завершён.»; если тикеты уже 0 (прогрев) — сообщение `rcon.round_end_warmup`; подсказка `rcon.quick_hint` исправлена (смена пароля на запущенном сервере применяется сразу); `HandleRconMapChange` игнорирует пустые карту/режим (нет тоста «Запущена карта: ()»). Локализация: +1 ключ (паритет 820).
+- Тесты: `botstest` 115/115 (+2: подтверждение завершения по тикетам; сообщение прогрева), `transfertest` 45/45.
+- Живая проверка 0.13.1-beta: «Завершить раунд» при тикетах 800/800 → консоль «Раунд завершён.» и лог `ROUND OVER! Winning team is 1, round time is 94 seconds`; затем при 0:41 → снова «Раунд завершён.» (`round time is 41 seconds`); после перехода раунда через ~61 с в консоли и журнале нет ложной строки «Запущена карта: ()».
+- Уборка: `bf4-bots` остановлен штатно, лаунчер закрыт, файлы сервера совпадают с исходными (Startup.txt 1346 б, батники 569/570/570/570, MapList.txt 29 б, BanList.txt 0 б), снимки истории — исходные 6, временные файлы удалены.
+- Выпуск: `VERSION` → `0.13.1-beta`, опубликованы GUI 2026/2025 и CLI (GUI перепубликован после исправления пустой карты), README портативников, `CHANGELOG.md`, `README.md` обновлены, бэкапы `BF-Launcher-src-20261223-0.13.1-beta` и `BF-Portable-Launcher-2026/2025-20261223-0.13.1-beta`, коммит и тег `v0.13.1-beta`.
+
+## 2026-12-23 · План работ (отложено)
+- Создан `docs/PLAN.md` — отложенный план: живая проверка кика/убийства живого игрока; тосты поверх игры (после теста на клиенте); проверка обновлений лаунчера; пресеты запуска/массовые операции/полировка UI; подсказка в UI про BotMod-ботов; отдельный запуск «с пометкой боты» (отложен по решению пользователя). Ссылка добавлена в `README.md`.
+
+## 2026-12-23 · Hardline: исправлен респавн после смерти (таблицы `bfh_*` и Blaze от 07.10.2026)
+- Причина: в базе `bf` отсутствовали 8 таблиц `bfh_*`; Blaze писал `Table 'bf.bfh_usersettings' doesn't exist` и `Table 'bf.bfh_talliedconsumables' doesn't exist`, `InventoryComponent::getItems` отвечал `ERR_DB_TRANSACTION_NOT_COMPLETE` (186 ERR / 0 OK), после чего игрок кикался с `SecureReason_ServerMaintenance`.
+- Бэкап перед изменениями: `C:\BF-portableProekt\backups\bfh-fix-20261223\` (`bf-db-before-bfh-tables.sql`, `BlazeServerU.exe.20260825`, `BlazeServerU.pdb.20260825`, `config.ini`, `bf.sql.source`).
+- В базу `bf` импортированы 8 таблиц из `C:\BF-Portable\bf.sql`: `bfh_battlepacks`, `bfh_boosts`, `bfh_playerstats`, `bfh_playerstats2`, `bfh_playerstatsunlock`, `bfh_talliedconsumables`, `bfh_unlocks`, `bfh_usersettings` (2156 строк; `bfh_boosts`, `bfh_playerstats2`, `bfh_usersettings` пустые).
+- `C:\BF-Portable2026\blazeserver\BlazeServerU.exe` заменён на версию от 07.10.2026 (SHA256-префикс `1BCAD92F5F9AC32B`), `BlazeServerU.pdb` — на `ADDCC50D375CE3FC` из `C:\BF-Portable\Blazeserver`; стенд и `bfh-bots` запущены через CLI лаунчера.
+- Проверка после запуска (`bfh_server_Final` PID 16760): `onGetItems: result=0` — 30 из 30, `ERR_DB_TRANSACTION_NOT_COMPLETE` = 0, `SecureReason_ServerMaintenance` = 0; в логе Blaze ошибок БД нет; `bfh_talliedconsumables` пополнилась до 29 строк. `VERSION` не менялась (изменений кода лаунчера нет).
+- Осталось: пользователю переподключиться в Hardline и подтвердить респавн после смерти.
+
+## 2026-12-23 · Hardline/Battlelog: откат `BlazeServerU.exe` из-за `ShMem: ERROR`
+- После обновления Blaze 2.0.470-Beta окно показывало `ShMem: ERROR`, а Battlelog не видел сервер. Причина: новый exe создаёт общую память `Global\BlazeServerStats`; без прав администратора (`SeCreateGlobalPrivilege`) создание `Global\` недоступно. Battlelog (`getServerBrowserh.php`, `getServerBrowser.php`, `getServerBrowser4.php`, `getServerBrowsermohw.php` и др.) читает `Local\BlazeServerStats`.
+- Файлы нового exe/PDB сохранены в `C:\BF-portableProekt\backups\bfh-fix-20261223\` (`BlazeServerU.exe.20261007`, `BlazeServerU.pdb.20260912`). В `C:\BF-Portable2026\blazeserver` возвращены прежние `BlazeServerU.exe` (25.08.2026, SHA256-префикс `D0F7CD538761BE4A`, 2.0.183-Beta) и `BlazeServerU.pdb` (`BA7498CC3723F07D`). Таблицы `bfh_*` в базе `bf` оставлены.
+- Проверка: в окне Blaze `ShMem: READY`, `Database: ONLINE`, `Active Servers: 1`; PHP FFI читает `isWriting=0 totalGames=1`, GID 2, `ctype=havana_server`, `name=BF Hardline Server 1`, `level=mp_hills`, `mode=Hostage0`; `GET /getServerBrowserh.php` (Host battlelog.battlefield.com) — 200, в ответе строка `BF Hardline Server 1`, запросы пользователя в Apache обслуживаются.
+- Hardline: `onGetItems: result=0` — 30 из 30, `ERR_DB_TRANSACTION_NOT_COMPLETE` = 0, `SecureReason_ServerMaintenance` = 0. Сервер один раз перезапустился в 13:04:50 (лог перезаписан, причина не зафиксирована); текущий PID 16596 стабильно работает, лаунчер открыт.
+
+## 2026-12-23 · Hardline: после смерти не было кнопки деплоя — смена режима `Hostage0` на `TurfWarLarge0`
+- Причина: MapList был в режиме `Hostage0` (Rescue) — раундовый режим с одной жизнью; после смерти игрок остаётся наблюдателем до конца раунда (раунды по 180 с), тогда как боты Thugbot возрождаются в том же раунде. В логе: `RESCUE Round #1 Over! Winning team is 2, round time is 180 seconds`, `RESCUE Round #2 Over! ... 180 seconds`; `BFServerSoldierHealthStateDead::enter Player Alex ... killed by ...` и возврат в игру на следующем раунде.
+- Бэкап: `C:\BF-Portable2026\Battlefield_BFH_Server\Instance\Admin\MapList.txt.launcher-bak`. В `MapList.txt` все 5 карт переведены на `TurfWarLarge0` (Conquest Large): `MP_Hills`, `XP1_Sawmill`, `xp25_bank`, `xp25_sawmill`, `xp3_cistern02`.
+- Применено на работающем сервере: `mapList.load` → `mapList.list` (5 записей `TurfWarLarge0`) → `mapList.runNextRound`; `serverInfo`: `TurfWarLarge0 xp1_sawmill`, 31/64, счёт 1000:1000; `Alex` в списке игроков. `getItems`/кики — без ошибок.
+- Осталось: пользователю проверить респавн после смерти в новом режиме.
+
+## 2026-12-23 · 0.14.0-beta — тосты не забирают фокус и пропускают клики
+- `Launcher.Core/ToastWindowEffects.cs`: Win32-стили `WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TRANSPARENT`, `SetWindowSubclass` для `WM_NCHITTEST → HTTRANSPARENT`; `Launcher.Gui/ToastWindow.cs`: `ShowActivated = false`, применение стилей и subclass при `Opened`, снятие subclass при `Closed`, убран `PointerPressed` (клик больше не закрывает тост). Вариант с `WS_EX_LAYERED` проверен и отклонён — ломает отрисовку окна Avalonia.
+- Живая проверка на реальном `ToastWindow` (временный harness): `focus_unchanged=True`, `exstyle=0x82000A8`, `hit_is_toast=False` (точка в центре тоста попадает в окно под ним), скриншот подтверждает отрисовку тоста.
+- Тесты: `botstest` 121/121 (+6 проверок `ToastWindowEffects`), `transfertest` 45/45.
+- Выпуск: `VERSION` → `0.14.0-beta`, опубликованы GUI 2026/2025 и CLI, обновлены `CHANGELOG.md`, `README.md`, `README.txt` в обоих портативниках, `docs/PLAN.md` (пункт про тосты убран); бэкапы `BF-Launcher-src-20261223-0.14.0-beta` и `BF-Portable-Launcher-2026/2025-20261223-0.14.0-beta`, коммит и тег `v0.14.0-beta`.
+
+## 2026-12-23 · Живая проверка кика и убийства живого игрока (BF4, 0.14.0-beta)
+- Запущен `BF4 Server 1` (`bf4-1`, порт 25100, RCON 47800, Conquest Large `MP_Siege`); игрок `Alex` зашёл (`listPlayers all`: 1 игрок, team 2).
+- `bf-launcher-cli.exe rcon bf4-1 admin.killPlayer Alex` → `OK: OK` (команда принята сервером; `RconControlService.KillAsync` в UI отправляет ту же команду).
+- `bf-launcher-cli.exe rcon bf4-1 admin.kickPlayer Alex` → `OK: OK`; через 3 с `serverInfo` 0/64, `listPlayers` пуст, в логе `UserRemoved` / `NotifyPlayerRemoved` и `SecureReason_KickedByAdmin` для BlazeId 1. `RconControlService.KickAsync` отправляет `admin.kickPlayer <player> <reason>`.
+- `bf4-1` после проверки остановлен; лаунчер был закрыт перед остановкой через CLI, чтобы авто-перезапуск не поднял сервер снова. `bfh-bots` и стенд работают, лаунчер 0.14.0-beta открыт. `docs/PLAN.md`: пункт «Кик и убийство живого игрока» убран.
+
+## 2026-12-23 · 0.15.0-beta — жёлтый статус конфликта портов и переключение серверов
+- `ServiceState.Conflict` + поля `ServiceStatus.ConflictServiceId/ConflictServiceLabel/ConflictPort`: конфликт обычного сервера и сервера с ботами одной игры на общих портах теперь оформляется отдельным жёлтым статусом «конфликт порта» (`#f2c14e`) с указанием занявшего порт сервера и PID; чужие процессы на порту остаются красной ошибкой. `FindBotMarkerOwner` проверяет владельца процесса, `FindNormalOwnerForBot` работает и для BFH (без переключаемого лоадера).
+- `ServiceManager.StartReplacingAsync`: по подтверждению штатно останавливает конфликтующий сервис, ждёт 500 мс и запускает выбранный; `StartInternalAsync` при прямом запуске конфликта возвращает понятную ошибку; `StopSelectableServersAsync` пропускает `Conflict`, чтобы не принять чужой процесс за свой. `ServiceManager.IsSameGameConflict` используется GUI.
+- GUI: `StateText/StateColor` знают `Conflict`; при нажатии «Запустить» на жёлтой карточке (обычной или бот-сервера) показывается диалог `ConfirmAsync` «Порт 25100 уже занят» с кнопкой «Остановить и запустить»; после подтверждения отмечается ручная остановка конфликтующего сервиса (защита от автоперезапуска) и вызывается `StartReplacingAsync`.
+- Локализация: +6 ключей (`state.conflict`, `conflict.dialog_title`, `conflict.dialog_text`, `conflict.confirm_button`, `status.port_conflict_same_game`, `log.conflict_switch`) во всех 7 языках; добавлен `Localization.HasTranslation` для проверки паритета.
+- Тесты: `botstest` 134/134 (+13 проверок статуса конфликта, паритета локализации и форматирования), `transfertest` 45/45.
+- Живая проверка (новый GUI и CLI из Release): `BF4 Server 1` запущен (PID 11244, порт 25100) → карточка `BF4 (боты)` показывает жёлтый статус «конфликт порта» и «порт 25100 занят сервером «Battlefield 4 Server 1» (PID 11244)…»; по «Запустить» открывается диалог «Порт 25100 уже занят» с кнопкой «Остановить и запустить»; после подтверждения остановлен обычный сервер, запущен `bf4-bots` (PID 13796), `bf4-1` перешёл в жёлтый конфликт. Обратное переключение с карточки `BF4 Server 1`: подтверждение → остановлен `bf4-bots`, запущен `bf4-1` (PID 16048), `bf4-bots` в жёлтом конфликте. Также проверено отображение жёлтого конфликта `BFH Server 1` при работающем `BFH (боты)` (PID 16596). После проверки `BF4 Server 1` и `bf4-bots` остановлены, `bfh-bots` и стенд работают.
+- Выпуск: `VERSION` → `0.15.0-beta`; опубликованы GUI 2026/2025 и CLI 2026/2025 (заголовки «Бета 0.15.0», CLI 0.15.0-beta); обновлены `CHANGELOG.md`, `README.md`, `README.txt` в обоих портативниках, `docs/PLAN.md` (пункт про конфликт BF4 убран), `docs/launch-guide*` и HTML-руководства; бэкапы `BF-Launcher-src-20261223-0.15.0-beta`, `BF-Portable-Launcher-2026-20261223-0.15.0-beta`, `BF-Portable-Launcher-2025-20261223-0.15.0-beta`; git-коммит и тег `v0.15.0-beta`.
+
+## 2026-12-23 · Battlelog: остановленный BF4 больше не отображается как активный
+- Причина: `BlazeServerU` после остановки сервера не удаляет его запись из `Local\BlazeServerStats` (в памяти оставалась запись GID 12 «Battlefield 4 Server 1» с `ctype=warsaw_server` при отсутствии процесса `bf4_Server_Final.exe`); `getServerBrowser4.php` выводил все слоты с `ctype=warsaw_server` без проверки.
+- Решение (изменены только файлы портала 2026; код лаунчера и `VERSION` не менялись): добавлен `C:\BF-Portable2026\Xampp\htdocs\includes\active_servers.php` — через PowerShell `Get-CimInstance Win32_Process -Filter` по `bf4_Server_Final.exe`, `bfh_server_Final.exe`, `bf3_server_Final.exe`, `mohw_server_Final.exe` читает `CommandLine` и извлекает `-Server.ServerName`; `blaze_server_is_active($gnam)` сравнивает нормализованное имя. При неудаче опроса функция возвращает `true` (ничего не скрывается).
+- Фильтр подключён в `getServerBrowser4.php`, `getServerBrowserh.php`, `getServerBrowser.php`, `getServerBrowsermohw.php` и в выпадающие списки ServerInfo: `bf4/pages/serverbrowser4.php`, `bfh/pages/serverbrowserh.php`, `pages/serverbrowser.php`. Синтаксис PHP (`php -l`) всех файлов проверен.
+- Проверка через HTTP: при работающем `bfh-bots` (PID 13072) и остановленных BF4 `getServerBrowser4.php` не содержит «Battlefield 4 Server 1» (`skip=True`), `getServerBrowserh.php` содержит «BF Hardline Server 1»; при запущенном `bf4-1` (PID 10684) `getServerBrowser4.php` снова содержит сервер и ссылку `startBF4`; после остановки BF4 через GUI снова скрыт, BFH остаётся. `getServerBrowser.php` и `getServerBrowsermohw.php` отвечают HTTP 200. Запрос занимает ~0.45–0.75 с (опрос процессов через PowerShell).
+- Бэкап оригиналов: `C:\BF-portableProekt\backups\bf4-browser-fix-20261223\` (7 изменённых файлов). Портативник 2025 не менялся — там браузер использует БД и проверку `checkDuringTime`.
+- Состояние после проверки: `bf4-1` и `bf4-bots` остановлены, `bfh-bots` работает (PID 13072), лаунчер 0.15.0-beta открыт.
