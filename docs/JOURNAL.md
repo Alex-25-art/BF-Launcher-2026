@@ -143,3 +143,18 @@
 - Проверка: `php -l` обоих файлов — без ошибок; `blaze_active_server_names()` возвращает `["battlefield 4 server 1","battlefield 3 server","battlefield 3 server 1"]`; `http://localhost/getServerBrowser.php` (HTTP 200) отдаёт блок `Battlefield 3 Server 1` и не содержит BF4.
 - Копия тестера `E:\Тестовая версия\BF-Portable2026` обновлена: 8 файлов портала скопированы из `C:\BF-Portable2026\Xampp\htdocs` (включая `includes\active_servers.php`), `config.cfg` и `Startup.txt` не тронуты; бэкап прежних файлов — `C:\BF-portableProekt\backups\bf3-browser-fix-20261224\tester-portal-before\`. Патч для тестера: `E:\Тестовая версия\bf3-browser-fix-20261224.zip`. Архив `E:\Тестовая версия\BF-Portable2026.rar` от 22.12 не менялся (в нём старый портал).
 - Бэкап моих оригиналов: `C:\BF-portableProekt\backups\bf3-browser-fix-20261224\` (`active_servers.php`, `serverbrowser.php`).
+
+## 2026-12-24 · Бот-моды BF4/BF3: «30 на 30» → «32 на 32» (убраны резервные слоты людей)
+- Причина: в обоих модах по 2 слота на команду всегда резервировались под людей (`HUMAN_SLOTS_PER_TEAM = 2` в BF4 `core.c` и BF3 `core.c`; в BF3 `roster_targets()` отдельно передавала резерв 1/2). На 64-слотовом сервере максимум ботов был 30+30=60, поэтому при 63 ботах получалось «30 на 30».
+- Решение (код лаунчера и `VERSION` не менялись):
+  - BF4 (`BF4-BotMod-betaSanDiegoLAN` и `Bots for the BF4 server (13.12.26)`): `HUMAN_SLOTS_PER_TEAM = 0`, из ответа `!bots` убран текст про «0 free slots»; пересобрано 64-битным MinGW (`build.bat`).
+  - BF3 (`Battlefield-3-BotsAltBotMod`): `HUMAN_SLOTS_PER_TEAM = 0`, добавлена `human_slots_per_team()` (0 для обычных режимов, 1 для Squad DM / Squad Rush), используется в `team_capacity()`, `roster_targets()` и `!bots`; пересобрано 32-битным i686 MinGW-w64 16.2.0 (скачан во временную папку, т.к. `C:\mingw32` в системе отсутствовал).
+  - Обновлены исходники и DLL: установленные `Battlefield_4_Server\BotModCore.dll`, `Battlefield_3_Server\BotModCore.dll`, `BotMod\src\core.c`, пакеты в `Bots\...`, зеркало `C:\BF-portableProekt\Battlefield-3-Bots---AltBotMod-main`.
+- Проверка: `botstest` 134/134, `transfertest` 45/45. С временным `BotMod\botcount.txt = 63` запускались `bf4-bots` и `bf3-bots` через CLI:
+  - BF4 (beta SanDiegoLAN): `serverInfo` 62/64, `listPlayers` — US 31 / RU 31 (было 30/30); расчёт ростера при одном человеке даёт 31/32 бота + человек = 32×32.
+  - BF4 (13.12.26): сборка проверена так же — 62/64, US 31 / RU 31.
+  - BF3: `serverInfo` 63/64, `listPlayers` — team1 32 / team2 31 (было максимум 60); при входе человека в команду с 31 ботом — 32×32. Юнит-проверка `bm_roster_targets(2,32,0,63,...)`: 0 людей → 32/31 бот, 1 человек → 31/32 бота (32×32); запас 1 для SQDM сохранён.
+  - После проверки серверы остановлены, `botcount.txt` возвращён в 35.
+- Копия тестера `E:\Тестовая версия\BF-Portable2026`: обновлены установленные DLL BF3/BF4, DLL и исходники пакетов (`BF4-BotMod-betaSanDiegoLAN`, `Battlefield-3-BotsAltBotMod`, `Bots for the BF4 server (13.12.26)`), `BotMod\src\core.c`; `botcount.txt` тестера не менялся (35). Бэкап — `C:\BF-portableProekt\backups\botmods-32v32-20261224\tester-before\`, патч — `E:\Тестовая версия\botmods-32v32-fix-20261224.zip`.
+- Бэкап моих оригиналов: `C:\BF-portableProekt\backups\botmods-32v32-20261224\` (16 файлов + `runtime-before\BotMod-botcount.txt`).
+- Осталось: тестеру выставить 63 бота и зайти в игру (64-й слот занимает игрок → 32×32); при 64 ботах сервер полностью заполнится ботами и человек не сможет зайти.
