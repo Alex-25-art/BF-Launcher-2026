@@ -387,6 +387,8 @@ public partial class MainWindow : Window
         BackupsEmptyText.Text = T("backup.empty");
         ClientsTitle.Text = T("clients.title");
         ClientsDesc.Text = T("clients.desc");
+        ClientsVersionsTitle.Text = T("clients.versions_title");
+        ClientsVersionsNote.Text = T("clients.versions_note");
         ClientBrowseButton.Content = T("clients.browse");
         ClientCheckButton.Content = T("clients.check");
         ClientCopyButton.Content = T("clients.copy_button");
@@ -3788,7 +3790,7 @@ public partial class MainWindow : Window
             return;
         }
         var gameLabel = ClientGameCombo.SelectedItem as string ?? game;
-        var ok = await ConfirmAsync(T("clients.confirm_title"), T("clients.confirm_text", gameLabel, dir), T("clients.copy_button"));
+        var ok = await ConfirmAsync(T("clients.confirm_title"), T("clients.confirm_text", gameLabel, dir) + "\n\n" + T("clients.versions_remind"), T("clients.copy_button"));
         if (!ok) return;
         SetBusy(true);
         var copyMessage = "";
@@ -3822,7 +3824,7 @@ public partial class MainWindow : Window
         var ip = _settings.HostIp;
         if (string.IsNullOrWhiteSpace(ip)) ip = _lastReport?.Network.PrimaryIp ?? "";
         if (string.IsNullOrWhiteSpace(ip)) ip = T("clients.remind_this_pc");
-        await NoticeAsync(T("clients.remind_title"), T("clients.remind_text", gameLabel, ip), T("clients.remind_ok"));
+        await NoticeAsync(T("clients.remind_title"), T("clients.remind_text", gameLabel, ip) + "\n\n" + T("clients.versions_remind"), T("clients.remind_ok"));
     }
 
     private async Task NoticeAsync(string title, string message, string buttonLabel)

@@ -128,6 +128,8 @@ The “Quick commands” block under the console:
 
 For the game to use the local Blaze, its folder must contain the files from the collection's `client files\<game>`: `BFUlauncher.exe`, `dinput8.dll`, `Core\winhttp.dll`, `*.par` and libraries. Without them, connecting to BF3 shows `Alert ERR DISCONNECT BLAZE 1 1 1`.
 
+Note: for BF3, BF4 and BF Hardline, only client versions released before EA's 10 December 2026 update are supported. Clients updated on 10.12.2026 or later are incompatible with the build's files and will not connect to local Blaze — do not update the game or use a client of a supported version. The 10.12.2026 update does not affect BC2 (BC2LAN) and MOHW.
+
 1. Open `Settings` → “Client files”.
 2. Pick the game from the list (`bf3`, `bf4`, `bfh`, `mohw`).
 3. Click `Browse…` and choose the installed game folder (where the game exe is).

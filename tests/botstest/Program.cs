@@ -472,6 +472,11 @@ Check("rcon end round sends winner team", endWords.Length == 2 && endWords[1] ==
     };
     foreach (var language in Localization.Languages)
         Check("i18n bot mod folder keys " + language.Code, modFolderKeys.All(k => Localization.HasTranslation(language.Code, k)));
+    var clientVersionKeys = new[] { "clients.versions_title", "clients.versions_note", "clients.versions_remind" };
+    foreach (var language in Localization.Languages)
+        Check("i18n client version keys " + language.Code, clientVersionKeys.All(k => Localization.HasTranslation(language.Code, k)));
+    var ruVersionsNote = Localization.T("ru_RU", "clients.versions_note");
+    Check("client version note has cutoff and warning", ruVersionsNote.Contains("10 декабря 2026") && ruVersionsNote.Contains("несовместимы") && ruVersionsNote.Contains("BC2") && ruVersionsNote.Contains("MOHW"), ruVersionsNote);
 
     // real server if running (optional)
     var realDef = new ServiceDefinition { Id = "bc2-real", GameKey = "bc2", RconHost = "127.0.0.1", RconPort = 47403, RconPassword = "" };

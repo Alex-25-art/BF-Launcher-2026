@@ -431,6 +431,12 @@
               <StackPanel Spacing="8">
                 <TextBlock x:Name="ClientsTitle" Text="Клиентские файлы" FontSize="15" FontWeight="SemiBold" />
                 <TextBlock x:Name="ClientsDesc" TextWrapping="Wrap" Foreground="#8897ad" FontSize="12.5" />
+                <Border Background="#261f10" BorderBrush="#5a4a20" BorderThickness="1" CornerRadius="8" Padding="10,8">
+                  <StackPanel Spacing="3">
+                    <TextBlock x:Name="ClientsVersionsTitle" FontSize="12.5" FontWeight="SemiBold" Foreground="#f0c36a" TextWrapping="Wrap" />
+                    <TextBlock x:Name="ClientsVersionsNote" FontSize="12" Foreground="#e2d2aa" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
                 <StackPanel Orientation="Horizontal" Spacing="8">
                   <ComboBox x:Name="ClientGameCombo" Width="130" SelectionChanged="OnClientGameChanged" />
                   <TextBox x:Name="ClientDirBox" Width="420" PlaceholderText="Папка установленной игры" />
