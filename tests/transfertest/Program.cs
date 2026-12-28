@@ -28,6 +28,11 @@ try
         AutoStartOnLaunch = true,
         MinimizeToTray = false,
         AutoStartIds = new List<string> { "bf3-1", "bf4-bots", "bc2-emu" },
+        LaunchPresets = new List<LaunchPreset>
+        {
+            new() { Id = "preset-bf4", Name = "BF4 — боты", ServiceIds = new List<string> { "bf4-bots" }, OpenBattlelog = true },
+        },
+        SelectedPresetId = "preset-bf4",
         ClientDirs = new Dictionary<string, string> { ["bf3"] = @"D:\Games\BF3", ["bf4"] = @"D:\Games\BF4" },
         BotMods = new Dictionary<string, string> { ["bf4"] = "battl4bots-bf4", ["bfh"] = "thugbot-bfh" },
     };
@@ -44,6 +49,10 @@ try
         Check("HostIp exported", st.GetProperty("HostIp").GetString() == "10.0.0.5");
         Check("BotMods exported", st.GetProperty("BotMods").GetProperty("bf4").GetString() == "battl4bots-bf4");
         Check("AutoStartIds exported", st.GetProperty("AutoStartIds").GetArrayLength() == 3);
+        Check("LaunchPresets exported", st.GetProperty("LaunchPresets").GetArrayLength() == 1 &&
+            st.GetProperty("LaunchPresets")[0].GetProperty("Id").GetString() == "preset-bf4" &&
+            st.GetProperty("LaunchPresets")[0].GetProperty("ServiceIds")[0].GetString() == "bf4-bots");
+        Check("SelectedPresetId exported", st.GetProperty("SelectedPresetId").GetString() == "preset-bf4");
     }
 
     var exportFile = Path.Combine(baseDir, "export.json");
@@ -59,7 +68,7 @@ try
     Check("ReadFile ok", read.Ok && read.Data is not null, read.Message);
     var dst = new LauncherSettings { RootPath = @"C:\MyRoot", ProfileId = "2026" };
     var n = SettingsTransferService.Apply(dst, read.Data!);
-    Check("Apply fields count", n == 12, n.ToString());
+    Check("Apply fields count", n == 14, n.ToString());
     Check("Apply HostIp", dst.HostIp == "10.0.0.5");
     Check("Apply Language normalized", dst.Language == "en_US", dst.Language);
     Check("Apply bools", dst.AutoFixConfigs == false && dst.AutoRestartServers && dst.AutoStartOnLaunch && !dst.MinimizeToTray);
@@ -67,6 +76,9 @@ try
     Check("Apply AutoStartIds", string.Join(",", dst.AutoStartIds) == "bf3-1,bf4-bots,bc2-emu");
     Check("Apply ClientDirs", dst.ClientDirs.Count == 2 && dst.ClientDirs["bf4"] == @"D:\Games\BF4");
     Check("Apply BotMods", dst.BotMods.Count == 2 && dst.BotMods["bfh"] == "thugbot-bfh");
+    Check("Apply LaunchPresets", dst.LaunchPresets is { Count: 1 } && dst.LaunchPresets[0].Id == "preset-bf4" &&
+        dst.LaunchPresets[0].ServiceIds.SequenceEqual(new[] { "bf4-bots" }) && dst.LaunchPresets[0].OpenBattlelog);
+    Check("Apply SelectedPresetId", dst.SelectedPresetId == "preset-bf4");
 
     var invalidFile = Path.Combine(baseDir, "invalid.json");
     File.WriteAllText(invalidFile, "{ \"hello\": 1 }");
@@ -112,6 +124,13 @@ try
     File.WriteAllText(envPath, "{ \"HostIp\": \"7.7.7.7\", \"AutoStartIds\": [\" bf4-bots \", \"bf4-bots\", \"\"], \"ClientDirs\": { \"BF4\": \" D:\\\\g \" }, \"BotMods\": { \"BF4\": \" m1 \" } }");
     loaded = SettingsStore.Load();
     Check("Load normalizes", loaded.HostIp == "7.7.7.7" && loaded.AutoStartIds.Count == 1 && loaded.ClientDirs["bf4"] == @"D:\g" && loaded.BotMods["bf4"] == "m1");
+    File.WriteAllText(envPath, "{ \"LaunchPresets\": [ { \"Id\": \" p1 \", \"Name\": \" One \", \"ServiceIds\": [\" bf4-bots \", \"bf4-bots\", \"\"] }, { \"Id\": \"p2\", \"Name\": \"\", \"ServiceIds\": [] }, { \"Id\": \"p1\", \"Name\": \"dup\" } ], \"SelectedPresetId\": \" nope \" }");
+    loaded = SettingsStore.Load();
+    Check("Load normalizes presets", loaded.LaunchPresets is { Count: 2 } &&
+        loaded.LaunchPresets[0].Id == "p1" && loaded.LaunchPresets[0].Name == "One" &&
+        loaded.LaunchPresets[0].ServiceIds.SequenceEqual(new[] { "bf4-bots" }) &&
+        loaded.LaunchPresets[1].Name == "p2" && loaded.SelectedPresetId == "p1",
+        loaded.SelectedPresetId ?? "null");
     Environment.SetEnvironmentVariable("BF_LAUNCHER_SETTINGS", null);
 
     Check("IsNewerVersion 13.12.26 > beta", BotModCatalog.IsNewerVersion("13.12.26", "beta (SanDiegoLAN)"));

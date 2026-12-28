@@ -17,30 +17,51 @@
           <TextBlock Text="BF" FontSize="12" FontWeight="Bold" Foreground="#081021" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Border>
         <Button x:Name="NavPortal" Classes="rail" Click="OnNavClick" Tag="portal" ToolTip.Tip="Серверы и портал">
-          <Path Data="M2.5 9 A6.5 6.5 0 1 0 15.5 9 A6.5 6.5 0 1 0 2.5 9 Z M2.5 9 H15.5 M9 2.5 C12 5.5 12 12.5 9 15.5 M9 2.5 C6 5.5 6 12.5 9 15.5" />
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+            <Path Data="M2.5 9 A6.5 6.5 0 1 0 15.5 9 A6.5 6.5 0 1 0 2.5 9 Z M2.5 9 H15.5 M9 2.5 C12 5.5 12 12.5 9 15.5 M9 2.5 C6 5.5 6 12.5 9 15.5" />
+            <TextBlock x:Name="NavPortalText" Text="Портал" />
+          </StackPanel>
         </Button>
         <Button x:Name="NavServices" Classes="rail" Click="OnNavClick" Tag="services" ToolTip.Tip="Службы">
-          <Path Data="M3 4 H15 V8 H3 Z M3 10 H15 V14 H3 Z" />
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+            <Path Data="M3 4 H15 V8 H3 Z M3 10 H15 V14 H3 Z" />
+            <TextBlock x:Name="NavServicesText" Text="Службы" />
+          </StackPanel>
         </Button>
         <Button x:Name="NavBots" Classes="rail" Click="OnNavClick" Tag="bots" ToolTip.Tip="Серверы с ботами">
-          <Path Data="M4 7 A2.4 2.4 0 1 0 4 11.8 A2.4 2.4 0 1 0 4 7 Z M12 7 A2.4 2.4 0 1 0 12 11.8 A2.4 2.4 0 1 0 12 7 Z M5.3 10.6 C7 13.2 11 13.2 12.7 10.6 M8 10.7 V12.4" />
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+            <Path Data="M4 7 A2.4 2.4 0 1 0 4 11.8 A2.4 2.4 0 1 0 4 7 Z M12 7 A2.4 2.4 0 1 0 12 11.8 A2.4 2.4 0 1 0 12 7 Z M5.3 10.6 C7 13.2 11 13.2 12.7 10.6 M8 10.7 V12.4" />
+            <TextBlock x:Name="NavBotsText" Text="Боты" />
+          </StackPanel>
         </Button>
         <Button x:Name="NavRcon" Classes="rail" Click="OnNavClick" Tag="rcon" ToolTip.Tip="RCON и карты">
-          <Path Data="M6.5 6 L2.5 9 L6.5 12 M11.5 6 L15.5 9 L11.5 12" />
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+            <Path Data="M6.5 6 L2.5 9 L6.5 12 M11.5 6 L15.5 9 L11.5 12" />
+            <TextBlock x:Name="NavRconText" Text="RCON" />
+          </StackPanel>
         </Button>
         <Grid>
           <Button x:Name="NavDiagnostics" Classes="rail" Click="OnNavClick" Tag="diagnostics" ToolTip.Tip="Диагностика">
-            <Path Data="M3 7.5 A4.5 4.5 0 1 0 12 7.5 A4.5 4.5 0 1 0 3 7.5 Z M11.2 11.2 L15.5 15.5" />
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+              <Path Data="M3 7.5 A4.5 4.5 0 1 0 12 7.5 A4.5 4.5 0 1 0 3 7.5 Z M11.2 11.2 L15.5 15.5" />
+              <TextBlock x:Name="NavDiagnosticsText" Text="Диагн." />
+            </StackPanel>
           </Button>
           <Border x:Name="DiagBadge" IsVisible="False" Background="#ef5b5b" CornerRadius="999" MinWidth="16" Height="16" Padding="4,0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-2,-2,0" IsHitTestVisible="False">
             <TextBlock x:Name="DiagBadgeText" Text="0" FontSize="9.5" FontWeight="Bold" Foreground="#ffffff" HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Border>
         </Grid>
         <Button x:Name="NavLog" Classes="rail" Click="OnNavClick" Tag="log" ToolTip.Tip="Журнал">
-          <Path Data="M4 4 H14 V14 H4 Z M6.5 7.5 L8.5 9.5 L6.5 11.5 M10 12 H12.5" />
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+            <Path Data="M4 4 H14 V14 H4 Z M6.5 7.5 L8.5 9.5 L6.5 11.5 M10 12 H12.5" />
+            <TextBlock x:Name="NavLogText" Text="Журнал" />
+          </StackPanel>
         </Button>
         <Button x:Name="NavSettings" Classes="rail" Click="OnNavClick" Tag="settings" ToolTip.Tip="Настройки">
-          <Path Data="M9 6.2 A2.8 2.8 0 1 0 9 11.8 A2.8 2.8 0 1 0 9 6.2 Z M9 2 V4 M9 14 V16 M2 9 H4 M14 9 H16 M4 4 L5.5 5.5 M12.5 12.5 L14 14 M14 4 L12.5 5.5 M5.5 12.5 L4 14" />
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+            <Path Data="M9 6.2 A2.8 2.8 0 1 0 9 11.8 A2.8 2.8 0 1 0 9 6.2 Z M9 2 V4 M9 14 V16 M2 9 H4 M14 9 H16 M4 4 L5.5 5.5 M12.5 12.5 L14 14 M14 4 L12.5 5.5 M5.5 12.5 L4 14" />
+            <TextBlock x:Name="NavSettingsText" Text="Настройки" />
+          </StackPanel>
         </Button>
       </StackPanel>
     </Border>
@@ -67,7 +88,20 @@
             </Border>
           </StackPanel>
         </Grid>
-        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+        <Border Background="#10141d" BorderBrush="#1b2331" BorderThickness="1" CornerRadius="12" Padding="12,8">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <TextBlock x:Name="PresetLabel" Text="Пресет:" Foreground="#8897ad" FontSize="12.5" VerticalAlignment="Center" />
+              <ComboBox x:Name="PresetCombo" Width="240" SelectionChanged="OnPresetSelectionChanged" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Button x:Name="PresetStartButton" Classes="primary" Content="Запустить пресет" Click="OnPresetStartClick" />
+              <Button x:Name="PresetStopButton" Classes="ghost" Content="Остановить" Click="OnPresetStopClick" />
+              <Button x:Name="PresetEditButton" Classes="ghost" Content="Настроить…" Click="OnPresetEditClick" />
+            </StackPanel>
+          </Grid>
+        </Border>
+        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Right" ItemSpacing="8" LineSpacing="8">
           <Button x:Name="StartStandButton" Classes="primary" Content="Запустить стенд" Click="OnStartStandClick" ToolTip.Tip="MySQL, Apache, BlazeServer и эмулятор BC2 — без игровых серверов" />
           <Button x:Name="StopStandButton" Classes="ghost" Content="Остановить стенд" Click="OnStopStandClick" ToolTip.Tip="Остановить MySQL, Apache, BlazeServer и эмулятор BC2" />
           <Border Width="1" Background="#1e2533" Margin="4,2" />
@@ -76,7 +110,7 @@
           <Border Width="1" Background="#1e2533" Margin="4,2" />
           <Button x:Name="StartAllPortalButton" Classes="primary" Content="Всё + портал" Click="OnStartAllPortalClick" ToolTip.Tip="Запустить стенд и отмеченные серверы, затем открыть Battlelog" />
           <Button x:Name="StopAllButton" Classes="ghost" Content="Стоп всё" Click="OnStopAllClick" ToolTip.Tip="Остановить и серверы, и стенд" />
-        </StackPanel>
+        </WrapPanel>
       </StackPanel>
 
       <Grid Grid.Row="1" Margin="0,14,0,0">
@@ -369,7 +403,7 @@
               <StackPanel Spacing="8">
                 <TextBlock x:Name="BehaviorTitle" Text="Поведение лаунчера" FontSize="15" FontWeight="SemiBold" />
                 <CheckBox x:Name="AutoRestartCheck" Content="Автоперезапускать упавшие игровые серверы" />
-                <CheckBox x:Name="AutoStartLaunchCheck" Content="При открытии лаунчера запускать стенд и отмеченные серверы" />
+                <CheckBox x:Name="AutoStartLaunchCheck" Content="При открытии лаунчера запускать выбранный пресет" />
                 <CheckBox x:Name="MinimizeTrayCheck" Content="Сворачивать в трей при закрытии окна" />
               </StackPanel>
             </Border>

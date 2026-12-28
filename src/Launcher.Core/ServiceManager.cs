@@ -931,6 +931,91 @@ if (def.Ports.Length > 0)
             : OperationResult.Failure(T("msg.selected_servers_partial", started, selected.Count, failed));
     }
 
+    public async Task<OperationResult> StartPresetAsync(LaunchPreset preset, bool replaceConflicts = false)
+    {
+        var name = string.IsNullOrWhiteSpace(preset.Name) ? preset.Id : preset.Name;
+        var ids = (preset.ServiceIds ?? new List<string>())
+            .Where(x => !string.IsNullOrWhiteSpace(x))
+            .Select(x => x.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        var defs = new List<ServiceDefinition>();
+        var failed = 0;
+        foreach (var id in ids)
+        {
+            var def = Find(id);
+            if (def is null || (!def.Selectable && !def.IsBotServer))
+            {
+                failed++;
+                var missing = T("msg.service_not_found", id);
+                AddLog(missing);
+                continue;
+            }
+            defs.Add(def);
+        }
+        defs = defs.OrderBy(s => s.Order).ToList();
+
+        ApplyConfigFixes();
+        var current = await RefreshAsync().ConfigureAwait(false);
+        var standMissing = _profile.Services
+            .Where(s => s.AutoStart && !s.Selectable)
+            .Any(s => current.FirstOrDefault(st => st.Id == s.Id)?.State != ServiceState.Running);
+        if (standMissing)
+        {
+            AddLog(T("log.stand_not_running"));
+            var standResult = await StartStandAsync().ConfigureAwait(false);
+            if (!standResult.Ok)
+                return OperationResult.Failure(T("msg.preset_stand_failed", name, standResult.Message));
+        }
+
+        var started = 0;
+        foreach (var def in defs)
+        {
+            var result = replaceConflicts
+                ? await StartReplacingAsync(def.Id).ConfigureAwait(false)
+                : await StartAsync(def.Id).ConfigureAwait(false);
+            if (result.Ok)
+            {
+                started++;
+            }
+            else
+            {
+                failed++;
+                AddLog(result.Message);
+            }
+        }
+        await RefreshAsync().ConfigureAwait(false);
+        return failed == 0
+            ? OperationResult.Success(T("msg.preset_started", name, started, defs.Count))
+            : OperationResult.Failure(T("msg.preset_partial", name, started, defs.Count, failed));
+    }
+
+    public async Task<OperationResult> StopPresetAsync(LaunchPreset preset)
+    {
+        var name = string.IsNullOrWhiteSpace(preset.Name) ? preset.Id : preset.Name;
+        var ids = (preset.ServiceIds ?? new List<string>())
+            .Where(x => !string.IsNullOrWhiteSpace(x))
+            .Select(x => x.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        var defs = new List<ServiceDefinition>();
+        foreach (var id in ids)
+        {
+            var def = Find(id);
+            if (def is not null && (def.Selectable || def.IsBotServer)) defs.Add(def);
+        }
+        if (defs.Count == 0) return await StopStandAsync().ConfigureAwait(false);
+        var stopped = 0;
+        foreach (var def in defs.OrderByDescending(s => s.Order))
+        {
+            var result = await StopAsync(def.Id).ConfigureAwait(false);
+            if (result.Ok) stopped++;
+            else AddLog(result.Message);
+        }
+        await RefreshAsync().ConfigureAwait(false);
+        return OperationResult.Success(T("msg.preset_stopped", name, stopped));
+    }
+
     public async Task<OperationResult> StopStandAsync()
     {
         foreach (var def in _profile.Services.Where(s => s.AutoStart && !s.Selectable).OrderByDescending(s => s.Order))

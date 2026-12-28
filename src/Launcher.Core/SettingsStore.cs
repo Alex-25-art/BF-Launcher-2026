@@ -123,6 +123,39 @@ public static class SettingsStore
             }
             s.BotMods = normalizedMods;
         }
+        if (s.LaunchPresets is not null)
+        {
+            var normalizedPresets = new List<LaunchPreset>();
+            var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var preset in s.LaunchPresets)
+            {
+                if (preset is null) continue;
+                var id = (preset.Id ?? "").Trim();
+                if (id.Length == 0) id = LaunchPresetService.NewId();
+                if (!seenIds.Add(id)) continue;
+                var name = (preset.Name ?? "").Trim();
+                if (name.Length == 0) name = id;
+                var serviceIds = (preset.ServiceIds ?? new List<string>())
+                    .Where(x => !string.IsNullOrWhiteSpace(x))
+                    .Select(x => x.Trim())
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+                normalizedPresets.Add(new LaunchPreset
+                {
+                    Id = id,
+                    Name = name,
+                    ServiceIds = serviceIds,
+                    OpenBattlelog = preset.OpenBattlelog,
+                });
+            }
+            s.LaunchPresets = normalizedPresets;
+            var selected = normalizedPresets.FirstOrDefault(p => string.Equals(p.Id, (s.SelectedPresetId ?? "").Trim(), StringComparison.OrdinalIgnoreCase));
+            s.SelectedPresetId = (selected ?? normalizedPresets.FirstOrDefault())?.Id;
+        }
+        else
+        {
+            s.SelectedPresetId = null;
+        }
         return s;
     }
 }

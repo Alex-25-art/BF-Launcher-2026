@@ -147,6 +147,50 @@ internal static class Program
                 return result.Ok ? 0 : 1;
             }
 
+            case "presets":
+            {
+                if (LaunchPresetService.EnsureDefaults(profile, settings, settings.Language)) SettingsStore.Save(settings);
+                var list = settings.LaunchPresets ?? new List<LaunchPreset>();
+                if (list.Count == 0) { Console.WriteLine("Пресетов нет."); return 0; }
+                var selectedId = LaunchPresetService.Selected(settings)?.Id ?? "";
+                foreach (var p in list)
+                {
+                    var mark = string.Equals(p.Id, selectedId, StringComparison.OrdinalIgnoreCase) ? "*" : " ";
+                    var names = (p.ServiceIds ?? new List<string>())
+                        .Select(id => profile.Services.FirstOrDefault(s => string.Equals(s.Id, id, StringComparison.OrdinalIgnoreCase))?.Label ?? id)
+                        .ToList();
+                    var what = names.Count == 0 ? "только стенд" : string.Join(", ", names);
+                    Console.WriteLine($"{mark} {p.Id,-24} {p.Name}  —  {what}" + (p.OpenBattlelog ? "  + Battlelog" : ""));
+                }
+                return 0;
+            }
+
+            case "preset-start":
+            {
+                if (positional.Count < 2) { Console.WriteLine("Укажите пресет: preset-start <id|название>"); return 2; }
+                if (LaunchPresetService.EnsureDefaults(profile, settings, settings.Language)) SettingsStore.Save(settings);
+                var preset = LaunchPresetService.Find(settings, string.Join(" ", positional.Skip(1)));
+                if (preset is null) { Console.WriteLine("Пресет не найден: " + string.Join(" ", positional.Skip(1))); return 2; }
+                var manager = CreateManager(profile, settings);
+                var result = manager.StartPresetAsync(preset).GetAwaiter().GetResult();
+                Console.WriteLine((result.Ok ? "OK: " : "ОШИБКА: ") + result.Message);
+                PrintStatuses(manager.RefreshAsync().GetAwaiter().GetResult());
+                return result.Ok ? 0 : 1;
+            }
+
+            case "preset-stop":
+            {
+                if (positional.Count < 2) { Console.WriteLine("Укажите пресет: preset-stop <id|название>"); return 2; }
+                if (LaunchPresetService.EnsureDefaults(profile, settings, settings.Language)) SettingsStore.Save(settings);
+                var preset = LaunchPresetService.Find(settings, string.Join(" ", positional.Skip(1)));
+                if (preset is null) { Console.WriteLine("Пресет не найден: " + string.Join(" ", positional.Skip(1))); return 2; }
+                var manager = CreateManager(profile, settings);
+                var result = manager.StopPresetAsync(preset).GetAwaiter().GetResult();
+                Console.WriteLine((result.Ok ? "OK: " : "ОШИБКА: ") + result.Message);
+                PrintStatuses(manager.RefreshAsync().GetAwaiter().GetResult());
+                return result.Ok ? 0 : 1;
+            }
+
             case "settings-get":
             {
                 if (!TryGetServer(profile, positional, 1, out var def)) return 2;
@@ -324,6 +368,9 @@ internal static class Program
         Console.WriteLine("  start-all           запустить стенд и отмеченные в настройках серверы по порядку");
         Console.WriteLine("  start-stand         запустить только стенд (MySQL, Apache, BlazeServer, эмулятор BC2)");
         Console.WriteLine("  start-servers       запустить только отмеченные игровые серверы");
+        Console.WriteLine("  presets             показать пресеты запуска");
+        Console.WriteLine("  preset-start <id|название>  запустить стенд и серверы пресета");
+        Console.WriteLine("  preset-stop <id|название>   остановить игровые серверы пресета");
         Console.WriteLine("  start <id>          запустить одну службу");
         Console.WriteLine("  stop-all            остановить все службы");
         Console.WriteLine("  stop-stand          остановить только стенд");

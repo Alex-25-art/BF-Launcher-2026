@@ -35,9 +35,9 @@
       <Setter Property="Background" Value="#1a2233" />
     </Style>
     <Style Selector="Button.rail">
-      <Setter Property="Width" Value="42" />
-      <Setter Property="Height" Value="42" />
-      <Setter Property="Padding" Value="0" />
+      <Setter Property="Width" Value="56" />
+      <Setter Property="Height" Value="50" />
+      <Setter Property="Padding" Value="2,4" />
       <Setter Property="CornerRadius" Value="10" />
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderBrush" Value="Transparent" />
@@ -64,6 +64,16 @@
     <Style Selector="Button.rail.active Path">
       <Setter Property="Stroke" Value="#a9c8ff" />
     </Style>
+    <Style Selector="Button.rail TextBlock">
+      <Setter Property="Foreground" Value="#8a98ad" />
+      <Setter Property="FontSize" Value="9" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="Button.rail.active TextBlock">
+      <Setter Property="Foreground" Value="#bcd3ff" />
+    </Style>
     <Style Selector="Button.flag">
       <Setter Property="Width" Value="24" />
       <Setter Property="Height" Value="18" />
@@ -80,8 +90,8 @@
     </Style>
     <Style Selector="Button.flag.active">
       <Setter Property="Opacity" Value="1" />
-      <Setter Property="Background" Value="#1b2740" />
-      <Setter Property="BorderBrush" Value="#5b93f7" />
+      <Setter Property="Background" Value="#243b63" />
+      <Setter Property="BorderBrush" Value="#8fb7f5" />
     </Style>
     <Style Selector="TextBox">
       <Setter Property="CornerRadius" Value="10" />

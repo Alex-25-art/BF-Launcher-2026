@@ -29,7 +29,7 @@ Paths on this computer:
 6. Make sure “Automatically fix paths in XAMPP and portal configs on startup” is ticked: the launcher will insert the current paths itself and keep `*.launcher-bak` backups of the changed files. The `Check configs` button shows what would be fixed without changing anything.
 7. Adjust “Launcher behavior” if needed:
    - “Auto-restart crashed game servers” — on by default;
-   - “Start the stand and selected servers when the launcher opens” — optional;
+   - “Start the selected launch preset when the launcher opens” — optional;
    - “Minimize to tray when closing the window” — optional.
 
 
@@ -43,6 +43,12 @@ Paths on this computer:
 6. Open `Servers and portal` and click `Open Battlelog in a window` (or `Open in browser`). Log in to Battlelog, pick a server and click Join.
 
 Shortcut: the `All + portal` button at the top starts the stand and the ticked servers, then opens Battlelog right away.
+
+### Launch presets
+
+Under the header, use the “Preset:” selector and click `Start preset`: the launcher starts the stand, the preset's servers and (if enabled in the preset) opens Battlelog. `Stop` stops the preset's game servers without stopping the stand. `Edit…` opens the preset editor: rename a preset, tick the servers you need (the stand starts automatically), toggle opening Battlelog, create a new preset or delete one. A preset cannot contain both a regular server and a bot server of the same game.
+
+The default presets are “BF4 — bots”, “BF3 — bots”, “Battlelog only” and “BF4 — no bots”. When auto-start on launcher launch is enabled, the selected preset is started.
 
 If no server has “Auto-start” ticked, the launcher asks you to tick one when you click `Start servers`.
 

@@ -11,6 +11,8 @@ public sealed class LauncherSettings
     public string DnsIp { get; set; } = "";
     public string PortalUrl { get; set; } = "http://localhost/";
     public List<string>? AutoStartIds { get; set; }
+    public List<LaunchPreset>? LaunchPresets { get; set; }
+    public string? SelectedPresetId { get; set; }
     public string Language { get; set; } = "ru_RU";
     public bool AutoRestartServers { get; set; } = true;
     public bool AutoStartOnLaunch { get; set; }
@@ -18,6 +20,15 @@ public sealed class LauncherSettings
     public Dictionary<string, string>? ClientDirs { get; set; }
     public Dictionary<string, string>? BotMods { get; set; }
     public bool AutoSelfTestDone { get; set; }
+}
+
+public sealed class LaunchPreset
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public List<string> ServiceIds { get; set; } = new();
+    public bool OpenBattlelog { get; set; } = true;
+    public override string ToString() => Name;
 }
 
 public enum StopKind

@@ -52,14 +52,19 @@ public static partial class Localization
         return string.Format(CultureInfo.InvariantCulture, T(code, key), args);
     }
 
-    private static Dictionary<string, Dictionary<string, string>> CreateAll() => new()
+    private static Dictionary<string, Dictionary<string, string>> CreateAll()
     {
-        ["cs_CZ"] = CreateCs(),
-        ["en_US"] = CreateEn(),
-        ["fr_FR"] = CreateFr(),
-        ["ru_RU"] = CreateRu(),
-        ["de_DE"] = CreateDe(),
-        ["cn_CN"] = CreateCn(),
-        ["es_ES"] = CreateEs(),
-    };
+        var map = new Dictionary<string, Dictionary<string, string>>
+        {
+            ["cs_CZ"] = CreateCs(),
+            ["en_US"] = CreateEn(),
+            ["fr_FR"] = CreateFr(),
+            ["ru_RU"] = CreateRu(),
+            ["de_DE"] = CreateDe(),
+            ["cn_CN"] = CreateCn(),
+            ["es_ES"] = CreateEs(),
+        };
+        ApplyExtraTranslations(map);
+        return map;
+    }
 }

@@ -379,6 +379,69 @@ Check("rcon end round sends winner team", endWords.Length == 2 && endWords[1] ==
     var conflictDetail = Localization.F("ru_RU", "status.port_conflict_same_game", 25100, "Battlefield 4 (bots)", 20192);
     Check("conflict detail has owner and pid", conflictDetail.Contains("25100") && conflictDetail.Contains("Battlefield 4 (bots)") && conflictDetail.Contains("20192"), conflictDetail);
 
+    // ---------- Launch presets ----------
+    var presetProfile = new Profile
+    {
+        Id = "test",
+        Title = "Test",
+        Root = root,
+        Services = new List<ServiceDefinition>
+        {
+            new() { Id = "mysql", Label = "MySQL", Order = 10, AutoStart = true, Required = true },
+            new() { Id = "bf4-1", Label = "Battlefield 4 Server 1", GameKey = "bf4", Order = 41, Selectable = true },
+            new() { Id = "bf4-bots", Label = "Battlefield 4 (боты)", GameKey = "bf4", Order = 97, IsBotServer = true },
+            new() { Id = "bf3-bots", Label = "Battlefield 3 (боты)", GameKey = "bf3", Order = 96, IsBotServer = true },
+        },
+    };
+    var presetSettings = new LauncherSettings { Language = "ru_RU" };
+    Check("preset defaults created", LaunchPresetService.EnsureDefaults(presetProfile, presetSettings, "ru_RU"));
+    Check("preset defaults count/order", presetSettings.LaunchPresets is { Count: 4 } &&
+        presetSettings.LaunchPresets[0].Id == LaunchPresetService.DefaultBf4BotsId &&
+        presetSettings.LaunchPresets[0].Name == "BF4 — боты" &&
+        presetSettings.LaunchPresets[1].Id == LaunchPresetService.DefaultBf3BotsId &&
+        presetSettings.LaunchPresets[2].Id == LaunchPresetService.DefaultBattlelogId &&
+        presetSettings.LaunchPresets[2].ServiceIds.Count == 0 &&
+        presetSettings.LaunchPresets[3].Id == LaunchPresetService.DefaultBf4NormalId &&
+        presetSettings.SelectedPresetId == LaunchPresetService.DefaultBf4BotsId,
+        string.Join(",", presetSettings.LaunchPresets?.Select(p => p.Id) ?? Array.Empty<string>()));
+    Check("preset defaults not recreated", !LaunchPresetService.EnsureDefaults(presetProfile, presetSettings, "ru_RU"));
+    Check("preset find by id/name", LaunchPresetService.Find(presetSettings, "preset-bf3-bots")?.Name == "BF3 — боты" &&
+        LaunchPresetService.Find(presetSettings, "bf4 — без ботов")?.Id == LaunchPresetService.DefaultBf4NormalId);
+    Check("preset selected fallback", LaunchPresetService.Selected(new LauncherSettings
+    {
+        LaunchPresets = presetSettings.LaunchPresets,
+        SelectedPresetId = "missing",
+    })?.Id == LaunchPresetService.DefaultBf4BotsId);
+    var clonedPreset = LaunchPresetService.Clone(presetSettings.LaunchPresets![0]);
+    clonedPreset.ServiceIds.Add("bf4-1");
+    Check("preset clone is deep", presetSettings.LaunchPresets[0].ServiceIds.Count == 1 && clonedPreset.ServiceIds.Count == 2);
+    var validPreset = new LaunchPreset { Id = "p-test", Name = "Мой пресет", ServiceIds = new List<string> { "bf4-bots" }, OpenBattlelog = true };
+    Check("preset validates ok", LaunchPresetService.Validate(presetProfile, validPreset, presetSettings.LaunchPresets!.Append(validPreset), "ru_RU") == "");
+    var noName = LaunchPresetService.Validate(presetProfile, new LaunchPreset { Id = "p", Name = "  " }, presetSettings.LaunchPresets!, "ru_RU");
+    Check("preset validates name required", noName.Contains("название"), noName);
+    var dupName = LaunchPresetService.Validate(presetProfile, new LaunchPreset { Id = "p2", Name = "bf4 — боты" }, presetSettings.LaunchPresets!, "ru_RU");
+    Check("preset validates duplicate name", dupName.Contains("уже есть"), dupName);
+    var unknownSvc = LaunchPresetService.Validate(presetProfile, new LaunchPreset { Id = "p3", Name = "X", ServiceIds = new List<string> { "nope" } }, presetSettings.LaunchPresets!, "ru_RU");
+    Check("preset validates unknown service", unknownSvc.Contains("nope"), unknownSvc);
+    var conflictPreset = LaunchPresetService.Validate(presetProfile, new LaunchPreset { Id = "p4", Name = "X2", ServiceIds = new List<string> { "bf4-bots", "bf4-1" } }, presetSettings.LaunchPresets!, "ru_RU");
+    Check("preset validates same-game conflict", conflictPreset.Contains("Нельзя одновременно"), conflictPreset);
+    var emptyPreset = LaunchPresetService.Validate(presetProfile, new LaunchPreset { Id = "p5", Name = "X3", ServiceIds = new List<string>(), OpenBattlelog = false }, presetSettings.LaunchPresets!, "ru_RU");
+    Check("preset validates empty", emptyPreset.Contains("хотя бы один сервер"), emptyPreset);
+    var presetKeys = new[]
+    {
+        "preset.label", "preset.start", "preset.stop", "preset.edit", "preset.tip_start", "preset.tip_stop", "preset.tip_edit",
+        "preset.none", "preset.editor_title", "preset.editor_intro", "preset.picker_label", "preset.name_label", "preset.services_label",
+        "preset.stand_hint", "preset.open_battlelog", "preset.add", "preset.delete", "preset.new_name", "preset.err_name_required",
+        "preset.err_name_duplicate", "preset.err_unknown_service", "preset.err_conflict", "preset.err_empty", "preset.err_last",
+        "preset.saved", "preset.default.bf4_bots", "preset.default.bf3_bots", "preset.default.battlelog", "preset.default.bf4_normal",
+        "log.header.start_preset", "log.header.stop_preset", "notify.preset_started", "notify.preset_stopped",
+        "msg.preset_started", "msg.preset_partial", "msg.preset_stand_failed", "msg.preset_stopped",
+        "nav.portal_short", "nav.bots_short", "nav.rcon_short", "nav.diag_short",
+        "svc.settings_tip", "settings.auto_start_launch",
+    };
+    foreach (var language in Localization.Languages)
+        Check("i18n preset keys " + language.Code, presetKeys.All(k => Localization.HasTranslation(language.Code, k)));
+
     // real server if running (optional)
     var realDef = new ServiceDefinition { Id = "bc2-real", GameKey = "bc2", RconHost = "127.0.0.1", RconPort = 47403, RconPassword = "" };
 }

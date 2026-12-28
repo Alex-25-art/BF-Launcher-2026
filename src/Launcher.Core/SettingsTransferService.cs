@@ -16,6 +16,8 @@ public sealed class SettingsExportData
     public bool? AutoStartOnLaunch { get; set; }
     public bool? MinimizeToTray { get; set; }
     public List<string>? AutoStartIds { get; set; }
+    public List<LaunchPreset>? LaunchPresets { get; set; }
+    public string? SelectedPresetId { get; set; }
     public Dictionary<string, string>? ClientDirs { get; set; }
     public Dictionary<string, string>? BotMods { get; set; }
 }
@@ -61,6 +63,8 @@ public static class SettingsTransferService
             AutoStartOnLaunch = s.AutoStartOnLaunch,
             MinimizeToTray = s.MinimizeToTray,
             AutoStartIds = (s.AutoStartIds ?? new List<string>()).ToList(),
+            LaunchPresets = (s.LaunchPresets ?? new List<LaunchPreset>()).Select(LaunchPresetService.Clone).ToList(),
+            SelectedPresetId = s.SelectedPresetId ?? "",
             ClientDirs = new Dictionary<string, string>(s.ClientDirs ?? new Dictionary<string, string>()),
             BotMods = new Dictionary<string, string>(s.BotMods ?? new Dictionary<string, string>()),
         };
@@ -106,6 +110,7 @@ public static class SettingsTransferService
         d.HostIp is not null || d.DnsDomain is not null || d.DnsIp is not null || d.PortalUrl is not null ||
         d.Language is not null || d.AutoFixConfigs is not null || d.AutoRestartServers is not null ||
         d.AutoStartOnLaunch is not null || d.MinimizeToTray is not null || d.AutoStartIds is not null ||
+        d.LaunchPresets is not null || d.SelectedPresetId is not null ||
         d.ClientDirs is not null || d.BotMods is not null;
 
     public static int Apply(LauncherSettings target, SettingsExportData data)
@@ -121,6 +126,8 @@ public static class SettingsTransferService
         if (data.AutoStartOnLaunch is bool autoStart) { target.AutoStartOnLaunch = autoStart; n++; }
         if (data.MinimizeToTray is bool tray) { target.MinimizeToTray = tray; n++; }
         if (data.AutoStartIds is not null) { target.AutoStartIds = data.AutoStartIds.Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList(); n++; }
+        if (data.LaunchPresets is not null) { target.LaunchPresets = data.LaunchPresets.Where(p => p is not null).Select(LaunchPresetService.Clone).ToList(); n++; }
+        if (data.SelectedPresetId is not null) { target.SelectedPresetId = data.SelectedPresetId; n++; }
         if (data.ClientDirs is not null) { target.ClientDirs = new Dictionary<string, string>(data.ClientDirs, StringComparer.OrdinalIgnoreCase); n++; }
         if (data.BotMods is not null) { target.BotMods = new Dictionary<string, string>(data.BotMods, StringComparer.OrdinalIgnoreCase); n++; }
         return n;

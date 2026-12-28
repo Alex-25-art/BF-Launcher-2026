@@ -42,6 +42,7 @@ public partial class MainWindow : Window
     private readonly Dictionary<string, BotCardUi> _botsCards = new();
     private readonly Dictionary<string, string> _botsModTag = new();
     private bool _botsModComboSyncing;
+    private bool _presetComboSyncing;
 
     private readonly LauncherSettings _settings;
     private readonly List<string> _logLines = new();
@@ -253,6 +254,21 @@ public partial class MainWindow : Window
         ToolTip.SetTip(NavDiagnostics, T("nav.diagnostics"));
         ToolTip.SetTip(NavLog, T("nav.log"));
         ToolTip.SetTip(NavSettings, T("nav.settings"));
+        NavPortalText.Text = T("nav.portal_short");
+        NavServicesText.Text = T("nav.services");
+        NavBotsText.Text = T("nav.bots_short");
+        NavRconText.Text = T("nav.rcon_short");
+        NavDiagnosticsText.Text = T("nav.diag_short");
+        NavLogText.Text = T("nav.log");
+        NavSettingsText.Text = T("nav.settings");
+
+        PresetLabel.Text = T("preset.label");
+        PresetStartButton.Content = T("preset.start");
+        PresetStopButton.Content = T("preset.stop");
+        PresetEditButton.Content = T("preset.edit");
+        ToolTip.SetTip(PresetStartButton, T("preset.tip_start"));
+        ToolTip.SetTip(PresetStopButton, T("preset.tip_stop"));
+        ToolTip.SetTip(PresetEditButton, T("preset.tip_edit"));
 
         BotsHeaderTitle.Text = T("bots.header_title");
         BotsHeaderText.Text = T("bots.header_text");
@@ -577,6 +593,7 @@ public partial class MainWindow : Window
             RebuildLogSources();
             RebuildRconServers();
             RefreshBackups();
+            RefreshPresetBar();
             return;
         }
 
@@ -599,9 +616,11 @@ public partial class MainWindow : Window
             RebuildLogSources();
             RebuildRconServers();
             RefreshBackups();
+            RefreshPresetBar();
             return;
         }
 
+        if (LaunchPresetService.EnsureDefaults(_profile, _settings, _settings.Language)) SettingsStore.Save(_settings);
         var is2025 = _profile.Id == "2025";
         DnsDomainBox.IsVisible = is2025;
         DnsIpBox.IsVisible = is2025;
@@ -631,6 +650,7 @@ public partial class MainWindow : Window
         RefreshBackups();
         LoadClientDirForSelection();
         ApplyStatuses();
+        RefreshPresetBar();
         RebuildBotsPanel();
         _ = RefreshStatusesAsync();
         _ = RefreshDiagnosticsAsync();
@@ -1726,6 +1746,7 @@ public partial class MainWindow : Window
         CreateFirewallButton.IsEnabled = !busy && _lastReport is not null && !_lastReport.Network.FirewallRulesOk;
         RepairMysqlButton.IsEnabled = !busy && _lastReport is not null;
         SelfTestButton.IsEnabled = !busy && _profile is not null;
+        UpdatePresetControls();
         ApplyStatuses();
     }
 
@@ -1822,6 +1843,152 @@ public partial class MainWindow : Window
         SettingsStore.Save(_settings);
         ApplyStatuses();
         AppendLog(T(selected ? "log.selected_for_start" : "log.removed_from_autostart", LabelOf(id)));
+    }
+
+    private LaunchPreset? SelectedPreset() => LaunchPresetService.Selected(_settings);
+
+    private void RefreshPresetBar()
+    {
+        _presetComboSyncing = true;
+        try
+        {
+            if (_profile is null || _manager is null)
+            {
+                PresetCombo.ItemsSource = null;
+                PresetCombo.SelectedItem = null;
+            }
+            else
+            {
+                var presets = _settings.LaunchPresets ?? new List<LaunchPreset>();
+                var selected = LaunchPresetService.Selected(_settings);
+                PresetCombo.ItemsSource = null;
+                PresetCombo.ItemsSource = presets;
+                PresetCombo.SelectedItem = selected;
+                if (selected is not null && !string.Equals(_settings.SelectedPresetId, selected.Id, StringComparison.OrdinalIgnoreCase))
+                {
+                    _settings.SelectedPresetId = selected.Id;
+                    SettingsStore.Save(_settings);
+                }
+            }
+        }
+        finally
+        {
+            _presetComboSyncing = false;
+        }
+        UpdatePresetControls();
+    }
+
+    private void UpdatePresetControls()
+    {
+        var ready = _profile is not null && _manager is not null;
+        var hasPreset = SelectedPreset() is not null;
+        PresetCombo.IsEnabled = !_busy && ready && hasPreset;
+        PresetStartButton.IsEnabled = !_busy && ready && hasPreset;
+        PresetStopButton.IsEnabled = !_busy && ready && hasPreset;
+        PresetEditButton.IsEnabled = !_busy && ready;
+    }
+
+    private void OnPresetSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (_presetComboSyncing) return;
+        if (PresetCombo.SelectedItem is not LaunchPreset preset) return;
+        if (string.Equals(_settings.SelectedPresetId, preset.Id, StringComparison.OrdinalIgnoreCase)) return;
+        _settings.SelectedPresetId = preset.Id;
+        SettingsStore.Save(_settings);
+    }
+
+    private async Task StartSelectedPresetAsync(bool openPortal, bool confirmConflicts = true)
+    {
+        if (_manager is null || _busy) return;
+        var preset = SelectedPreset();
+        if (preset is null) return;
+        var conflicts = new List<ServiceStatus>();
+        try
+        {
+            var current = await _manager.RefreshAsync();
+            var ids = new HashSet<string>(preset.ServiceIds ?? new List<string>(), StringComparer.OrdinalIgnoreCase);
+            conflicts = current.Where(st => ids.Contains(st.Id) && ServiceManager.IsSameGameConflict(st)).ToList();
+        }
+        catch (Exception ex)
+        {
+            AppendLog(T("log.error", ex.Message));
+            return;
+        }
+        var replaceConflicts = false;
+        if (confirmConflicts)
+        {
+            foreach (var conflict in conflicts)
+            {
+                if (!await ConfirmConflictSwitchAsync(conflict)) return;
+            }
+            replaceConflicts = conflicts.Count > 0;
+        }
+        SetBusy(true);
+        AppendLog(T("log.header.start_preset", preset.Name));
+        try
+        {
+            var result = await _manager.StartPresetAsync(preset, replaceConflicts);
+            AppendLog(result.Message);
+            NotifyOperationResult("notify.preset_started", result);
+            if (openPortal && preset.OpenBattlelog && result.Ok) OpenPortalWindow();
+        }
+        catch (Exception ex)
+        {
+            AppendLog(T("log.error", ex.Message));
+        }
+        finally
+        {
+            SetBusy(false);
+        }
+    }
+
+    private async Task StopSelectedPresetAsync()
+    {
+        if (_manager is null || _busy) return;
+        var preset = SelectedPreset();
+        if (preset is null) return;
+        NoteManualStopForSelectable();
+        SetBusy(true);
+        AppendLog(T("log.header.stop_preset", preset.Name));
+        try
+        {
+            var result = await _manager.StopPresetAsync(preset);
+            AppendLog(result.Message);
+            NotifyOperationResult("notify.preset_stopped", result);
+        }
+        catch (Exception ex)
+        {
+            AppendLog(T("log.error", ex.Message));
+        }
+        finally
+        {
+            SetBusy(false);
+        }
+    }
+
+    private async void OnPresetStartClick(object? sender, RoutedEventArgs e) => await StartSelectedPresetAsync(openPortal: true);
+
+    private async void OnPresetStopClick(object? sender, RoutedEventArgs e) => await StopSelectedPresetAsync();
+
+    private async void OnPresetEditClick(object? sender, RoutedEventArgs e)
+    {
+        if (_busy || _profile is null) return;
+        var dialog = new LaunchPresetWindow(_profile, _settings, _settings.Language, SelectedPreset()?.Id);
+        bool? closed;
+        try
+        {
+            closed = await dialog.ShowDialog<bool?>(this);
+        }
+        catch (Exception ex)
+        {
+            AppendLog(T("log.error", ex.Message));
+            return;
+        }
+        if (closed == true && dialog.Saved)
+        {
+            AppendLog(dialog.SavedMessage);
+            RefreshPresetBar();
+        }
     }
 
     private async void OnStartStandClick(object? sender, RoutedEventArgs e)
@@ -2082,6 +2249,11 @@ public partial class MainWindow : Window
     {
         await Task.Delay(800);
         if (_manager is null || _busy) return;
+        if (SelectedPreset() is not null)
+        {
+            await StartSelectedPresetAsync(openPortal: false, confirmConflicts: false);
+            return;
+        }
         AppendLog(T("log.autostart_launch"));
         await StartAllAndOpenPortalAsync(openPortal: false);
     }
