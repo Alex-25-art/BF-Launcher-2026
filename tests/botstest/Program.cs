@@ -442,6 +442,37 @@ Check("rcon end round sends winner team", endWords.Length == 2 && endWords[1] ==
     foreach (var language in Localization.Languages)
         Check("i18n preset keys " + language.Code, presetKeys.All(k => Localization.HasTranslation(language.Code, k)));
 
+    // ---------- BotMod package and settings folders ----------
+    var foldersRoot = Path.Combine(baseDir, "mod-folders");
+    var sharedBotMod = Path.Combine(foldersRoot, "BotMod");
+    var modBfhSrv = Path.Combine(foldersRoot, "Battlefield_BFH_Server");
+    var bc2ModDir = Path.Combine(foldersRoot, "Bots", "Project-Phoenix-BC2-3.1.1");
+    var bf3ModDir = Path.Combine(foldersRoot, "Bots", "Battlefield-3-BotsAltBotMod");
+    var bf4ModDir = Path.Combine(foldersRoot, "Bots", "BF4-BotMod-betaSanDiegoLAN");
+    Directory.CreateDirectory(sharedBotMod);
+    Directory.CreateDirectory(modBfhSrv);
+    Directory.CreateDirectory(bc2ModDir);
+    Directory.CreateDirectory(bf3ModDir);
+    Directory.CreateDirectory(bf4ModDir);
+    var defBf3Folder = new ServiceDefinition { Id = "bf3-bots", GameKey = "bf3", IsBotServer = true, BotMod = new BotModInfo { Id = "altbotmod-bf3", GameKey = "bf3", Folder = bf3ModDir } };
+    var defBf4Folder = new ServiceDefinition { Id = "bf4-bots", GameKey = "bf4", IsBotServer = true, BotMod = new BotModInfo { Id = "battl4bots-bf4", GameKey = "bf4", Folder = bf4ModDir } };
+    var defBfhFolder = new ServiceDefinition { Id = "bfh-bots", GameKey = "bfh", IsBotServer = true, BotMod = new BotModInfo { Id = "thugbot-bfh", GameKey = "bfh", Folder = Path.Combine(foldersRoot, "Bots", "Battlefield-Hardline-Bots") } };
+    var defBc2Folder = new ServiceDefinition { Id = "bc2-bots", GameKey = "bc2", IsBotServer = true, BotMod = new BotModInfo { Id = "phoenix-bc2", GameKey = "bc2", Folder = bc2ModDir } };
+    Check("mod files dir returns package folder", BotModCatalog.ModFilesDir(defBf3Folder.BotMod) == bf3ModDir && BotModCatalog.ModFilesDir(defBf4Folder.BotMod) == bf4ModDir);
+    Check("mod files dir missing -> empty", BotModCatalog.ModFilesDir(null) == "" && BotModCatalog.ModFilesDir(new BotModInfo { Folder = Path.Combine(foldersRoot, "missing") }) == "");
+    Check("mod settings bf3 shared BotMod", BotModCatalog.ConfigDir(foldersRoot, defBf3Folder) == sharedBotMod);
+    Check("mod settings bf4 shared BotMod", BotModCatalog.ConfigDir(foldersRoot, defBf4Folder) == sharedBotMod);
+    Check("mod settings bc2 own folder", BotModCatalog.ConfigDir(foldersRoot, defBc2Folder) == bc2ModDir);
+    Check("mod settings bfh server folder", BotModCatalog.ConfigDir(foldersRoot, defBfhFolder) == modBfhSrv);
+    Check("mod package folders distinct", BotModCatalog.ModFilesDir(defBf3Folder.BotMod) != BotModCatalog.ModFilesDir(defBc2Folder.BotMod) && BotModCatalog.ModFilesDir(defBf3Folder.BotMod) != BotModCatalog.ModFilesDir(defBf4Folder.BotMod));
+    var modFolderKeys = new[]
+    {
+        "bots.mod_files_button", "bots.mod_files_tip", "bots.mod_files_missing",
+        "bots.mod_folder_button", "bots.mod_folder_tip", "bots.mod_folder_missing",
+    };
+    foreach (var language in Localization.Languages)
+        Check("i18n bot mod folder keys " + language.Code, modFolderKeys.All(k => Localization.HasTranslation(language.Code, k)));
+
     // real server if running (optional)
     var realDef = new ServiceDefinition { Id = "bc2-real", GameKey = "bc2", RconHost = "127.0.0.1", RconPort = 47403, RconPassword = "" };
 }

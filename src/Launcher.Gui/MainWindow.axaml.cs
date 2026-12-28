@@ -939,11 +939,16 @@ public partial class MainWindow : Window
                     _botsModComboSyncing = false;
                     modCombo.SelectionChanged += OnBotModSelectionChanged;
                     modRow.Children.Add(modCombo);
-                    var folderBtn = new Button { Content = T("bots.mod_folder_button"), FontSize = 11.5, Padding = new Thickness(10, 3), Tag = def.GameKey, VerticalAlignment = VerticalAlignment.Center };
-                    folderBtn.Classes.Add("ghost");
-                    ToolTip.SetTip(folderBtn, T("bots.mod_folder_tip"));
-                    folderBtn.Click += OnOpenBotModFolderClick;
-                    modRow.Children.Add(folderBtn);
+                    var modFolderBtn = new Button { Content = T("bots.mod_files_button"), FontSize = 11.5, Padding = new Thickness(10, 3), Tag = def.GameKey, VerticalAlignment = VerticalAlignment.Center };
+                    modFolderBtn.Classes.Add("ghost");
+                    ToolTip.SetTip(modFolderBtn, T("bots.mod_files_tip"));
+                    modFolderBtn.Click += OnOpenBotModFilesFolderClick;
+                    modRow.Children.Add(modFolderBtn);
+                    var settingsFolderBtn = new Button { Content = T("bots.mod_folder_button"), FontSize = 11.5, Padding = new Thickness(10, 3), Tag = def.GameKey, VerticalAlignment = VerticalAlignment.Center };
+                    settingsFolderBtn.Classes.Add("ghost");
+                    ToolTip.SetTip(settingsFolderBtn, T("bots.mod_folder_tip"));
+                    settingsFolderBtn.Click += OnOpenBotModSettingsFolderClick;
+                    modRow.Children.Add(settingsFolderBtn);
                     modLoadedText = new TextBlock { Text = "", FontSize = 11.5, Foreground = Brush.Parse("#8f9db2"), VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
                     modRow.Children.Add(modLoadedText);
                     mid.Children.Add(modRow);
@@ -1218,7 +1223,21 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnOpenBotModFolderClick(object? sender, RoutedEventArgs e)
+    private void OnOpenBotModFilesFolderClick(object? sender, RoutedEventArgs e)
+    {
+        if (_profile is null) return;
+        if (sender is not Button button || button.Tag is not string game) return;
+        var def = _profile.Services.FirstOrDefault(s => s.IsBotServer && string.Equals(s.GameKey, game, StringComparison.OrdinalIgnoreCase));
+        var dir = BotModCatalog.ModFilesDir(def?.BotMod);
+        if (dir.Length == 0)
+        {
+            Notify(T("bots.mod_files_button"), T("bots.mod_files_missing"), true);
+            return;
+        }
+        OpenFolder(dir);
+    }
+
+    private void OnOpenBotModSettingsFolderClick(object? sender, RoutedEventArgs e)
     {
         if (_profile is null) return;
         if (sender is not Button button || button.Tag is not string game) return;
@@ -1229,6 +1248,11 @@ public partial class MainWindow : Window
             Notify(T("bots.mod_folder_button"), T("bots.mod_folder_missing"), true);
             return;
         }
+        OpenFolder(dir);
+    }
+
+    private void OpenFolder(string dir)
+    {
         try
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo { FileName = "explorer.exe", Arguments = "\"" + dir + "\"", UseShellExecute = true });

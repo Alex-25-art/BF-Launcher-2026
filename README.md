@@ -3,7 +3,7 @@
 Десктопный лаунчер для портативных сборок **BF-Portable 2026** (Battlefield 3, Battlefield 4, Battlefield Hardline, Bad Company 2 и Battlelog) и **BF-Portable 2025**. Управляет стендом (MySQL, Apache, BlazeServer, эмуляторы BC2/BF3), игровыми серверами, бот-модами, настройками серверов, RCON и MapList, клиентскими файлами, диагностикой и историей настроек.
 
 - Стек: C# 12, .NET 8, Avalonia 12.1.6; публикация self-contained для Windows x64.
-- Текущая версия: `0.15.0-beta` (файл `VERSION` — единственный источник версии).
+- Текущая версия: `0.16.1-beta` (файл `VERSION` — единственный источник версии).
 - Исполняемые файлы: `BF-Portable-2026-Launcher.exe`, `BF-Portable-2025-Launcher.exe` (общий GUI-код, разные обёртки) и общий консольный `bf-launcher-cli.exe`.
 
 ## Расположение
@@ -38,7 +38,7 @@ BF-Launcher/
 │  ├─ Launcher.Gui.2025/      csproj-обёртка → BF-Portable-2025-Launcher.exe
 │  └─ Launcher.Cli/           bf-launcher-cli.exe
 ├─ tests/
-│  ├─ botstest/               проверки BotMod, настроек, пресетов запуска, LogLevels, ToastWindowEffects, конфликтов портов и fake-RCON (153 проверки)
+│  ├─ botstest/               проверки BotMod, настроек, пресетов запуска, LogLevels, ToastWindowEffects, конфликтов портов и fake-RCON (167 проверок)
 │  └─ transfertest/           экспорт/импорт настроек, версии обновлений (50 проверок)
 └─ tools/
    └─ backup.ps1              бэкап исходников и портативников
@@ -82,7 +82,7 @@ dotnet run --project "C:\BF-portableProekt\BF-Launcher\tests\botstest\botstest.c
 dotnet run --project "C:\BF-portableProekt\BF-Launcher\tests\transfertest\transfertest.csproj" -c Release
 ```
 
-Ожидаемый результат: `TOTAL pass=153 fail=0` и `TOTAL pass=50 fail=0`. Тесты работают на временных копиях и fake-RCON-сервере; часть проверок читает реальные файлы `C:\BF-Portable2026`.
+Ожидаемый результат: `TOTAL pass=167 fail=0` и `TOTAL pass=50 fail=0`. Тесты работают на временных копиях и fake-RCON-сервере; часть проверок читает реальные файлы `C:\BF-Portable2026`.
 
 ## Правила версионирования и релиза
 
@@ -149,7 +149,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "C:\BF-portableProekt\BF-Lau
 
 Дополнительно сам лаунчер при правке конфигов делает `.launcher-bak` рядом с файлом и снимки истории настроек в `.launcher-backups` — это пользовательские резервные копии, к релизным бэкапам они не относятся.
 
-## Известные ограничения (0.15.0-beta)
+## Известные ограничения (0.16.1-beta)
 
 - Боты BotMod (BF4) не адресуются админ-командами `admin.killPlayer` и `admin.kickPlayer`: сервер отвечает `InvalidPlayerName` (`BotModCore.dll` перехватывает только `admin.eventsEnabled`, `admin.password`, `admin.say`). `banList.add name … perm` работает как фильтр имён: запись попадает в `BanList.txt`, бот остаётся на сервере.
 - «Перезапустить раунд», «Следующая карта» и «Завершить раунд» проверены на живом BF4-сервере. «Завершить раунд»: BF4 отвечает `UnableToEndRound`, но раунд завершается (`ROUND OVER! Winning team is 1`) — лаунчер сверяет тикеты команд и показывает «Раунд завершён.»; если раунд ещё в прогреве — сообщение `UnableToEndRound` с пояснением. Смена пароля RCON (применяется сразу, старый пароль перестаёт работать), drag&drop MapList, кик и убийство живого игрока проверены вживую (0.13.1–0.14.0-beta).

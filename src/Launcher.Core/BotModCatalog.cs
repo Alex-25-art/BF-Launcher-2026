@@ -101,6 +101,9 @@ public static class BotModCatalog
         _ => "",
     };
 
+    public static string ModFilesDir(BotModInfo? mod) =>
+        mod is not null && !string.IsNullOrWhiteSpace(mod.Folder) && Directory.Exists(mod.Folder) ? mod.Folder : "";
+
     public static string ConfigDir(string root, ServiceDefinition? def)
     {
         var game = def?.GameKey ?? "";
