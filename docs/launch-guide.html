@@ -359,7 +359,7 @@ pre.code{
         <h2><span class="hnum">04</span>Как всё устроено и какие порты используются</h2>
       <ul>
         <li><strong>Стенд</strong> — MySQL (база портала), Apache (веб-сервер Battlelog), BlazeServer (эмулятор EA Blaze: авторизация, статистика, сервер-браузер) и эмулятор BC2 (MASE). Ими управляют кнопки <code>Запустить стенд</code> и <code>Остановить стенд</code>.</li>
-        <li><strong>Игровые серверы</strong> — по 4 инстанса BF4, BF3, Hardline и BC2. У каждого своя карточка: <code>Запустить</code> / <code>Остановить</code>, <code>Настроить</code> и галочка «В автозапуск». Служба «Клиент (BFUlauncher)» запускается только вручную и в «Запустить серверы» / «Стоп всё» не входит.</li>
+        <li><strong>Игровые серверы</strong> — по 4 инстанса BF4, BF3, Hardline и BC2. У каждого своя карточка: <code>Запустить</code> / <code>Остановить</code>, <code>Настроить</code> и галочка «В автозапуск». Клиент запускается из браузера (Battlelog), отдельной службы для него нет.</li>
         <li><strong>Верхние кнопки</strong>: <code>Запустить стенд</code>, <code>Остановить стенд</code>, <code>Запустить серверы (N)</code>, <code>Остановить серверы</code> (только игровые серверы, стенд не трогает), <code>Всё + портал</code>, <code>Стоп всё</code> (и серверы, и стенд).</li>
       </ul>
         <div class="table-wrap">
@@ -660,7 +660,7 @@ bf-launcher-cli.exe selftest</pre>
         <h2><span class="hnum">04</span>How it works and which ports are used</h2>
       <ul>
         <li><strong>Stand</strong> — MySQL (portal database), Apache (Battlelog web server), BlazeServer (EA Blaze emulator: authentication, stats, server browser) and the BC2 emulator (MASE). The <code>Start stand</code> and <code>Stop stand</code> buttons control only these.</li>
-        <li><strong>Game servers</strong> — 4 instances each of BF4, BF3, Hardline and BC2. Each has its own card: <code>Start</code> / <code>Stop</code>, <code>Configure</code> and the “Auto-start” checkbox. The “Client (BFUlauncher)” service is started manually only and is not included in “Start servers” or “Stop all”.</li>
+        <li><strong>Game servers</strong> — 4 instances each of BF4, BF3, Hardline and BC2. Each has its own card: <code>Start</code> / <code>Stop</code>, <code>Configure</code> and the “Auto-start” checkbox. The game client is launched from the browser (Battlelog); there is no separate service for it.</li>
         <li><strong>Top buttons</strong>: <code>Start stand</code>, <code>Stop stand</code>, <code>Start servers (N)</code>, <code>Stop servers</code> (game servers only, the stand stays up), <code>All + portal</code>, <code>Stop all</code> (servers and stand).</li>
       </ul>
         <div class="table-wrap">

@@ -152,22 +152,6 @@ public static class ProfileCatalog
         AddGameServers(list, root, settings, "Battlefield_bc2_Server", "bc2", "BC2", "BC2", "#d08a3e", "BFBC2*.bat", 70);
         AddBotServers(list, root, settings);
 
-        var clientDir = Path.Combine(root, "client files", "bf4");
-        list.Add(new ServiceDefinition
-        {
-            Id = "client",
-            Label = T("svc.client.label"),
-            Description = T("svc.client.desc"),
-            Executable = Path.Combine(clientDir, "BFUlauncher.exe"),
-            WorkingDirectory = clientDir,
-            WaitSeconds = 5,
-            Order = 90,
-            Required = false,
-            AutoStart = false,
-            Badge = "CLT",
-            BadgeColor = "#9aa7b8",
-        });
-
         return new Profile
         {
             Id = "2026",

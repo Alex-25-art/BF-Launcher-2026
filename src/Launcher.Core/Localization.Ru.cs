@@ -203,8 +203,6 @@ public static partial class Localization
         ["bots.mod_game_mismatch"] = "{0}: мод предназначен для другой игры",
         ["log.header.start_bots"] = "— Запуск серверов с ботами —",
         ["log.header.stop_bots"] = "— Остановка серверов с ботами —",
-        ["svc.client.label"] = "Клиент (BFUlauncher)",
-        ["svc.client.desc"] = "Запуск игры через BFUlauncher. Запускается отдельно, не входит в «Стоп всё» и «Запустить серверы»",
         ["svc.dns.label"] = "LAN DNS",
         ["svc.dns.desc"] = "Локальный DNS для доменов EA (необязательно)",
         ["svc.redirector.label"] = "Redirector",

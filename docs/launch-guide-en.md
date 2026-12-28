@@ -55,7 +55,7 @@ If no server has “Auto-start” ticked, the launcher asks you to tick one when
 ## 4. How it works and which ports are used
 
 - **Stand** — MySQL (portal database), Apache (Battlelog web server), BlazeServer (EA Blaze emulator: authentication, stats, server browser) and the BC2 emulator (MASE). The `Start stand` and `Stop stand` buttons control only these.
-- **Game servers** — 4 instances each of BF4, BF3, Hardline and BC2. Each has its own card: `Start` / `Stop`, `Configure` and the “Auto-start” checkbox. The “Client (BFUlauncher)” service is started manually only and is not included in “Start servers” or “Stop all”.
+- **Game servers** — 4 instances each of BF4, BF3, Hardline and BC2. Each has its own card: `Start` / `Stop`, `Configure` and the “Auto-start” checkbox. The game client is launched from the browser (Battlelog); there is no separate service for it.
 - **Top buttons**: `Start stand`, `Stop stand`, `Start servers (N)`, `Stop servers` (game servers only, the stand stays up), `All + portal`, `Stop all` (servers and stand).
 
 | Component | Purpose | Ports |

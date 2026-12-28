@@ -477,6 +477,12 @@ Check("rcon end round sends winner team", endWords.Length == 2 && endWords[1] ==
         Check("i18n client version keys " + language.Code, clientVersionKeys.All(k => Localization.HasTranslation(language.Code, k)));
     var ruVersionsNote = Localization.T("ru_RU", "clients.versions_note");
     Check("client version note has cutoff and warning", ruVersionsNote.Contains("10 декабря 2026") && ruVersionsNote.Contains("несовместимы") && ruVersionsNote.Contains("BC2") && ruVersionsNote.Contains("MOHW"), ruVersionsNote);
+    var liveProfile2026 = ProfileCatalog.Detect(@"C:\BF-Portable2026", new LauncherSettings { RootPath = @"C:\BF-Portable2026", ProfileId = "2026", Language = "ru_RU" });
+    Check("2026 profile has no client service", liveProfile2026 is not null && !liveProfile2026.Services.Any(s => string.Equals(s.Id, "client", StringComparison.OrdinalIgnoreCase)), liveProfile2026 is null ? "null" : string.Join(",", liveProfile2026.Services.Select(s => s.Id)));
+    var liveProfile2025 = ProfileCatalog.Detect(@"C:\BF-Portable2025", new LauncherSettings { RootPath = @"C:\BF-Portable2025", ProfileId = "2025", Language = "ru_RU" });
+    Check("2025 profile keeps BF Launcher client service", liveProfile2025 is not null && liveProfile2025.Services.Any(s => string.Equals(s.Id, "client", StringComparison.OrdinalIgnoreCase)), liveProfile2025 is null ? "null" : string.Join(",", liveProfile2025.Services.Select(s => s.Id)));
+    foreach (var language in Localization.Languages)
+        Check("i18n removed client service keys " + language.Code, !Localization.HasTranslation(language.Code, "svc.client.label") && !Localization.HasTranslation(language.Code, "svc.client.desc"));
 
     // real server if running (optional)
     var realDef = new ServiceDefinition { Id = "bc2-real", GameKey = "bc2", RconHost = "127.0.0.1", RconPort = 47403, RconPassword = "" };
