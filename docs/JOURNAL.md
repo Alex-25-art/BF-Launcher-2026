@@ -227,3 +227,14 @@
   - опубликованы GUI/CLI 2026/2025, версия exe и CLI — `0.17.2-beta`; живой запуск 2026: заголовок «Бета 0.17.2», на вкладке «Боты» карточка BF3 показывает «AltBotMod V35.5 — …», статус «мод установлен», список «AltBotMod 35.5»; 2025 — заголовок «Бета 0.17.2»; лаунчеры закрыты, стенд работает.
 - Публикация/бэкапы: `VERSION` → `0.17.2-beta`; после публикации — `BF-Launcher-src-20261228-0.17.2-beta` (94 файла, 2.2 MB), `BF-Portable-Launcher-2026-20261228-0.17.2-beta` (232 файла, 201.7 MB), `BF-Portable-Launcher-2025-20261228-0.17.2-beta` (232 файла, 201.7 MB); до изменений — релизные бэкапы 0.17.1-beta и `backups\bots-github-20261228`.
 - Копия тестера `E:\Для тестера\BF-Portable2026`: синхронизирован пакет `Bots\Battlefield-3-BotsAltBotMod` (`mod.json` 35.5), обновлены установленные `Battlefield_3_Server\BotModCore.dll` (SHA256 `25713E36…`) и `xinput9_1_0.dll`; `BotMod\botcount.txt` не менялся (35); бэкап прежней версии — `backups\bots-github-20261228\AltBotMod-35.2-tester-before`; лаунчер в копии тестера остаётся 0.15.0-beta.
+
+## 2026-12-28 · Очистка C:\BF-Portable2026 (без изменения версии лаунчера)
+- Запрос пользователя: проверить портативник на лишний мусор и почистить; подтверждён безопасный набор.
+- Сделано:
+  - удалены логи и дампы игровых серверов BF3/BF4/BFH/BC2 (419 файлов, 876.5 МБ);
+  - удалены неиспользуемые копии в XAMPP: `php5.6_backup`, `php7.4_new`, `phpMyAdmin.bak_485` (296.3 МБ; Apache использует `Xampp\php` и `Xampp\phpMyAdmin`);
+  - удалены PDB-символы в `client files` (4 файла `BFUlauncher.pdb`, 132.4 МБ; `ClientFilesService` исключает `.pdb`), `blazeserver` (87 МБ) и `BF-Portable-Launcher` (100.2 МБ);
+  - удалены старые `.launcher-bak` карты трассировки в `Battlefield_3_Server\BotMod_traces` (511 файлов, 87.4 МБ, резервные копии от AltBotMod 35.2).
+- Не тронуты: `Data` игр, `Bots`, рабочие `BotMod_traces` (396 `.map`, 75.5 МБ), `Thugbot_nav`, `PhoenixNavcache`, `BotMod\installer`, `Xampp\htdocs`, архивы `Download`, `client files` без PDB, `.launcher-backups`, старые копии `BlazeServerU.exe` и логи активных Apache/MySQL.
+- Итог: 12 272.8 МБ → 10 692.8 МБ, освобождено 1 580.0 МБ.
+- Проверка: игровые серверы остановлены; стенд перезапущен (mysql/apache/blaze/bc2-emu работают), портал `http://localhost/` — HTTP 200, `bf-launcher-cli.exe selftest` — все проверки пройдены; лаунчеры и игровые серверы не запущены.
