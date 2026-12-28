@@ -121,7 +121,7 @@ public static partial class Localization
         ["svc.bot.bc2.label"] = "Bad Company 2（机器人）",
         ["svc.bot.bc2.desc"] = "Project Phoenix 3.1.1 — AI 对人对战，默认 15×15（phoenix.ini），载具和直升机。以独立进程附加。",
         ["svc.bot.bf3.label"] = "Battlefield 3（机器人）",
-        ["svc.bot.bf3.desc"] = "AltBotMod V35.2 — Conquest/Rush 机器人，!attack/!defend 指令，网页控制面板。随服务器加载。",
+        ["svc.bot.bf3.desc"] = "AltBotMod V35.5 — Conquest/Rush 机器人，!attack/!defend 指令，网页控制面板。随服务器加载。",
         ["svc.bot.bf4.label"] = "Battlefield 4（机器人）",
         ["svc.bot.bf4.desc"] = "Battl4Bots（San Diego LAN）— 夺旗、炸弹、载具。随服务器加载。",
         ["svc.bot.bfh.label"] = "BF Hardline（机器人）",

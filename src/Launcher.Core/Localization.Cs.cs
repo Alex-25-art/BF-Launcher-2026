@@ -121,7 +121,7 @@ public static partial class Localization
         ["svc.bot.bc2.label"] = "Bad Company 2 (boti)",
         ["svc.bot.bc2.desc"] = "Project Phoenix 3.1.1 — AI proti lidem i sobě navzájem, standardně 15×15 (phoenix.ini), vozidla a vrtulníky. Připojuje se samostatným procesem.",
         ["svc.bot.bf3.label"] = "Battlefield 3 (boti)",
-        ["svc.bot.bf3.desc"] = "AltBotMod V35.2 — boti v Conquest/Rush, příkazy !attack/!defend, webový panel. Načítá se se serverem.",
+        ["svc.bot.bf3.desc"] = "AltBotMod V35.5 — boti v Conquest/Rush, příkazy !attack/!defend, webový panel. Načítá se se serverem.",
         ["svc.bot.bf4.label"] = "Battlefield 4 (boti)",
         ["svc.bot.bf4.desc"] = "Battl4Bots (San Diego LAN) — dobývání vlajek, bomby, vozidla. Načítá se se serverem.",
         ["svc.bot.bfh.label"] = "BF Hardline (boti)",

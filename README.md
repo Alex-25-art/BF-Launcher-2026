@@ -3,7 +3,7 @@
 Десктопный лаунчер для портативных сборок **BF-Portable 2026** (Battlefield 3, Battlefield 4, Battlefield Hardline, Bad Company 2 и Battlelog) и **BF-Portable 2025**. Управляет стендом (MySQL, Apache, BlazeServer, эмуляторы BC2/BF3), игровыми серверами, бот-модами, настройками серверов, RCON и MapList, клиентскими файлами, диагностикой и историей настроек.
 
 - Стек: C# 12, .NET 8, Avalonia 12.1.6; публикация self-contained для Windows x64.
-- Текущая версия: `0.17.1-beta` (файл `VERSION` — единственный источник версии).
+- Текущая версия: `0.17.2-beta` (файл `VERSION` — единственный источник версии).
 - Исполняемые файлы: `BF-Portable-2026-Launcher.exe`, `BF-Portable-2025-Launcher.exe` (общий GUI-код, разные обёртки) и общий консольный `bf-launcher-cli.exe`.
 
 ## Расположение
@@ -149,7 +149,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "C:\BF-portableProekt\BF-Lau
 
 Дополнительно сам лаунчер при правке конфигов делает `.launcher-bak` рядом с файлом и снимки истории настроек в `.launcher-backups` — это пользовательские резервные копии, к релизным бэкапам они не относятся.
 
-## Известные ограничения (0.17.1-beta)
+## Известные ограничения (0.17.2-beta)
 
 - Клиенты BF3, BF4 и BF Hardline, обновлённые EA 10.12.2026 и позже, несовместимы с клиентскими файлами сборки (`BFUlauncher`, `dinput8.dll`, `Core\winhttp.dll`): поддерживаются версии клиентов до обновления от 10 декабря 2026 года. Обновление от 10.12.2026 не затрагивает BC2 (BC2LAN) и MOHW.
 - Боты BotMod (BF4) не адресуются админ-командами `admin.killPlayer` и `admin.kickPlayer`: сервер отвечает `InvalidPlayerName` (`BotModCore.dll` перехватывает только `admin.eventsEnabled`, `admin.password`, `admin.say`). `banList.add name … perm` работает как фильтр имён: запись попадает в `BanList.txt`, бот остаётся на сервере.

@@ -121,7 +121,7 @@ public static partial class Localization
         ["svc.bot.bc2.label"] = "Bad Company 2 (bots)",
         ["svc.bot.bc2.desc"] = "Project Phoenix 3.1.1 — AI against humans and each other, 15×15 by default (phoenix.ini), vehicles and helicopters. Attach runs as a separate process.",
         ["svc.bot.bf3.label"] = "Battlefield 3 (bots)",
-        ["svc.bot.bf3.desc"] = "AltBotMod V35.2 — Conquest/Rush bots, !attack/!defend orders, web command panel. Loads with the server.",
+        ["svc.bot.bf3.desc"] = "AltBotMod V35.5 — Conquest/Rush bots, !attack/!defend orders, web command panel. Loads with the server.",
         ["svc.bot.bf4.label"] = "Battlefield 4 (bots)",
         ["svc.bot.bf4.desc"] = "Battl4Bots (San Diego LAN) — capture flags, arm/defuse bombs, drive vehicles. Loads with the server.",
         ["svc.bot.bfh.label"] = "BF Hardline (bots)",

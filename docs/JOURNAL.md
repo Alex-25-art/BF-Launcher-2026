@@ -209,3 +209,20 @@
   - `botstest` 184/184 (+1 проверка отсутствия `client` в профиле 2026, +1 проверка сохранения службы в профиле 2025, +7 проверок удаления ключей локализации), `transfertest` 50/50;
   - живой запуск 2026 после публикации: заголовок «Бета 0.17.1», счётчик «Службы 4 из 24» (было 25), в дереве страницы «Службы» карточки «Клиент (BFUlauncher)» нет; лаунчер 2026 оставлен открытым на странице «Службы» (PID 5352); CLI — `0.17.1-beta`. Стенд работает, игровые серверы остановлены, `botcount.txt` не менялся.
 - Публикация/бэкапы: `VERSION` → `0.17.1-beta`; опубликованы GUI/CLI 2026/2025, руководство 2026 и HTML обновлены в портативнике. Бэкап до изменений — `BF-Launcher-src-20261228-0.17.0-beta`, `BF-Portable-Launcher-2026-20261228-0.17.0-beta`, `BF-Portable-Launcher-2025-20261228-0.17.0-beta`; после публикации — `BF-Launcher-src-20261228-0.17.1-beta`, `BF-Portable-Launcher-2026-20261228-0.17.1-beta`, `BF-Portable-Launcher-2025-20261228-0.17.1-beta`.
+
+## 2026-12-28 · 0.17.2-beta — обновление бот-модов с GitHub (AltBotMod V35.5)
+- Запрос пользователя: проверить на GitHub обновления бот-модов, которые используются в лаунчере, и обновить их.
+- Проверка GitHub:
+  - AltBotMod (`sumemailadress-eng/Battlefield-3-Bots---AltBotMod`): свежий `main` — Release 1.3 (V35.5 — Open Ground), 2026-12-27; локально был 35.2. В upstream снова `HUMAN_SLOTS_PER_TEAM 2`, поэтому при обновлении повторно применена правка 32×32.
+  - Thugbot (`sumemailadress-eng/Battlefield-Hardline-Bots`): локальные `ThugbotCore.dll` и `xinput9_1_0.dll` совпадают с релизом V0.5; ветка `fix/primary-weapon-selection-on-spawn` расходится с `main` (ahead 4 / behind 37) и не бралась.
+  - Project Phoenix (`sumemailadress-eng/Battlefield-Bad-Company-2-bot-mod---Project-Phoenix`): локальный `PhoenixAttach.exe` совпадает с релизом 3.1.1.
+  - BF4 Battl4Bots (`SanDiegoLAN/BF4_BotMod`): последний публичный релиз 11-05-2026; локальная сборка `Bots for the BF4 server (13.12.26)` новее и оставлена.
+- Решение:
+  - пакет `C:\BF-Portable2026\Bots\Battlefield-3-BotsAltBotMod` обновлён до 35.5 (`mod.json` version `35.5`, описание Release 1.3 / V35.5 — Open Ground); `BotModCore.dll` пересобран с правкой 32×32 (SHA256 `25713E36C320877D0B709FE6FD47BD40F605EA218B3A2DE5783D2D40B398B235`), `xinput9_1_0.dll` — SHA256 `6A8DE3B4DFCC17E70F28FF4CAD596D946A33313887EA52F58FE07E72D54C21AA`; зеркало `Battlefield-3-Bots---AltBotMod-main` синхронизировано;
+  - файлы мода применены в `C:\BF-Portable2026\Battlefield_3_Server` через лаунчер («Установить файлы»); заменённые файлы сохранены как `.launcher-bak`, настройки `BotMod` (`botcount.txt`, `enhanced.ini` и др.) не перезаписаны; бэкап прежнего пакета — `backups\bots-github-20261228\AltBotMod-35.2-before`, настройки — `...\BotMod-root-before`;
+  - в локализациях всех 7 языков описание BF3-сервера обновлено с `AltBotMod V35.2` на `AltBotMod V35.5`; `VERSION` → `0.17.2-beta`; обновлены `README.md`, `CHANGELOG.md`, `docs/PLAN.md`, `README.txt` обоих портативников.
+- Проверка:
+  - `botstest` 184/184, `transfertest` 50/50;
+  - живой запуск BF3 (`bf3-bots`) с временным `botcount=63`: в `BotMod_25300.log` — `enhanced: AltBotMod V35.5 - Open Ground`, RCON `serverInfo` — `63 64`, `director` — team=1 32/32, team=2 29/31 (всего 63 бота); сервер штатно остановлен, `botcount.txt` возвращён в 35;
+  - опубликованы GUI/CLI 2026/2025, версия exe и CLI — `0.17.2-beta`; живой запуск 2026: заголовок «Бета 0.17.2», на вкладке «Боты» карточка BF3 показывает «AltBotMod V35.5 — …», статус «мод установлен», список «AltBotMod 35.5»; 2025 — заголовок «Бета 0.17.2»; лаунчеры закрыты, стенд работает.
+- Публикация/бэкапы: `VERSION` → `0.17.2-beta`; после публикации — `BF-Launcher-src-20261228-0.17.2-beta` (94 файла, 2.2 MB), `BF-Portable-Launcher-2026-20261228-0.17.2-beta` (232 файла, 201.7 MB), `BF-Portable-Launcher-2025-20261228-0.17.2-beta` (232 файла, 201.7 MB); до изменений — релизные бэкапы 0.17.1-beta и `backups\bots-github-20261228`.
